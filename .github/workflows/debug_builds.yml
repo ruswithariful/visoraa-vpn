@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   # =========================================================================
@@ -142,6 +142,39 @@ jobs:
           name: v2whitelist-android-debug-v0.0.1
           path: release-android-debug/*
           retention-days: 14
+
+      # ---- Visoraa: stable, publicly downloadable APK --------------------
+      # Release assets on a public repo need no login, so the website's
+      # download button can point straight at a fixed URL:
+      #   https://github.com/<owner>/<repo>/releases/download/android-latest/visoraa-vpn-android.apk
+      - name: Give the APK a stable name + checksum
+        run: |
+          cd release-android-debug
+          APK="$(ls *.apk | head -n 1)"
+          cp "$APK" visoraa-vpn-android.apk
+          sha256sum visoraa-vpn-android.apk | tee visoraa-vpn-android.apk.sha256
+          ls -la
+
+      - name: Publish the APK as a release asset
+        if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-latest
+          name: Visoraa VPN — Android (последняя сборка)
+          body: |
+            Автоматическая сборка клиента Visoraa VPN для Android.
+
+            **Файл:** `visoraa-vpn-android.apk` — установить на телефон (разрешить установку из неизвестных источников).
+            Контрольная сумма SHA-256 лежит рядом в `visoraa-vpn-android.apk.sha256`.
+
+            Сборка сделана из открытого исходного кода (GPL-3.0, форк v2whitelist/ПроБел).
+          files: |
+            release-android-debug/visoraa-vpn-android.apk
+            release-android-debug/visoraa-vpn-android.apk.sha256
+          prerelease: true
+          make_latest: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   # =========================================================================
   # 2. Desktop Debug (Linux AppImage, Windows, macOS)

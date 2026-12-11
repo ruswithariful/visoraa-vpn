@@ -458,7 +458,7 @@
     <string name="title_location_filter">地区过滤</string>
     <string name="btn_label_filter">过滤</string>
     <string name="btn_label_share">分享</string>
-    <string name="share_app_text">ПроБел (v2Whitelist) — 用于突破网络封锁与白名单限制的客户端。完全免费、无广告、无追踪！直接下载链接：
+    <string name="share_app_text">Visoraa VPN (v2Whitelist) — 用于突破网络封锁与白名单限制的客户端。完全免费、无广告、无追踪！直接下载链接：
 %1$s</string>
     <string name="location_filter_mode_title">过滤模式</string>
     <string name="location_filter_mode_exclude">排除模式</string>
@@ -505,7 +505,7 @@
     <string name="summary_pref_custom_endpoint_url">粘贴节点链接 (vless://, vmess:// 等)</string>
     <string name="title_custom_subscriptions">订阅管理</string>
     <string name="title_pref_use_builtin_sub">使用内置订阅</string>
-    <string name="summary_pref_use_builtin_sub">ПроБел 官方内置订阅源</string>
+    <string name="summary_pref_use_builtin_sub">Visoraa VPN 官方内置订阅源</string>
     <string name="title_pref_manage_subs">管理订阅</string>
     <string name="summary_pref_manage_subs">添加或移除自定义订阅源</string>
     <string name="title_subscription_setup_wizard">配置向导</string>
@@ -561,13 +561,13 @@
     <string name="update_failed_installer">启动安装程序失败</string>
     <string name="update_failed_download">下载 APK 失败</string>
     <string name="update_install_permission_required">请在设置中允许从此来源安装更新</string>
-    <string name="about_app_description">ПроБел 是专为突破网络审查、限速和白名单管控打造的轻量高效客户端，提供稳定快速的连接体验。</string>
+    <string name="about_app_description">Visoraa VPN 是专为突破网络审查、限速和白名单管控打造的轻量高效客户端，提供稳定快速的连接体验。</string>
     <string name="about_app_license">开源协议: GNU GPLv3</string>
     <string name="about_app_tg_channel">Telegram 频道</string>
     <string name="about_app_source_code">源代码 (GitHub):</string>
     <string name="about_app_dev_profile">开发者主页:</string>
     <string name="about_version_format">版本: v%s</string>
-    <string name="onboarding_purpose_title">您打算如何使用 ПроБел？</string>
+    <string name="onboarding_purpose_title">您打算如何使用 Visoraa VPN？</string>
     <string name="onboarding_purpose_subtitle">选择您的主要使用场景。应用将自动配置合适的订阅源（可在设置中随时调整）。</string>
     <string name="scenario_vpn_title">1. 常规 VPN 翻墙</string>
     <string name="scenario_vpn_desc">用于访问被屏蔽的海外网站与社交媒体。
@@ -608,7 +608,7 @@
     <string name="status_waiting_for_network">无直接外网访问，正在等待网络就绪…</string>
     <string name="status_jamming_detected">检测到网络可能受限，正在搜寻可用突破节点…</string>
     <string name="status_updating_via_vpn">正在通过已连接的 VPN 更新订阅…</string>
-    <string name="app_name">ПроБел</string>
+    <string name="app_name">Visoraa VPN</string>
     <string name="notification_action_pause">暂停</string>
     <string name="notification_action_resume">恢复</string>
     <string name="notification_content_paused">服务已暂停</string>
@@ -644,7 +644,7 @@
     <string name="notification_killswitch_content">当前节点不可用 — 已拦截直连流量，正在寻找可用节点…</string>
     <string name="failover_notification_title">已自动切换节点</string>
     <string name="failover_notification_content">原节点不可用，已自动连接至: %s</string>
-    <string name="title_v2whitelist_settings">ПроБел 专属功能设置</string>
+    <string name="title_v2whitelist_settings">Visoraa VPN 专属功能设置</string>
     <string name="title_pref_chunk_size">分块大小 (Chunk Size)</string>
     <string name="summary_pref_chunk_size">调节 TLS 分块大小以规避 SNI 阻断</string>
     <string name="title_pref_chunk_preset">分块预设模式</string>
@@ -696,14 +696,14 @@
     <string name="gradient_anim_breathing">呼吸 (缓慢变形)</string>
     <string name="gradient_anim_reactive">反应式 (连接时流动)</string>
 
-    <string name="app_display_name">ПроБел</string>
+    <string name="app_display_name">Visoraa VPN</string>
     <string name="geek_mode_btn_check_services">检查服务</string>
     <string name="geek_mode_services_all_ok">所有服务均可用 ✔</string>
     <string name="geek_mode_services_checking">正在检查服务可用性…</string>
     <string name="geek_mode_services_partial">部分服务不可用 ⚠</string>
     <string name="hint_pref_domain_split_tunneling_settings">example.com, sub.example.com\ngeosite:category-ru</string>
     <string name="hint_pref_proxy_domain_list_settings">instagram.com, chatgpt.com\ngeosite:youtube</string>
-    <string name="msg_qs_tile_manual_hint">下拉通知面板，点击编辑（铅笔图标）并拖拽“ПроБел”快捷磁贴</string>
+    <string name="msg_qs_tile_manual_hint">下拉通知面板，点击编辑（铅笔图标）并拖拽“Visoraa VPN”快捷磁贴</string>
     <string name="msg_yandex_captcha">Yandex 请求验证以继续更新订阅。请在下方完成人机验证：</string>
     <string name="msg_yandex_update_fail">通过 Yandex 更新订阅失败</string>
     <string name="msg_yandex_update_started">正在通过 Yandex 更新订阅…</string>
@@ -809,7 +809,7 @@
 
     <string name="theme_palette_classic">经典 (橙色强调色)</string>
     <string name="summary_appearance_settings">主题、动态取色、AMOLED 纯黑及语言</string>
-    <string name="summary_pref_add_qs_tile">在通知栏快捷设置中添加“ПроБел”开关磁贴</string>
+    <string name="summary_pref_add_qs_tile">在通知栏快捷设置中添加“Visoraa VPN”开关磁贴</string>
     <string name="sub_scenario_universal">通用 (所有场景)</string>
     <string name="theme_palette_material_you">Material You (动态取色)</string>
     <string name="status_verifying_services">正在验证服务 (%1$d)…</string>

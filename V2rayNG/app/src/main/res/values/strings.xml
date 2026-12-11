@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">ПроБел</string>
-    <string name="app_display_name" translatable="false">ПроБел</string>
-    <string name="app_widget_name">ПроБел</string>
-    <string name="app_tile_name">ПроБел</string>
+    <string name="app_name" translatable="false">Visoraa VPN</string>
+    <string name="app_display_name" translatable="false">Visoraa VPN</string>
+    <string name="app_widget_name">Visoraa VPN</string>
+    <string name="app_tile_name">Visoraa VPN</string>
     <string name="app_tile_first_use">First use of this feature, please use the app to add server</string>
     <string name="title_pref_add_qs_tile">Quick settings tile</string>
     <string name="summary_pref_add_qs_tile">Add ProBel tile to notification panel for quick toggle</string>
@@ -326,7 +326,7 @@
     <string name="notification_killswitch_content">Server lost — traffic blocked, searching for a working server…</string>
     <string name="failover_notification_title">Server connection lost</string>
     <string name="failover_notification_content">Searching for a new server...</string>
-    <string name="title_v2whitelist_settings">ПроБел Features</string>
+    <string name="title_v2whitelist_settings">Visoraa VPN Features</string>
 
     <string name="title_pref_chunk_size">Server chunk size</string>
     <string name="summary_pref_chunk_size">Number of servers to test in one batch (Default: 20)</string>
@@ -560,7 +560,7 @@
     <string name="title_location_filter">Filter</string>
     <string name="btn_label_filter">Filter</string>
     <string name="btn_label_share">Share</string>
-    <string name="share_app_text">ПроБел (v2Whitelist) — a client for bypassing blocks and mobile internet whitelists. Free, no ads, and no tracking! Direct download link:\n%1$s</string>
+    <string name="share_app_text">Visoraa VPN (v2Whitelist) — a client for bypassing blocks and mobile internet whitelists. Free, no ads, and no tracking! Direct download link:\n%1$s</string>
     <string name="location_filter_mode_title">Filter Mode</string>
     <string name="location_filter_mode_exclude">Exclude</string>
     <string name="location_filter_mode_whitelist">Whitelist</string>
@@ -673,7 +673,7 @@
     <!-- Custom Subscriptions -->
     <string name="title_custom_subscriptions">Manage Subscriptions</string>
     <string name="title_pref_use_builtin_sub">Use built-in subscription</string>
-    <string name="summary_pref_use_builtin_sub">ПроБел Official built-in subscription</string>
+    <string name="summary_pref_use_builtin_sub">Visoraa VPN Official built-in subscription</string>
     <string name="title_pref_manage_subs">Manage Subscriptions</string>
     <string name="summary_pref_manage_subs">Add or remove custom subscriptions</string>
     <string name="title_subscription_setup_wizard">Setup Wizard</string>
@@ -734,7 +734,7 @@
     <string name="update_install_permission_required">Allow installing updates from this source in settings</string>
 
     <!-- About Screen & Dialog -->
-    <string name="about_app_description">ПроБел is a lightweight and optimized client designed to bypass network censorship, throttling, and whitelist-only restrictions, providing fast and uninterrupted access.</string>
+    <string name="about_app_description">Visoraa VPN is a lightweight and optimized client designed to bypass network censorship, throttling, and whitelist-only restrictions, providing fast and uninterrupted access.</string>
     <string name="about_app_license">Project License: GNU GPLv3</string>
     <string name="about_app_tg_channel">Telegram Channel</string>
     <string name="about_app_source_code">Source Code (GitHub):</string>
@@ -742,7 +742,7 @@
     <string name="about_version_format">Version: v%s</string>
 
     <!-- Onboarding / Setup Wizard -->
-    <string name="onboarding_purpose_title">What do you need ПроБел for?</string>
+    <string name="onboarding_purpose_title">What do you need Visoraa VPN for?</string>
     <string name="onboarding_purpose_subtitle">Choose your primary scenario. The app will automatically configure suitable subscriptions (you can always adjust them in Settings).</string>
     <string name="scenario_auto_title">0. Auto (Recommended)</string>
     <string name="scenario_auto_desc">Smart network adaptation: fast standard VPN on Wi-Fi and regular networks, automatic switch to Whitelist bypass during network jamming and throttling.</string>

@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_display_name">ПроБел</string>
-    <string name="app_widget_name">ПроБел</string>
-    <string name="app_tile_name">ПроБел</string>
+    <string name="app_display_name">Visoraa VPN</string>
+    <string name="app_widget_name">Visoraa VPN</string>
+    <string name="app_tile_name">Visoraa VPN</string>
     <string name="app_tile_first_use">Первое использование этой функции, пожалуйста, используйте приложение, чтобы добавить сервер</string>
     <string name="title_pref_add_qs_tile">Плитка в шторке быстрых настроек</string>
-    <string name="summary_pref_add_qs_tile">Добавить плитку «ПроБел» в панель уведомлений для быстрого включения</string>
-    <string name="msg_qs_tile_manual_hint">Опустите шторку уведомлений, нажмите «Редактировать» (значок карандаша) и перетащите плитку «ПроБел»</string>
+    <string name="summary_pref_add_qs_tile">Добавить плитку «Visoraa VPN» в панель уведомлений для быстрого включения</string>
+    <string name="msg_qs_tile_manual_hint">Опустите шторку уведомлений, нажмите «Редактировать» (значок карандаша) и перетащите плитку «Visoraa VPN»</string>
     <string name="navigation_drawer_open">Открыть панель навигации</string>
     <string name="navigation_drawer_close">Закрыть панель навигации</string>
     <string name="migration_success">Успешный перенос данных!</string>
@@ -301,7 +301,7 @@
     <string name="notification_killswitch_content">Сервер недоступен — трафик заблокирован, поиск рабочего сервера…</string>
     <string name="failover_notification_title">Связь с сервером потеряна</string>
     <string name="failover_notification_content">Ищем новый сервер и переподключаемся...</string>
-    <string name="title_v2whitelist_settings">Фишки ПроБел</string>
+    <string name="title_v2whitelist_settings">Фишки Visoraa VPN</string>
 
     <string name="title_pref_chunk_size">Размер пачки серверов</string>
     <string name="summary_pref_chunk_size">Сколько серверов тестировать за один проход (по умолчанию: 20)</string>
@@ -542,7 +542,7 @@
     <string name="title_location_filter">Фильтр</string>
     <string name="btn_label_filter">Фильтр</string>
     <string name="btn_label_share">Поделиться</string>
-    <string name="share_app_text">ПроБел (v2Whitelist) — клиент для обхода блокировок и белых списков на мобильном интернете. Бесплатно, без рекламы и слежки! Прямая ссылка на скачивание:\n%1$s</string>
+    <string name="share_app_text">Visoraa VPN (v2Whitelist) — клиент для обхода блокировок и белых списков на мобильном интернете. Бесплатно, без рекламы и слежки! Прямая ссылка на скачивание:\n%1$s</string>
     <string name="location_filter_mode_title">Режим фильтра</string>
     <string name="location_filter_mode_exclude">Исключение</string>
     <string name="location_filter_mode_whitelist">Белый список</string>
@@ -563,7 +563,7 @@
     <string name="geek_mode_logs_title">Логи (Real-time):</string>
     <string name="geek_mode_btn_share_logs">Отправить логи (ZIP)</string>
     <string name="geek_mode_btn_clear_logs">Очистить</string>
-    <string name="geek_mode_share_logs_chooser">Отправить диагностику ПроБел</string>
+    <string name="geek_mode_share_logs_chooser">Отправить диагностику Visoraa VPN</string>
     <string name="geek_mode_share_logs_error">Не удалось собрать логи</string>
     <string name="geek_mode_no_server">Сервер не выбран</string>
     <string name="geek_mode_unknown_config">Неизвестный конфиг</string>
@@ -614,7 +614,7 @@
     <string name="toast_exit_node_cleared">Конечный узел отключен</string>
     <string name="title_custom_subscriptions">Управление подписками</string>
     <string name="title_pref_use_builtin_sub">Использовать встроенную подписку</string>
-    <string name="summary_pref_use_builtin_sub">Встроенная подписка ПроБел Official</string>
+    <string name="summary_pref_use_builtin_sub">Встроенная подписка Visoraa VPN Official</string>
     <string name="title_pref_manage_subs">Управление подписками</string>
     <string name="summary_pref_manage_subs">Добавить или удалить пользовательские подписки</string>
     <string name="title_subscription_setup_wizard">Мастер настройки</string>
@@ -647,7 +647,7 @@
     <string name="msg_import_fail">Ошибка импорта данных</string>
 
     <!-- UI & Notifications -->
-    <string name="app_name">ПроБел</string>
+    <string name="app_name">Visoraa VPN</string>
     <string name="btn_show_qr">QR</string>
     <string name="title_qr_code">QR-код</string>
     <string name="notification_action_pause">Пауза</string>
@@ -711,7 +711,7 @@
     <string name="update_install_permission_required">Разрешите установку обновлений из этого источника в настройках</string>
 
     <!-- About Screen & Dialog -->
-    <string name="about_app_description">ПроБел представляет собой минималистичный и оптимизированный клиент. Главная цель проекта — обеспечить надежный обход ТСПУ (технических средств противодействия угрозам) и глушилок мобильной связи, предоставляя быстрый и бесперебойный доступ.</string>
+    <string name="about_app_description">Visoraa VPN представляет собой минималистичный и оптимизированный клиент. Главная цель проекта — обеспечить надежный обход ТСПУ (технических средств противодействия угрозам) и глушилок мобильной связи, предоставляя быстрый и бесперебойный доступ.</string>
     <string name="about_app_license">Лицензия проекта: GNU GPLv3</string>
     <string name="about_app_tg_channel">Telegram-канал</string>
     <string name="about_app_source_code">Исходный код (GitHub):</string>
@@ -719,7 +719,7 @@
     <string name="about_version_format">Версия: v%s</string>
 
     <!-- Onboarding / Setup Wizard -->
-    <string name="onboarding_purpose_title">Для чего вам ПроБел?</string>
+    <string name="onboarding_purpose_title">Для чего вам Visoraa VPN?</string>
     <string name="onboarding_purpose_subtitle">Выберите основной сценарий работы. Приложение автоматически включит подходящие подписки (их всегда можно изменить в настройках).</string>
     <string name="scenario_auto_title">0. Авто (Рекомендуется)</string>
     <string name="scenario_auto_desc">Умное переключение под сеть: быстрый обычный VPN на Wi-Fi и домашнем интернете, автоматический переход на Белые списки при глушилках и изоляции.</string>
@@ -928,7 +928,7 @@
     <string name="personal_rule_default">По умолчанию (выбранный узел)</string>
     <string name="personal_rule_auto">Автопоиск по доверенным</string>
     <string name="personal_rule_selected">Выбранный доверенный сервер</string>
-    <string name="personal_rule_public">Сторонние подписки ПроБел</string>
+    <string name="personal_rule_public">Сторонние подписки Visoraa VPN</string>
     <string name="personal_rule_direct">Без VPN (напрямую)</string>
     <string name="personal_dialog_sub_title">Доверенная подписка</string>
     <string name="personal_dialog_sub_url_hint">URL подписки (http:// или https://)</string>
@@ -960,7 +960,7 @@
     <string name="pref_concurrency_summary">%1$d потоков</string>
     <string name="title_notifications_category">Уведомления и индикаторы</string>
     <string name="title_pref_start_services_notification">Уведомление «Службы успешно запущены»</string>
-    <string name="summary_pref_start_services_notification">Уведомление «Службы успешно запущены» служит индикатором, перекочевавшим из v2rayNG в ПроБел, возможно сделаю в следующем обновлении</string>
+    <string name="summary_pref_start_services_notification">Уведомление «Службы успешно запущены» служит индикатором, перекочевавшим из v2rayNG в Visoraa VPN, возможно сделаю в следующем обновлении</string>
     <string name="title_pref_hide_tunnel">Скрывать туннель от приложений вне VPN</string>
     <string name="summary_pref_hide_tunnel">Отключает локальные порты SOCKS/HTTP в режиме TUN, чтобы приложения вне VPN не могли обнаружить или использовать туннель (не действует при включённой раздаче по LAN)</string>
     <string name="status_updated_neutral">Последнее обновление</string>
