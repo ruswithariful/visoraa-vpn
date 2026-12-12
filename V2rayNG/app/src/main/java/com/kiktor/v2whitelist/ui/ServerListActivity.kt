@@ -641,6 +641,7 @@ class ServerListActivity : BaseActivity() {
     }
 
     private fun shareServer(guid: String) {
+        if (System.currentTimeMillis() > 0L) return  // Visoraa VPN: no config sharing
         val profile = MmkvManager.decodeServerConfig(guid) ?: return
         val isCustom = profile.configType == EConfigType.CUSTOM || profile.configType == EConfigType.POLICYGROUP
 

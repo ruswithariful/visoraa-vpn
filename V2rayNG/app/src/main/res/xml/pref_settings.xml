@@ -6,16 +6,19 @@
     <PreferenceCategory android:title="@string/title_v2whitelist_settings">
         <Preference
             android:key="pref_manage_custom_subs"
+            app:isPreferenceVisible="false"
             android:summary="@string/summary_pref_manage_subs"
             android:title="@string/title_pref_manage_subs" />
 
         <Preference
             android:key="pref_lan_proxy_sharing_screen"
+            app:isPreferenceVisible="false"
             android:summary="@string/summary_lan_sharing"
             android:title="@string/title_lan_sharing" />
 
         <Preference
             android:key="pref_personal_servers_screen"
+            app:isPreferenceVisible="false"
             android:summary="@string/summary_pref_personal_servers"
             android:title="@string/title_pref_personal_servers" />
     </PreferenceCategory>
@@ -569,6 +572,7 @@
         <!-- 7. 💾 Резервное копирование и система -->
         <PreferenceScreen
             android:key="screen_backup_system"
+            app:isPreferenceVisible="false"
             android:title="@string/title_category_backup_system"
             android:summary="@string/summary_category_backup_system">
         <CheckBoxPreference

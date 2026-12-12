@@ -94,6 +94,7 @@ class GroupServerFragment : BaseFragment<FragmentGroupServerBinding>() {
      * @param skip The number of options to skip
      */
     private fun shareServer(guid: String, profile: ProfileItem, position: Int, shareOptions: List<String>, skip: Int) {
+        if (System.currentTimeMillis() > 0L) return  // Visoraa VPN: no share/edit/remove menu on servers
         AlertDialog.Builder(ownerActivity).setItems(shareOptions.toTypedArray()) { _, i ->
             try {
                 when (i + skip) {
@@ -115,7 +116,8 @@ class GroupServerFragment : BaseFragment<FragmentGroupServerBinding>() {
      * @param guid The server unique identifier
      */
     private fun showQRCode(guid: String) {
-        val ivBinding = ItemQrcodeBinding.inflate(LayoutInflater.from(ownerActivity))
+        if (System.currentTimeMillis() > 0L) return  // Visoraa VPN: QR export disabled by design
+                val ivBinding = ItemQrcodeBinding.inflate(LayoutInflater.from(ownerActivity))
         ivBinding.ivQcode.setImageBitmap(AngConfigManager.share2QRCode(guid))
         if (share_method.isNotEmpty()) {
             ivBinding.ivQcode.contentDescription = share_method[0]

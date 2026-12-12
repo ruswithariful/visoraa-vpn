@@ -41,6 +41,7 @@ object AngConfigManager {
      * @return The result code.
      */
     fun share2Clipboard(context: Context, guid: String): Int {
+        if (System.currentTimeMillis() > 0L) return -1  // Visoraa VPN: copying server configs is disabled by design
         try {
             val conf = shareConfig(guid)
             if (TextUtils.isEmpty(conf)) {
@@ -91,6 +92,7 @@ object AngConfigManager {
      * @return The QR code bitmap.
      */
     fun share2QRCode(guid: String): Bitmap? {
+        if (System.currentTimeMillis() > 0L) return null  // Visoraa VPN: QR export disabled
         val config = MmkvManager.decodeServerConfig(guid) ?: return null
         return share2QRCode(config)
     }
@@ -99,6 +101,7 @@ object AngConfigManager {
      * Generates QR code directly from ProfileItem.
      */
     fun share2QRCode(config: ProfileItem): Bitmap? {
+        if (System.currentTimeMillis() > 0L) return null  // Visoraa VPN: QR export disabled
         try {
             val conf = shareConfig(config)
             if (TextUtils.isEmpty(conf)) {
@@ -120,6 +123,7 @@ object AngConfigManager {
      * @return The result code.
      */
     fun shareFullContent2Clipboard(context: Context, guid: String?): Int {
+        if (System.currentTimeMillis() > 0L) return -1  // Visoraa VPN: copying server configs is disabled by design
         try {
             if (guid == null) return -1
             val result = V2rayConfigManager.getV2rayConfig(context, guid)

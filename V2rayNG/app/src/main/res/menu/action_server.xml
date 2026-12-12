@@ -6,9 +6,11 @@
         android:icon="@drawable/ic_delete_24dp"
         android:title="@string/menu_item_del_config"
         app:showAsAction="ifRoom" />
+    <!-- Visoraa VPN: config export removed
     <item
         android:id="@+id/save_config"
         android:icon="@drawable/ic_action_done"
         android:title="@string/menu_item_save_config"
         app:showAsAction="ifRoom" />
+    -->
 </menu>
