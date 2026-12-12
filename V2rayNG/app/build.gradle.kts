@@ -70,8 +70,19 @@ android {
         ?: (project.findProperty("enableR8") as? String)?.toBoolean()
         ?: false
 
+    signingConfigs {
+        create("visoraa") {
+            storeFile = rootProject.file("signing/visoraa.p12")
+            storePassword = "visoraa-vpn-2026"
+            keyAlias = "visoraa"
+            keyPassword = "visoraa-vpn-2026"
+            storeType = "PKCS12"
+        }
+    }
+
     buildTypes {
         debug {
+            signingConfig = signingConfigs.getByName("visoraa")
             isMinifyEnabled = enableR8
             if (enableR8) {
                 proguardFiles(
