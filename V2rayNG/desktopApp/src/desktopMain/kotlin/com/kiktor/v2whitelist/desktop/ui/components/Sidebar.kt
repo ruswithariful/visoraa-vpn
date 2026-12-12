@@ -117,16 +117,17 @@ fun Sidebar(
             Spacer(Modifier.height(8.dp))
 
             // 3. Управление подписками
-            NavItem(
-                icon = Icons.Default.CloudDownload,
-                label = strings.subscriptions,
-                selected = currentTab == DesktopTab.SUBSCRIPTIONS,
-                onClick = { onTabSelected(DesktopTab.SUBSCRIPTIONS) }
-            )
-
-            Spacer(Modifier.height(8.dp))
-
-            // 4. ЭСАП / ASAP
+// Visoraa: the subscription list (other providers) is hidden from users — see skill ref vpn-visoraa.md
+//             NavItem(
+//                 icon = Icons.Default.CloudDownload,
+//                 label = strings.subscriptions,
+//                 selected = currentTab == DesktopTab.SUBSCRIPTIONS,
+//                 onClick = { onTabSelected(DesktopTab.SUBSCRIPTIONS) }
+//             )
+// 
+//             Spacer(Modifier.height(8.dp))
+// 
+//             // 4. ЭСАП / ASAP
             NavItem(
                 icon = Icons.Default.Insights,
                 label = strings.esapTab,
