@@ -233,8 +233,8 @@
     <string name="summary_pref_double_column_display">設定檔清單以雙列顯示，允許在螢幕上顯示更多內容。需要重啟應用生效。</string>
 
     <!-- AboutActivity -->
-    <string name="title_pref_feedback">意見回饋</string>
-    <string name="summary_pref_feedback">前往 GitHub 回報錯誤</string>
+    <string name="title_pref_feedback">Telegram</string>
+    <string name="summary_pref_feedback">Telegram: @HelloVisoraa</string>
     <string name="summary_pref_tg_group">加入 Telegram 群組</string>
     <string name="toast_tg_app_not_found">未找到 Telegram 應用程式</string>
     <string name="title_privacy_policy">隱私權政策</string>
