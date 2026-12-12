@@ -448,7 +448,7 @@ class DesktopAppState(
     val connectionCheckServiceUrl = MutableStateFlow(settingsRepo.getString("pref_conn_check_url", "https://api.ip.sb/geoip"))
     val tunSelfTestUrl = MutableStateFlow(settingsRepo.getString("pref_tun_self_test_url", ""))
 
-    // Обновления приложения ПроБел
+    // Обновления приложения Visoraa VPN
     val isCheckingAppUpdate = MutableStateFlow(false)
     val availableAppUpdate = MutableStateFlow<CheckUpdateResult?>(null)
     val showAppUpdateDialog = MutableStateFlow(false)
@@ -605,7 +605,7 @@ class DesktopAppState(
         )
         syncLoopbackProxyAuthenticator()
         notifyEsapPrecompute()
-        GeekModeLogger.log("DesktopApp", "v2whitelist Desktop инициализирован по спецификации UI ПроБел.")
+        GeekModeLogger.log("DesktopApp", "v2whitelist Desktop инициализирован по спецификации UI Visoraa VPN.")
 
         smartConnectManager.onStageChanged = { _, text ->
             _smartConnectStatus.value = text
@@ -4054,8 +4054,8 @@ class DesktopAppState(
     }
 
     private fun showDesktopUpdateNotification(version: String) {
-        val title = "Доступно обновление ПроБел v$version"
-        val message = "Откройте ПроБел, чтобы скачать и установить новую версию."
+        val title = "Доступно обновление Visoraa VPN v$version"
+        val message = "Откройте Visoraa VPN, чтобы скачать и установить новую версию."
         scope.launch(Dispatchers.IO) {
             runCatching {
                 when {
@@ -4087,7 +4087,7 @@ class DesktopAppState(
             isCheckingAppUpdate.value = true
             appUpdateCheckMessage.value = null
             try {
-                GeekModeLogger.log("UpdateChecker", "Проверка обновлений ПроБел (manual=$manual, beta=${receiveBetaUpdates.value})...")
+                GeekModeLogger.log("UpdateChecker", "Проверка обновлений Visoraa VPN (manual=$manual, beta=${receiveBetaUpdates.value})...")
                 val platform = getDesktopTargetPlatform()
                 var result: CheckUpdateResult? = null
 

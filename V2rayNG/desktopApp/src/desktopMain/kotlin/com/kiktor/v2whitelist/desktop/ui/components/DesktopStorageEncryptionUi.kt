@@ -41,7 +41,7 @@ fun DesktopStorageUnlockWindow(
         onCloseRequest = onExit,
         state = windowState,
         resizable = false,
-        title = "ПроБел — Разблокировка хранилища"
+        title = "Visoraa VPN — Разблокировка хранилища"
     ) {
         DesktopTheme {
             val scope = rememberCoroutineScope()

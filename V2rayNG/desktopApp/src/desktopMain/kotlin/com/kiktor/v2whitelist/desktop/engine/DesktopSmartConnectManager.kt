@@ -395,7 +395,7 @@ class DesktopSmartConnectManager(
             }
 
             // ══════════════════════════════════════════════════════════════════════════════
-            // Поиск по сторонним подпискам ПроБел (Public Subscriptions)
+            // Поиск по сторонним подпискам Visoraa VPN (Public Subscriptions)
             // ══════════════════════════════════════════════════════════════════════════════
             val allServers = serverRepo.serversFlow.value
             val allPublicServers = allServers.filter {

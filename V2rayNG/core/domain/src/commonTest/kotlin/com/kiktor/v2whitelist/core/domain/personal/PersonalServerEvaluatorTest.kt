@@ -161,7 +161,7 @@ class PersonalServerEvaluatorTest {
         assertTrue(decisionBlacklist is PersonalConnectDecision.ScanPersonalPool)
         assertEquals(2, decisionBlacklist.candidates.size)
 
-        // При сценарии БС -> переключение на сторонние подписки ПроБел
+        // При сценарии БС -> переключение на сторонние подписки Visoraa VPN
         val decisionWhitelist = PersonalServerEvaluator.evaluateScenario(
             config = config,
             effectiveScenario = AppScenario.WHITELIST,

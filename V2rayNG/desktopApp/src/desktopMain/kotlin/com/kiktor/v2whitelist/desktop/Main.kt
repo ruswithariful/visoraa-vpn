@@ -540,7 +540,7 @@ fun main() {
         }
     }
     if (!DesktopStorageManager.acquireSingleInstanceLock()) {
-        System.err.println("Экземпляр приложения ПроБел (v2whitelist) уже запущен.")
+        System.err.println("Экземпляр приложения Visoraa VPN (v2whitelist) уже запущен.")
         return
     }
     if (!osNameLower.contains("win")) {

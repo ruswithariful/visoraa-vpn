@@ -179,9 +179,9 @@ class DesktopTunManagerTest {
 
     @Test
     fun testParseServiceExePathExtractsWindowsCyrillicPath() {
-        val pingJson = """{"status":"ok","service":"v2w-service","version":"1.2.8","exe_path":"D:\\Distr\\ПроБел\\v2whitelist_2\\bin\\v2w-service.exe","tun_active":false}"""
+        val pingJson = """{"status":"ok","service":"v2w-service","version":"1.2.8","exe_path":"D:\\Distr\\Visoraa VPN\\v2whitelist_2\\bin\\v2w-service.exe","tun_active":false}"""
         assertEquals(
-            """D:\Distr\ПроБел\v2whitelist_2\bin\v2w-service.exe""",
+            """D:\Distr\Visoraa VPN\v2whitelist_2\bin\v2w-service.exe""",
             DesktopTunManager.parseServiceExePath(pingJson)
         )
         assertEquals(null, DesktopTunManager.parseServiceExePath("""{"status":"ok"}"""))

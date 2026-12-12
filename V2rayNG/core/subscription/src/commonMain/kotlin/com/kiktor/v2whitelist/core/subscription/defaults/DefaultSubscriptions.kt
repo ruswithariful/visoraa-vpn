@@ -277,7 +277,7 @@ object DefaultSubscriptions {
             targetScenarios = listOf(CustomSubData.SCENARIO_WHITELIST)
         ),
 
-        // --- 27. VLESS-PO-GRIBI (из прошлых версий ПроБел) ---
+        // --- 27. VLESS-PO-GRIBI (из прошлых версий Visoraa VPN) ---
         CustomSubData(
             id = "def_hiztin_gribi",
             name = "VLESS-PO-GRIBI (Альтернативные маршруты) [github/hiztin]",

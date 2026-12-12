@@ -124,9 +124,9 @@ compose.desktop {
             val macMajor = targetPackageVersion.substringBefore('.').toIntOrNull() ?: 0
             val effectiveVersion = if (currentOs.isMacOsX && macMajor < 1) "1.0.0" else targetPackageVersion
 
-            packageName = "v2whitelist"
+            packageName = "VisoraaVPN"
             packageVersion = effectiveVersion
-            description = "ProBel - v2whitelist Desktop"
+            description = "Visoraa VPN for Windows — free VPN client"
             vendor = "NullCore"
             copyright = "Copyright (c) 2026 NullCore"
             appResourcesRootDir.set(project.layout.projectDirectory.dir("package-resources"))

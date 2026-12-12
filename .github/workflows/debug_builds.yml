@@ -252,8 +252,10 @@ jobs:
           mkdir -p V2rayNG/desktopApp/assets
           
           XRAY_VER="v26.10.31"
+          # Git Bash on the Windows runner has no `unzip` — use Python instead
+          extract_zip() { python3 -m zipfile -e "$1" "$2" 2>/dev/null || python -m zipfile -e "$1" "$2"; }
           curl -fsSL --proto '=https' --tlsv1.2 -o xray.zip "https://github.com/XTLS/Xray-core/releases/download/${XRAY_VER}/${{ matrix.xray_asset }}"
-          unzip -q xray.zip -d xray_tmp
+          extract_zip xray.zip xray_tmp
           
           cp xray_tmp/xray${{ matrix.binary_ext }} V2rayNG/desktopApp/bin/
           cp xray_tmp/geoip.dat V2rayNG/desktopApp/assets/
@@ -268,16 +270,17 @@ jobs:
         shell: bash
         run: |
           TUN2SOCKS_VER="v2.5.2"
+          extract_zip() { python3 -m zipfile -e "$1" "$2" 2>/dev/null || python -m zipfile -e "$1" "$2"; }
           curl -fsSL --proto '=https' --tlsv1.2 -o tun2socks.zip "https://github.com/xjasonlyu/tun2socks/releases/download/${TUN2SOCKS_VER}/${{ matrix.tun2socks_asset }}" || true
           if [ -f tun2socks.zip ]; then
-            unzip -q tun2socks.zip -d tun2socks_tmp || true
+            extract_zip tun2socks.zip tun2socks_tmp || true
             find tun2socks_tmp -name "tun2socks*" -type f -exec cp {} V2rayNG/desktopApp/bin/tun2socks${{ matrix.binary_ext }} \; || true
             rm -rf tun2socks.zip tun2socks_tmp
           fi
 
           if [ "${{ matrix.platform }}" == "windows" ]; then
             curl -fsSL --proto '=https' --tlsv1.2 -o wintun.zip "https://www.wintun.net/builds/wintun-0.14.1.zip"
-            unzip -q wintun.zip -d wintun_tmp
+            extract_zip wintun.zip wintun_tmp
             cp wintun_tmp/wintun/bin/amd64/wintun.dll V2rayNG/desktopApp/bin/
             rm -rf wintun.zip wintun_tmp
           fi
@@ -341,7 +344,11 @@ jobs:
         if: matrix.platform == 'linux'
         shell: bash
         run: |
-          APP_DIR="V2rayNG/desktopApp/build/compose/binaries/main/app/v2whitelist"
+          APP_DIR="V2rayNG/desktopApp/build/compose/binaries/main/app/VisoraaVPN"
+          if [ ! -d "$APP_DIR" ]; then
+            APP_DIR=$(find V2rayNG/desktopApp/build/compose/binaries/main/app -mindepth 1 -maxdepth 1 -type d | head -n 1)
+          fi
+          echo "APP_DIR=$APP_DIR"
           mkdir -p "$APP_DIR/bin" "$APP_DIR/lib/app/resources/bin" "$APP_DIR/lib/app/resources/assets"
           cp -a V2rayNG/desktopApp/bin/* "$APP_DIR/bin/"
           cp -a V2rayNG/desktopApp/bin/* "$APP_DIR/lib/app/resources/bin/"
@@ -455,3 +462,45 @@ jobs:
           name: v2whitelist-${{ matrix.os_name }}-debug-v0.0.1
           path: release-desktop/*
           retention-days: 14
+
+      # ---- Visoraa: stable file names + a public release for Windows ------
+      # The site links to:
+      #   https://github.com/<owner>/<repo>/releases/download/windows-latest/visoraa-vpn-windows-setup.msi
+      - name: Visoraa names for the Windows downloads
+        if: matrix.platform == 'windows'
+        shell: bash
+        run: |
+          cd release-desktop
+          MSI="$(ls *.msi 2>/dev/null | head -n 1 || true)"
+          ZIP="$(ls *portable*.zip 2>/dev/null | head -n 1 || true)"
+          [ -n "$MSI" ] && cp "$MSI" visoraa-vpn-windows-setup.msi && echo "installer: $MSI"
+          [ -n "$ZIP" ] && cp "$ZIP" visoraa-vpn-windows-portable.zip && echo "portable : $ZIP"
+          rm -f visoraa-vpn-windows.sha256
+          for f in visoraa-vpn-windows-setup.msi visoraa-vpn-windows-portable.zip; do
+            [ -f "$f" ] && sha256sum "$f" >> visoraa-vpn-windows.sha256
+          done
+          ls -la
+          cat visoraa-vpn-windows.sha256 2>/dev/null || true
+
+      - name: Publish the Windows build as a release asset
+        if: matrix.platform == 'windows' && (github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/'))
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: windows-latest
+          name: Visoraa VPN — Windows (последняя сборка)
+          body: |
+            Сборка клиента Visoraa VPN для Windows.
+
+            * `visoraa-vpn-windows-setup.msi` — обычный установщик (двойной клик, «Далее»).
+            * `visoraa-vpn-windows-portable.zip` — без установки: распаковать и запустить `VisoraaVPN.exe`.
+            * `visoraa-vpn-windows.sha256` — контрольные суммы.
+
+            Собрано из открытого исходного кода (GPL-3.0, форк v2whitelist/ПроБел).
+          files: |
+            release-desktop/visoraa-vpn-windows-setup.msi
+            release-desktop/visoraa-vpn-windows-portable.zip
+            release-desktop/visoraa-vpn-windows.sha256
+          prerelease: true
+          make_latest: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

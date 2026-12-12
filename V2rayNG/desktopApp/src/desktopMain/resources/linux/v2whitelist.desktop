@@ -4,6 +4,6 @@ Name=v2whitelist
 Exec=v2whitelist %u
 Icon=v2whitelist
 Categories=Network;
-Comment=ПроБел — v2whitelist Desktop
+Comment=Visoraa VPN — v2whitelist Desktop
 Terminal=false
 
