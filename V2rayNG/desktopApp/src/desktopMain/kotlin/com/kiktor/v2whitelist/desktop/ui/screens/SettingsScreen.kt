@@ -638,7 +638,8 @@ fun SettingsScreen(
                 .horizontalScroll(categoryScrollState),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            DesktopSettingsCategory.entries.forEach { category ->
+            DesktopSettingsCategory.entries.filter { it != DesktopSettingsCategory.PERSONAL_SERVERS &&
+                it != DesktopSettingsCategory.BACKUP_DATA }.forEach { category ->
                 val isSelected = selectedCategory == category
                 Surface(
                     shape = RoundedCornerShape(10.dp),

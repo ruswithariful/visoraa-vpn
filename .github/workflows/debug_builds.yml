@@ -394,7 +394,7 @@ jobs:
           ARCH=x86_64 /tmp/squashfs-root/AppRun --no-appstream --runtime-file /tmp/runtime-x86_64 "$BUILD_DIR" "$GITHUB_WORKSPACE/V2rayNG/desktopApp/build/compose/binaries/main/v2whitelist-v0.0.1-linux-x86_64.AppImage"
           
           cd "$GITHUB_WORKSPACE/V2rayNG/desktopApp/build/compose/binaries/main"
-          tar -czf v2whitelist-v0.0.1-linux-x86_64.tar.gz "$(basename "$APP_DIR")"
+          tar -czf v2whitelist-v0.0.1-linux-x86_64.tar.gz "app/$(basename "$APP_DIR")"
 
       - name: Prepare Debug Artifacts
         shell: bash

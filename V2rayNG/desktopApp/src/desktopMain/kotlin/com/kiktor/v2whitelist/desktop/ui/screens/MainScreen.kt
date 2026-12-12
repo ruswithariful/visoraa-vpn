@@ -761,29 +761,10 @@ fun MainScreen(
                 }
             }
 
-            Spacer(Modifier.height(80.dp)) // отступ под нижнюю кнопку QR
+            Spacer(Modifier.height(16.dp))
         }
 
-        // ================= 7. КНОПКА QR В ПРАВОМ НИЖНЕМ УГЛУ =================
-        FloatingActionButton(
-            onClick = {
-                val current = activeProfile ?: servers.firstOrNull()?.second
-                if (current != null) {
-                    qrProfile = current
-                } else {
-                    state.copyToClipboard("", strings.noActiveServer)
-                }
-            },
-            shape = RoundedCornerShape(16.dp),
-            containerColor = MaterialTheme.colorScheme.primary,
-            contentColor = Color.Black,
-            modifier = Modifier
-                .align(Alignment.BottomEnd)
-                .padding(24.dp)
-                .size(54.dp)
-        ) {
-            Icon(Icons.Default.QrCode2, contentDescription = strings.qrShowCode, modifier = Modifier.size(26.dp))
-        }
+        // Visoraa VPN: the QR / config button was removed on purpose
 
         // Диалог настройки режима, скорости и проверки сервисов
         ModeSettingsDialog(state = state)

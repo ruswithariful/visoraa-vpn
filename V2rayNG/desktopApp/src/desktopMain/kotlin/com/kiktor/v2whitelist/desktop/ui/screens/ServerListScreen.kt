@@ -488,16 +488,8 @@ fun ServerListScreen(
                                     onSpeedTest = { state.runServerSpeedTest(entry.guid) },
                                     onToggleVip = { state.toggleServerVip(entry.guid) },
                                     onRetest = { state.reinspectServer(entry.guid) },
-                                    onShare = {
-                                        val shareUri = UniversalConfigParser.toUri(entry.profile).orEmpty()
-                                        if (shareUri.isNotBlank()) {
-                                            state.copyToClipboard(
-                                                shareUri,
-                                                entry.profile.remarks.ifBlank { strings.serverListBtnShare }
-                                            )
-                                        }
-                                    },
-                                    onShowQr = { qrProfile = entry.profile },
+                                    onShare = { /* Visoraa VPN: sharing a server config is disabled */ },
+                                    onShowQr = { /* Visoraa VPN: QR codes are disabled */ },
                                     onDelete = { state.deleteServer(entry.guid) }
                                 )
                             }
@@ -545,16 +537,8 @@ fun ServerListScreen(
                                     onSpeedTest = { state.runServerSpeedTest(entry.guid) },
                                     onToggleVip = { state.toggleServerVip(entry.guid) },
                                     onRetest = { state.reinspectServer(entry.guid) },
-                                    onShare = {
-                                        val shareUri = UniversalConfigParser.toUri(entry.profile).orEmpty()
-                                        if (shareUri.isNotBlank()) {
-                                            state.copyToClipboard(
-                                                shareUri,
-                                                entry.profile.remarks.ifBlank { strings.serverListBtnShare }
-                                            )
-                                        }
-                                    },
-                                    onShowQr = { qrProfile = entry.profile },
+                                    onShare = { /* Visoraa VPN: sharing a server config is disabled */ },
+                                    onShowQr = { /* Visoraa VPN: QR codes are disabled */ },
                                     onDelete = { state.deleteServer(entry.guid) }
                                 )
                             }
@@ -892,20 +876,6 @@ private fun ServerInspectionCard(
                                 text = if (isReinspecting) strings.serverListRetesting else strings.serverListBtnRetest,
                                 fontSize = 12.sp
                             )
-                        }
-
-                        OutlinedButton(
-                            onClick = onShare,
-                            shape = RoundedCornerShape(8.dp),
-                            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
-                        ) {
-                            Icon(Icons.Default.Share, contentDescription = null, modifier = Modifier.size(15.dp))
-                            Spacer(Modifier.width(4.dp))
-                            Text(strings.serverListBtnShare, fontSize = 12.sp)
-                        }
-
-                        IconButton(onClick = onShowQr) {
-                            Icon(Icons.Default.QrCode, contentDescription = "QR", modifier = Modifier.size(18.dp))
                         }
 
                         IconButton(onClick = onDelete) {
