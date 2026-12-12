@@ -123,6 +123,16 @@ jobs:
         run: chmod +x gradlew
         working-directory: V2rayNG
 
+      - name: Use the fixed project signing key as the debug keystore
+        run: |
+          mkdir -p ~/.android
+          keytool -importkeystore -noprompt \
+            -srckeystore signing/visoraa.p12 -srcstoretype PKCS12 \
+            -srcstorepass 'visoraa-vpn-2026' -srcalias visoraa \
+            -destkeystore ~/.android/debug.keystore -deststoretype JKS \
+            -deststorepass android -destkeypass android -destalias androiddebugkey
+          keytool -list -keystore ~/.android/debug.keystore -storepass android | grep -i androiddebugkey
+
       - name: Build Unsigned Debug APKs (v0.0.1.debug)
         run: |
           ./gradlew assembleFdroidDebug -PVERSION_NAME=0.0.1.debug -PversionName=0.0.1.debug -PENABLE_R8=true --no-daemon --stacktrace
