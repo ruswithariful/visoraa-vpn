@@ -565,10 +565,10 @@
     <string name="update_failed_download">دانلود فایل APK ناموفق بود</string>
     <string name="update_install_permission_required">اجازه نصب به‌روزرسانی‌ها از این منبع را در تنظیمات فعال کنید</string>
     <string name="about_app_description">برنامه Visoraa VPN یک کلاینت سبک و بهینه‌سازی‌شده برای عبور از سانسور اینترنت، کاهش سرعت و محدودیت‌های لیست سفید با دسترسی سریع و پایدار است.</string>
-    <string name="about_app_license">مجوز پروژه: GNU GPLv3</string>
-    <string name="about_app_tg_channel">کانال تلگرام</string>
-    <string name="about_app_source_code">سورس کد (GitHub):</string>
-    <string name="about_app_dev_profile">پروفایل توسعه‌دهنده:</string>
+    <string name="about_app_license"></string>
+    <string name="about_app_tg_channel">Telegram</string>
+    <string name="about_app_source_code">Visoraa IT</string>
+    <string name="about_app_dev_profile">Visoraa VPN</string>
     <string name="about_version_format">نسخه: v%s</string>
     <string name="onboarding_purpose_title">برنامه را برای چه منظوری نیاز دارید؟</string>
     <string name="onboarding_purpose_subtitle">سناریوی اصلی خود را انتخاب کنید. برنامه به‌طور خودکار اشتراک‌های مناسب را پیکربندی می‌کند (همیشه در تنظیمات قابل تغییر است).</string>
@@ -851,7 +851,7 @@
     <string name="summary_pref_v2w_full_verify_mode">آزمایش ۲۰۴، سرویس‌ها و نود خروجی به صورت ناهمزمان در v2w-core؛ هسته Xray فقط سرعت را می‌سنجد</string>
     <string name="geek_mode_btn_share_logs">اشتراک‌گذاری گزارش‌ها (ZIP)</string>
     <string name="geek_mode_btn_clear_logs">پاک کردن</string>
-    <string name="geek_mode_share_logs_chooser">اشتراک‌گذاری عیب‌یابی ProBel</string>
+    <string name="geek_mode_share_logs_chooser">اشتراک‌گذاری عیب‌یابی Visoraa VPN</string>
     <string name="geek_mode_share_logs_error">خروجی گرفتن از گزارش‌ها ناموفق بود</string>
     <string name="menu_item_make_exit_node">تنظیم به عنوان نود خروجی</string>
     <string name="menu_item_remove_exit_node">حذف نود خروجی</string>
@@ -893,7 +893,7 @@
     <string name="personal_rule_default">پیش‌فرض (سرور انتخاب‌شده)</string>
     <string name="personal_rule_auto">انتخاب خودکار از مورد اعتماد</string>
     <string name="personal_rule_selected">سرور مورد اعتماد انتخاب‌شده</string>
-    <string name="personal_rule_public">اشتراک‌های متفرقه ProBel</string>
+    <string name="personal_rule_public">اشتراک‌های متفرقه Visoraa VPN</string>
     <string name="personal_rule_direct">بدون VPN (مستقیم)</string>
     <string name="personal_dialog_sub_title">اشتراک مورد اعتماد</string>
     <string name="personal_dialog_sub_url_hint">نشانی اشتراک (http:// یا https://)</string>
@@ -917,7 +917,7 @@
     <string name="personal_sub_single_updated">اشتراک \"%1$s\" به‌روزرسانی شد (%2$d سرور)</string>
     <string name="title_notifications_category">اعلان‌ها و نشانگرها</string>
     <string name="title_pref_start_services_notification">اعلان «سرویس‌ها با موفقیت اجرا شدند»</string>
-    <string name="summary_pref_start_services_notification">اعلان «سرویس‌ها با موفقیت اجرا شدند» یک نشانگر به‌جامانده از v2rayNG به ProBel است که ممکن است در نسخه بعدی حذف شود</string>
+    <string name="summary_pref_start_services_notification">اعلان «سرویس‌ها با موفقیت اجرا شدند» یک نشانگر به‌جامانده از v2rayNG به Visoraa VPN است که ممکن است در نسخه بعدی حذف شود</string>
     <string name="title_pref_hide_tunnel">پنهان کردن تونل از برنامه‌های خارج از VPN</string>
     <string name="summary_pref_hide_tunnel">پورت‌های محلی SOCKS/HTTP را در حالت TUN غیرفعال می‌کند تا برنامه‌های مستثنی نتوانند تونل VPN را تشخیص دهند یا از آن استفاده کنند (هنگام اشتراک‌گذاری LAN اعمال نمی‌شود)</string>
     <string name="status_updated_neutral">آخرین به‌روزرسانی</string>

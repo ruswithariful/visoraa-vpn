@@ -599,7 +599,7 @@ interface AppStrings {
 
 object StringsRu : AppStrings {
     override val appName: String = "Visoraa VPN"
-    override val appTitle: String = "Visoraa VPN — v2whitelist"
+    override val appTitle: String = "Visoraa VPN"
     override val menu: String = "Меню"
     override val subscriptions: String = "Подписки"
     override val geekMode: String = "Geek Mode"
@@ -874,7 +874,7 @@ object StringsRu : AppStrings {
     override val catFailover: String = "Failover"
     override val catFailoverDesc: String = "Авто-переключение серверов при сбоях соединения, Smart Failover и статус сети"
     override val catUpdates: String = "Обновление"
-    override val catUpdatesDesc: String = "Фоновое обновление подписок и проверка новых версий Visoraa VPN на GitHub"
+    override val catUpdatesDesc: String = "Фоновое обновление подписок и проверка новых версий Visoraa VPN"
     override val catRouting: String = "Маршрутизация"
     override val catRoutingDesc: String = "Обход блокировок РФ, сплит-туннелинг по доменам и конечный узел (цепочка)"
     override val catPersonalServers: String = "Доверенные сервера"
@@ -951,7 +951,7 @@ object StringsRu : AppStrings {
     override val cardAppUpdates: String = "Обновления приложения"
     override val cardAppUpdatesDesc: String = "Контроль версий и проверка релизов на GitHub"
     override val autoCheckUpdates: String = "Автоматически проверять обновления"
-    override val autoCheckUpdatesDesc: String = "Уведомлять о выходе новых релизов Visoraa VPN"
+    override val autoCheckUpdatesDesc: String = "Уведомлять о выходе новых версий Visoraa VPN"
     override val betaUpdates: String = "Получать бета-версии"
     override val betaUpdatesDesc: String = "Ранний доступ к новым функциям и оптимизациям"
     override val cardRoutingBypass: String = "Обход блокировок и Proxy Chaining"
@@ -1182,7 +1182,7 @@ object StringsRu : AppStrings {
 
 object StringsEn : AppStrings {
     override val appName: String = "ProBel"
-    override val appTitle: String = "ProBel — v2whitelist"
+    override val appTitle: String = "Visoraa VPN"
     override val menu: String = "Menu"
     override val subscriptions: String = "Subscriptions"
     override val geekMode: String = "Geek Mode"
@@ -1765,7 +1765,7 @@ object StringsEn : AppStrings {
 
 object StringsZh : AppStrings {
     override val appName: String = "Visoraa VPN"
-    override val appTitle: String = "Visoraa VPN — v2whitelist"
+    override val appTitle: String = "Visoraa VPN"
     override val menu: String = "菜单"
     override val subscriptions: String = "订阅设置"
     override val geekMode: String = "极客模式"
@@ -2291,7 +2291,7 @@ object StringsZh : AppStrings {
 
 object StringsFa : AppStrings {
     override val appName: String = "پروبل"
-    override val appTitle: String = "Visoraa VPN — v2whitelist"
+    override val appTitle: String = "Visoraa VPN"
     override val menu: String = "منو"
     override val subscriptions: String = "اشتراک‌ها"
     override val geekMode: String = "حالت حرفه‌ای (Geek)"

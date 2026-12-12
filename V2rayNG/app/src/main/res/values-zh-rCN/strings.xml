@@ -562,10 +562,10 @@
     <string name="update_failed_download">下载 APK 失败</string>
     <string name="update_install_permission_required">请在设置中允许从此来源安装更新</string>
     <string name="about_app_description">Visoraa VPN 是专为突破网络审查、限速和白名单管控打造的轻量高效客户端，提供稳定快速的连接体验。</string>
-    <string name="about_app_license">开源协议: GNU GPLv3</string>
-    <string name="about_app_tg_channel">Telegram 频道</string>
-    <string name="about_app_source_code">源代码 (GitHub):</string>
-    <string name="about_app_dev_profile">开发者主页:</string>
+    <string name="about_app_license"></string>
+    <string name="about_app_tg_channel">Telegram</string>
+    <string name="about_app_source_code">Visoraa IT</string>
+    <string name="about_app_dev_profile">Visoraa VPN</string>
     <string name="about_version_format">版本: v%s</string>
     <string name="onboarding_purpose_title">您打算如何使用 Visoraa VPN？</string>
     <string name="onboarding_purpose_subtitle">选择您的主要使用场景。应用将自动配置合适的订阅源（可在设置中随时调整）。</string>
@@ -855,7 +855,7 @@
     <string name="summary_pref_v2w_full_verify_mode">204、服务与出口节点校验均在 v2w-core 中异步完成；Xray 仅用于测速</string>
     <string name="geek_mode_btn_share_logs">分享日志 (ZIP)</string>
     <string name="geek_mode_btn_clear_logs">清空</string>
-    <string name="geek_mode_share_logs_chooser">分享 ProBel 诊断报告</string>
+    <string name="geek_mode_share_logs_chooser">分享 Visoraa VPN 诊断报告</string>
     <string name="geek_mode_share_logs_error">无法导出诊断日志</string>
     <string name="menu_item_make_exit_node">设为出口节点</string>
     <string name="menu_item_remove_exit_node">取消出口节点</string>
@@ -921,7 +921,7 @@
     <string name="personal_sub_single_updated">订阅 \"%1$s\" 已更新（%2$d 个服务器）</string>
     <string name="title_notifications_category">通知与状态指示</string>
     <string name="title_pref_start_services_notification">\"服务已启动\" 通知</string>
-    <string name="summary_pref_start_services_notification">\"服务已成功启动\" 通知是从 v2rayNG 沿用至 ProBel 的状态提示，可能会在后续更新中移除</string>
+    <string name="summary_pref_start_services_notification">\"服务已成功启动\" 通知是从 v2rayNG 沿用至 Visoraa VPN 的状态提示，可能会在后续更新中移除</string>
     <string name="title_pref_hide_tunnel">对 VPN 外的应用隐藏隧道</string>
     <string name="summary_pref_hide_tunnel">在 TUN 模式下关闭本地 SOCKS/HTTP 代理端口，使未走代理的应用无法检测或使用 VPN 隧道（开启局域网代理共享时不生效）</string>
     <string name="status_updated_neutral">最近更新</string>

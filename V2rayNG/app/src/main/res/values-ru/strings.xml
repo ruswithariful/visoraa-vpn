@@ -712,10 +712,10 @@
 
     <!-- About Screen & Dialog -->
     <string name="about_app_description">Visoraa VPN представляет собой минималистичный и оптимизированный клиент. Главная цель проекта — обеспечить надежный обход ТСПУ (технических средств противодействия угрозам) и глушилок мобильной связи, предоставляя быстрый и бесперебойный доступ.</string>
-    <string name="about_app_license">Лицензия проекта: GNU GPLv3</string>
-    <string name="about_app_tg_channel">Telegram-канал</string>
-    <string name="about_app_source_code">Исходный код (GitHub):</string>
-    <string name="about_app_dev_profile">Профиль разработчика:</string>
+    <string name="about_app_license"></string>
+    <string name="about_app_tg_channel">Telegram</string>
+    <string name="about_app_source_code">Visoraa IT</string>
+    <string name="about_app_dev_profile">Visoraa VPN</string>
     <string name="about_version_format">Версия: v%s</string>
 
     <!-- Onboarding / Setup Wizard -->
@@ -1051,7 +1051,7 @@
     <string name="external_control_copy_all">Скопировать</string>
     <string name="external_control_copied">Команды скопированы в буфер обмена</string>
     <string name="tasker_title">Действие для автоматизации</string>
-    <string name="tasker_disabled_warning">Внешнее управление сейчас выключено в настройках v2whitelist. Включите его, чтобы команды Tasker / MacroDroid работали.</string>
+    <string name="tasker_disabled_warning">Внешнее управление сейчас выключено в настройках Visoraa VPN. Включите его, чтобы команды Tasker / MacroDroid работали.</string>
     <string name="tasker_btn_enable_now">Включить</string>
     <string name="tasker_action_connect">Подключиться (SmartConnect)</string>
     <string name="tasker_action_disconnect">Отключиться</string>

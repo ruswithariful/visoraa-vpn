@@ -4488,8 +4488,8 @@ class DesktopAppState(
 
     companion object {
         val APP_VERSION: String get() = com.kiktor.v2whitelist.desktop.DesktopBuildConfig.VERSION_NAME
-        const val GITHUB_REPO_API = "https://api.github.com/repos/NullCoreDeveloper/v2whitelist/releases"
-        const val GITHUB_RELEASES_WEB = "https://github.com/NullCoreDeveloper/v2whitelist/releases"
+        const val GITHUB_REPO_API = "https://api.github.com/repos/ruswithariful/visoraa-vpn/releases"
+        const val GITHUB_RELEASES_WEB = "https://github.com/ruswithariful/visoraa-vpn/releases"
 
         internal fun sanitizeSingleLineInput(raw: String): String =
             raw.replace("\r", "").replace("\n", "").trim()

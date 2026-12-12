@@ -6,8 +6,8 @@
     <string name="app_tile_name">Visoraa VPN</string>
     <string name="app_tile_first_use">First use of this feature, please use the app to add server</string>
     <string name="title_pref_add_qs_tile">Quick settings tile</string>
-    <string name="summary_pref_add_qs_tile">Add ProBel tile to notification panel for quick toggle</string>
-    <string name="msg_qs_tile_manual_hint">Pull down notification panel, tap Edit (pencil icon) and drag the ProBel tile</string>
+    <string name="summary_pref_add_qs_tile">Add Visoraa VPN tile to notification panel for quick toggle</string>
+    <string name="msg_qs_tile_manual_hint">Pull down notification panel, tap Edit (pencil icon) and drag the Visoraa VPN tile</string>
     <string name="navigation_drawer_open">Open navigation drawer</string>
     <string name="navigation_drawer_close">Close navigation drawer</string>
     <string name="migration_success">Data migration success!</string>
@@ -581,7 +581,7 @@
     <string name="geek_mode_logs_title">Logs (Real-time):</string>
     <string name="geek_mode_btn_share_logs">Share Logs (ZIP)</string>
     <string name="geek_mode_btn_clear_logs">Clear</string>
-    <string name="geek_mode_share_logs_chooser">Share ProBel Diagnostics</string>
+    <string name="geek_mode_share_logs_chooser">Share Visoraa VPN Diagnostics</string>
     <string name="geek_mode_share_logs_error">Failed to export logs</string>
     <string name="geek_mode_no_server">No server selected</string>
     <string name="geek_mode_unknown_config">Unknown config</string>
@@ -735,10 +735,10 @@
 
     <!-- About Screen & Dialog -->
     <string name="about_app_description">Visoraa VPN is a lightweight and optimized client designed to bypass network censorship, throttling, and whitelist-only restrictions, providing fast and uninterrupted access.</string>
-    <string name="about_app_license">Project License: GNU GPLv3</string>
-    <string name="about_app_tg_channel">Telegram Channel</string>
-    <string name="about_app_source_code">Source Code (GitHub):</string>
-    <string name="about_app_dev_profile">Developer Profile:</string>
+    <string name="about_app_license"></string>
+    <string name="about_app_tg_channel">Telegram</string>
+    <string name="about_app_source_code">Visoraa IT</string>
+    <string name="about_app_dev_profile">Visoraa VPN</string>
     <string name="about_version_format">Version: v%s</string>
 
     <!-- Onboarding / Setup Wizard -->
@@ -967,7 +967,7 @@
     <string name="pref_concurrency_summary">%1$d threads</string>
     <string name="title_notifications_category">Notifications &amp; Indicators</string>
     <string name="title_pref_start_services_notification">\"Start Services Success\" Notification</string>
-    <string name="summary_pref_start_services_notification">The \"Services started successfully\" notification serves as an indicator migrated from v2rayNG to ProBel, might do it in the next update</string>
+    <string name="summary_pref_start_services_notification">The \"Services started successfully\" notification serves as an indicator migrated from v2rayNG to Visoraa VPN, might do it in the next update</string>
     <string name="title_pref_hide_tunnel">Hide tunnel from apps outside VPN</string>
     <string name="summary_pref_hide_tunnel">Disable local SOCKS/HTTP proxy ports in TUN mode so bypassed apps cannot detect or use the VPN tunnel (ignored when LAN sharing is enabled)</string>
     <string name="status_updated_neutral">Last updated</string>
@@ -1058,7 +1058,7 @@
     <string name="external_control_copy_all">Copy</string>
     <string name="external_control_copied">Commands copied to clipboard</string>
     <string name="tasker_title">Automation Action</string>
-    <string name="tasker_disabled_warning">External control is currently disabled in v2whitelist settings. Enable it so Tasker / MacroDroid commands can work.</string>
+    <string name="tasker_disabled_warning">External control is currently disabled in Visoraa VPN settings. Enable it so Tasker / MacroDroid commands can work.</string>
     <string name="tasker_btn_enable_now">Enable now</string>
     <string name="tasker_action_connect">Connect (SmartConnect)</string>
     <string name="tasker_action_disconnect">Disconnect</string>

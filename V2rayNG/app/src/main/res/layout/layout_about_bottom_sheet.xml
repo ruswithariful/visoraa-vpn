@@ -16,6 +16,7 @@
 
     <TextView
         android:id="@+id/tv_version"
+        android:visibility="gone"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:textSize="14sp"
@@ -35,6 +36,8 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:id="@+id/tv_license"
+        android:visibility="gone"
         android:text="@string/about_app_license"
         android:textSize="14sp"
         android:textStyle="bold"
@@ -52,7 +55,7 @@
         android:id="@+id/tv_link_tg"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="https://t.me/NullCoreDeveloper"
+        android:text="https://t.me/HelloVisoraa"
         android:textSize="14sp"
         android:textColor="?android:attr/textColorLink"
         android:background="?android:attr/selectableItemBackground"
@@ -71,7 +74,7 @@
         android:id="@+id/tv_link_repo"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="https://github.com/NullCoreDeveloper/v2whitelist"
+        android:text="https://it.visoraa.com"
         android:textSize="14sp"
         android:textColor="?android:attr/textColorLink"
         android:background="?android:attr/selectableItemBackground"
@@ -90,7 +93,7 @@
         android:id="@+id/tv_link_profile"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="https://github.com/NullCoreDeveloper"
+        android:text="https://vpn.visoraa.com"
         android:textSize="14sp"
         android:textColor="?android:attr/textColorLink"
         android:background="?android:attr/selectableItemBackground"

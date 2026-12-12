@@ -245,15 +245,15 @@ class MainActivity : HelperBaseActivity() {
             val tvLinkProfile = bottomSheetView.findViewById<android.widget.TextView>(R.id.tv_link_profile)
 
             tvLinkTg?.setOnClickListener {
-                com.kiktor.v2whitelist.util.Utils.openUri(this, "https://t.me/NullCoreDeveloper")
+                com.kiktor.v2whitelist.util.Utils.openUri(this, "https://t.me/HelloVisoraa")
                 dismissAction()
             }
             tvLinkRepo?.setOnClickListener {
-                com.kiktor.v2whitelist.util.Utils.openUri(this, "https://github.com/NullCoreDeveloper/v2whitelist")
+                com.kiktor.v2whitelist.util.Utils.openUri(this, "https://it.visoraa.com")
                 dismissAction()
             }
             tvLinkProfile?.setOnClickListener {
-                com.kiktor.v2whitelist.util.Utils.openUri(this, "https://github.com/NullCoreDeveloper")
+                com.kiktor.v2whitelist.util.Utils.openUri(this, "https://vpn.visoraa.com")
                 dismissAction()
             }
 
@@ -1333,7 +1333,7 @@ class MainActivity : HelperBaseActivity() {
         } else {
             "v2whitelist_${version}_universal.apk"
         }
-        val directUrl = "https://github.com/NullCoreDeveloper/v2whitelist/releases/download/v$version/$apkName"
+        val directUrl = "https://github.com/ruswithariful/visoraa-vpn/releases/download/v$version/$apkName"
         
         val shareIntent = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
             type = "text/plain"
