@@ -6,11 +6,12 @@
         android:icon="@drawable/ic_delete_24dp"
         android:title="@string/menu_item_del_config"
         app:showAsAction="ifRoom" />
-    <!-- Visoraa VPN: config export removed
+    <!-- Visoraa VPN: the export item keeps its id (code references R.id.save_config)
+         but is never shown to the user -->
     <item
         android:id="@+id/save_config"
         android:icon="@drawable/ic_action_done"
         android:title="@string/menu_item_save_config"
+        android:visible="false"
         app:showAsAction="ifRoom" />
-    -->
 </menu>
