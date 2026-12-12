@@ -289,7 +289,7 @@ class DesktopAppState(
     val themeMode = MutableStateFlow(settingsRepo.getString("pref_theme_mode", "DARK")) // SYSTEM, LIGHT, DARK
     val themePalette = MutableStateFlow(settingsRepo.getString("pref_theme_palette", "CYAN")) // CYAN, BLUE, MINT, PURPLE, AMBER, ROSE
     val pureBlackAmoled = MutableStateFlow(settingsRepo.getBoolean("pref_amoled_black", false))
-    val appLanguage = MutableStateFlow(settingsRepo.getString("pref_app_language", "RU")) // SYSTEM, RU, EN, FA, ZH
+    val appLanguage = MutableStateFlow(settingsRepo.getString("pref_app_language", "EN")) // SYSTEM, RU, EN, FA, ZH
     val meshGradientEnabled = MutableStateFlow(settingsRepo.getBoolean("pref_mesh_gradient_enabled", false))
     val meshGradientMode = MutableStateFlow(settingsRepo.getString("pref_mesh_gradient_mode", "STATIC")) // STATIC, BREATHING, REACTIVE
 
@@ -3811,7 +3811,7 @@ class DesktopAppState(
         themeMode.value = "DARK"
         themePalette.value = "CYAN"
         pureBlackAmoled.value = false
-        appLanguage.value = "RU"
+        appLanguage.value = "EN"
         meshGradientEnabled.value = false
         meshGradientMode.value = "STATIC"
 
@@ -4359,7 +4359,7 @@ class DesktopAppState(
         themeMode.value = settingsRepo.getString("pref_theme_mode", "DARK")
         themePalette.value = settingsRepo.getString("pref_theme_palette", "CYAN")
         pureBlackAmoled.value = settingsRepo.getBoolean("pref_pure_black_amoled", false)
-        appLanguage.value = settingsRepo.getString("pref_app_language", "RU")
+        appLanguage.value = settingsRepo.getString("pref_app_language", "EN")
         meshGradientEnabled.value = settingsRepo.getBoolean("pref_mesh_gradient_enabled", false)
         meshGradientMode.value = settingsRepo.getString("pref_mesh_gradient_mode", "STATIC")
 
