@@ -24,6 +24,12 @@ class AccountActivity : BaseActivity() {
                 )
             )
         }
+        findViewById<Button>(R.id.btn_open_payment).setOnClickListener {
+            startActivity(
+                android.content.Intent(this, PaymentActivity::class.java)
+                    .putExtra(PaymentActivity.EXTRA_STATUS, findViewById<TextView>(R.id.tv_account_status).text.toString())
+            )
+        }
         registerDevice()
     }
 

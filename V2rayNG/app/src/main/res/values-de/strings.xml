@@ -15,4 +15,10 @@
     <string name="account_status_paid">Abo aktiv — danke!</string>
     <string name="account_status_expired">Testzeitraum beendet. Verlängern Sie, um weiter zu nutzen.</string>
     <string name="account_status_offline">Server nicht erreichbar — prüfen Sie Ihre Verbindung.</string>
+    <string name="payment_title">Zahlung</string>
+    <string name="payment_price">50 ₽</string>
+    <string name="payment_price_note">pro Gerät und Monat</string>
+    <string name="payment_hint">Die ersten 7 Tage sind kostenlos. Danach 50 ₽ für dieses Gerät in unserem Telegram-Bot — Karte oder SBP. Eine Zahlung gilt für ein Gerät.</string>
+    <string name="payment_pay_button">In Telegram bezahlen</string>
+    <string name="payment_open">Verlängern / bezahlen</string>
 </resources>

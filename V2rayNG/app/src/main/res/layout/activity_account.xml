@@ -19,6 +19,13 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/account_signin" />
+        <Button
+            android:id="@+id/btn_open_payment"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="@string/payment_open" />
+
         <TextView
             android:id="@+id/tv_account_status"
             android:layout_width="match_parent"
