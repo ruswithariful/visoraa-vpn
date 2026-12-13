@@ -1162,12 +1162,4 @@
     <string name="nav_home">Home</string>
     <string name="nav_servers">Servers</string>
     <string name="nav_account">Account</string>
-    <string name="account_hint">Sign in with Telegram — no password, no e-mail. One account for all your devices.</string>
-    <string name="account_signin">Sign in with Telegram</string>
-    <string name="account_status_signed_out">Not signed in yet.</string>
-    <string name="account_status_checking">Checking your account…</string>
-    <string name="account_status_trial">Free trial — %1$d days left.</string>
-    <string name="account_status_paid">Subscription active — thank you!</string>
-    <string name="account_status_expired">Trial ended. Renew to keep the connection.</string>
-    <string name="account_status_offline">Could not reach the server — check your internet.</string>
 </resources>

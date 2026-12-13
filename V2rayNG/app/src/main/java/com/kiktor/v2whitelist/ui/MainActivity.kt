@@ -212,15 +212,6 @@ class MainActivity : HelperBaseActivity() {
             sheet.show()
         }
         binding.btnLogcatQuick.setOnClickListener { startActivity(Intent(this, GeekModeActivity::class.java)) }
-
-        // Visoraa: the three-destination bottom bar — Home, Servers, Account.
-        binding.bottomNav.navHome.setOnClickListener { binding.root.smoothScrollTo(0, 0) }
-        binding.bottomNav.navServers.setOnClickListener {
-            requestActivityLauncher.launch(Intent(this, ServerListActivity::class.java))
-        }
-        binding.bottomNav.navAccount.setOnClickListener {
-            requestActivityLauncher.launch(Intent(this, AccountActivity::class.java))
-        }
         binding.btnUpdateSubQuick.setOnClickListener { handleUpdateSubscription() }
         binding.btnFilterQuick.setOnClickListener { startActivity(Intent(this, LocationFilterActivity::class.java)) }
         binding.btnShareQuick.setOnClickListener { handleShareApp() }
