@@ -302,7 +302,7 @@
                         android:paddingTop="6dp"
                         android:paddingBottom="6dp"
                         android:text="@string/btn_scan_add"
-                        android:visibility="visible"
+                        android:visibility="gone"
                         app:cornerRadius="10dp"
                         app:icon="@drawable/ic_scan_24dp"
                         app:iconGravity="textStart" />
@@ -319,6 +319,7 @@
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_about_quick"
+                            android:visibility="gone"
                         style="@style/Widget.Material3.Button.TextButton"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -331,6 +332,7 @@
                         app:icon="@drawable/ic_about_24dp" />
 
                     <com.google.android.material.button.MaterialButton
+                        android:visibility="gone"
                         android:id="@+id/btn_update_sub_quick"
                         style="@style/Widget.Material3.Button.TextButton"
                         android:layout_width="0dp"
@@ -343,6 +345,7 @@
                         android:textSize="11sp"
                         app:icon="@drawable/ic_subscriptions_24dp" />
 
+    android:visibility="gone"
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_filter_quick"
                         style="@style/Widget.Material3.Button.TextButton"
@@ -355,6 +358,7 @@
                         android:text="@string/btn_label_filter"
                         android:textSize="11sp"
                         app:icon="@drawable/ic_filter_24dp" />
+                            android:visibility="gone"
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_logcat_quick"
@@ -380,6 +384,7 @@
                         android:ellipsize="end"
                         android:text="@string/btn_label_settings"
                         android:textSize="11sp"
+                            android:visibility="gone"
                         app:icon="@drawable/ic_settings_24dp" />
 
                     <com.google.android.material.button.MaterialButton
