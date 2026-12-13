@@ -214,6 +214,8 @@ class MainActivity : HelperBaseActivity() {
         binding.btnLogcatQuick.setOnClickListener { startActivity(Intent(this, GeekModeActivity::class.java)) }
 
         // Visoraa: the bottom bar — Home, Servers, Account (plain ids, no view binding on the include).
+        Heartbeat.ping(this)   // connection accounting: the panel sees a live device
+
         findViewById<android.view.View>(R.id.nav_home)?.setOnClickListener { /* Home: this is the home screen already */ }
         findViewById<android.view.View>(R.id.nav_servers)?.setOnClickListener {
             requestActivityLauncher.launch(Intent(this, ServerListActivity::class.java))
