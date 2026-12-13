@@ -123,9 +123,27 @@ jobs:
         run: chmod +x gradlew
         working-directory: V2rayNG
 
+      - name: Strip the Go core inside libv2ray.aar (smaller APK)
+        run: |
+          set -e
+          AAR=V2rayNG/app/libs/libv2ray.aar
+          STRIP=$(find "$ANDROID_HOME/ndk" -name 'llvm-strip' -type f 2>/dev/null | head -n 1)
+          [ -z "$STRIP" ] && STRIP=$(command -v llvm-strip || command -v strip)
+          echo "strip tool: $STRIP"
+          rm -rf aarx && mkdir aarx && cd aarx
+          unzip -q "../$AAR"
+          before=$(find . -name 'libgojni.so' -printf '%s\n' | awk '{s+=$1} END {print s+0}')
+          find . -name 'libgojni.so' -exec "$STRIP" --strip-unneeded {} \; || true
+          after=$(find . -name 'libgojni.so' -printf '%s\n' | awk '{s+=$1} END {print s+0}')
+          echo "libgojni.so bytes: before=$before after=$after"
+          rm -f "../$AAR"
+          zip -q -r -X "../$AAR" .
+          cd ..
+          ls -l "$AAR"
+
       - name: Build Unsigned Debug APKs (v0.0.1.debug)
         run: |
-          ./gradlew assembleFdroidDebug -PVERSION_NAME=0.0.1.debug -PversionName=0.0.1.debug -PENABLE_R8=true --no-daemon --stacktrace
+          ./gradlew assembleFdroidRelease -PVERSION_NAME=0.0.1 -PversionName=0.0.1 -PENABLE_R8=true --no-daemon --stacktrace
         working-directory: V2rayNG
 
       - name: Collect Android Artifacts
