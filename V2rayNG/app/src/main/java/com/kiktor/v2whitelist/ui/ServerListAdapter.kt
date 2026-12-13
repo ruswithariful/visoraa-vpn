@@ -288,7 +288,7 @@ class ServerListAdapter(
             bindSummaryStatusBadge(ctx, item)
 
             if (item.isExpanded) {
-                layoutDetails.visibility = View.VISIBLE
+                layoutDetails.visibility = View.GONE // Visoraa: rows never expand — the list shows the location name only
                 bindExpandedDetails(ctx, item)
             } else {
                 layoutDetails.visibility = View.GONE
