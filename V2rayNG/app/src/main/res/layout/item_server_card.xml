@@ -80,6 +80,7 @@
 
                 <TextView
                     android:id="@+id/tv_ping"
+                        android:visibility="gone"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
@@ -89,6 +90,7 @@
 
                 <ImageView
                     android:id="@+id/iv_expand_arrow"
+                        android:visibility="gone"
                     android:layout_width="20dp"
                     android:layout_height="20dp"
                     android:layout_marginStart="4dp"
@@ -107,6 +109,7 @@
 
                 <TextView
                     android:id="@+id/tv_protocol_badge"
+                        android:visibility="gone"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="6dp"
@@ -117,6 +120,7 @@
 
                 <TextView
                     android:id="@+id/tv_subscription"
+                        android:visibility="gone"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -128,6 +132,7 @@
 
                 <TextView
                     android:id="@+id/tv_status_badge"
+                        android:visibility="gone"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
