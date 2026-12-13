@@ -30,6 +30,15 @@ class AccountActivity : BaseActivity() {
                     .putExtra(PaymentActivity.EXTRA_STATUS, findViewById<TextView>(R.id.tv_account_status).text.toString())
             )
         }
+        // Support: a real person on the other side, not a bot.
+        findViewById<Button>(R.id.btn_support_telegram).setOnClickListener {
+            startActivity(
+                android.content.Intent(
+                    android.content.Intent.ACTION_VIEW,
+                    android.net.Uri.parse("https://t.me/HelloVisoraa")
+                )
+            )
+        }
         registerDevice()
     }
 

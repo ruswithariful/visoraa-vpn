@@ -1168,4 +1168,5 @@
     <string name="payment_hint">Первые 7 дней бесплатно. Дальше — 50 ₽ за это устройство в нашем Telegram-боте: карта или СБП. Одна оплата — одно устройство.</string>
     <string name="payment_pay_button">Оплатить в Telegram</string>
     <string name="payment_open">Продлить / оплатить</string>
+    <string name="support_telegram">💬  Написать нам в Telegram</string>
 </resources>
