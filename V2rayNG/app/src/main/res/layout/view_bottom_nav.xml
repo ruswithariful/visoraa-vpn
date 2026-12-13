@@ -18,11 +18,6 @@
         android:orientation="vertical"
         android:gravity="center"
         android:padding="8dp">
-        <ImageView
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:src="@drawable/ic_home_24dp"
-            android:contentDescription="@string/nav_home" />
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -38,11 +33,6 @@
         android:orientation="vertical"
         android:gravity="center"
         android:padding="8dp">
-        <ImageView
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:src="@drawable/ic_server_24dp"
-            android:contentDescription="@string/nav_servers" />
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -58,11 +48,6 @@
         android:orientation="vertical"
         android:gravity="center"
         android:padding="8dp">
-        <ImageView
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:src="@drawable/ic_person_24dp"
-            android:contentDescription="@string/nav_account" />
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
