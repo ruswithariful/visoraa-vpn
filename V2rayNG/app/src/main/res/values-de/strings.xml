@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Visoraa VPN: German UI for the strings a user meets before/while connecting. -->
+    <string name="status_starting_smart_connect">Wir suchen den besten Server für Sie…</string>
+    <string name="status_connecting_to">Verbindung mit %s…</string>
+    <string name="status_using_cached_server">Schnellverbindung mit %s…</string>
+    <string name="notification_content_connecting">Verbindung wird hergestellt…</string>
+</resources>
