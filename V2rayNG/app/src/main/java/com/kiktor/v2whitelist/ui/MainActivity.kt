@@ -219,8 +219,7 @@ class MainActivity : HelperBaseActivity() {
             requestActivityLauncher.launch(Intent(this, ServerListActivity::class.java))
         }
         binding.bottomNav.navAccount.setOnClickListener {
-            // Account lives on the Telegram bot for now; the in-app sign-in flow replaces this link.
-            startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://t.me/VisoraaVPNbot")))
+            requestActivityLauncher.launch(Intent(this, AccountActivity::class.java))
         }
         binding.btnUpdateSubQuick.setOnClickListener { handleUpdateSubscription() }
         binding.btnFilterQuick.setOnClickListener { startActivity(Intent(this, LocationFilterActivity::class.java)) }

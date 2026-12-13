@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Visoraa VPN — the Account screen: sign in with Telegram, no password, no e-mail. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/account_hint"
+            android:textSize="15sp"
+            android:paddingBottom="20dp" />
+
+        <Button
+            android:id="@+id/btn_telegram_signin"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/account_signin" />
+
+        <TextView
+            android:id="@+id/tv_account_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="18dp"
+            android:text="@string/account_status_signed_out"
+            android:textSize="14sp" />
+    </LinearLayout>
+</ScrollView>
