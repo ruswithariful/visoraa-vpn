@@ -293,7 +293,7 @@ class MainActivity : HelperBaseActivity() {
         checkAndRequestPermission(PermissionType.POST_NOTIFICATIONS) {
         }
         
-        checkBatteryOptimization()
+        // Visoraa: no first-run permission prompt — the dialog only annoys new users, so it is never shown
         checkAppUpdate()
 
         // Периодически обновляем отображение прошедшего времени ("прошло X мин") пока экран активен
