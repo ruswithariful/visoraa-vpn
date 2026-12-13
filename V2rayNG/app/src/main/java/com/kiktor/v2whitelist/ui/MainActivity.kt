@@ -212,6 +212,15 @@ class MainActivity : HelperBaseActivity() {
             sheet.show()
         }
         binding.btnLogcatQuick.setOnClickListener { startActivity(Intent(this, GeekModeActivity::class.java)) }
+
+        // Visoraa: the bottom bar — Home, Servers, Account (plain ids, no view binding on the include).
+        findViewById<android.view.View>(R.id.nav_home)?.setOnClickListener { binding.root.smoothScrollTo(0, 0) }
+        findViewById<android.view.View>(R.id.nav_servers)?.setOnClickListener {
+            requestActivityLauncher.launch(Intent(this, ServerListActivity::class.java))
+        }
+        findViewById<android.view.View>(R.id.nav_account)?.setOnClickListener {
+            requestActivityLauncher.launch(Intent(this, AccountActivity::class.java))
+        }
         binding.btnUpdateSubQuick.setOnClickListener { handleUpdateSubscription() }
         binding.btnFilterQuick.setOnClickListener { startActivity(Intent(this, LocationFilterActivity::class.java)) }
         binding.btnShareQuick.setOnClickListener { handleShareApp() }
