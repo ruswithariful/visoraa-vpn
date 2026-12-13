@@ -11,4 +11,9 @@
     <string name="account_hint">Anmeldung über Telegram — ohne Passwort und E-Mail. Ein Konto für alle Geräte.</string>
     <string name="account_signin">Mit Telegram anmelden</string>
     <string name="account_status_signed_out">Noch nicht angemeldet.</string>
+    <string name="account_status_checking">Konto wird geprüft…</string>
+    <string name="account_status_trial">Kostenloser Testzeitraum — noch %1$d Tage.</string>
+    <string name="account_status_paid">Abo aktiv — danke!</string>
+    <string name="account_status_expired">Testzeitraum beendet. Verlängern Sie, um weiter zu nutzen.</string>
+    <string name="account_status_offline">Server nicht erreichbar — prüfen Sie Ihre Verbindung.</string>
 </resources>
