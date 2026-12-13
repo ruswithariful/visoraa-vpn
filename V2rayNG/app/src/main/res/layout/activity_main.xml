@@ -46,7 +46,7 @@
                         android:layout_toEndOf="@id/tv_app_title"
                         android:layout_marginStart="16dp"
                         android:gravity="end|center_vertical"
-                        android:orientation="vertical">
+                        android:orientation="vertical" android:visibility="gone">
 
                         <TextView
                             android:id="@+id/tv_update_status"
@@ -57,7 +57,7 @@
                             android:textSize="12sp"
                             android:textStyle="bold"
                             tools:text="Актуальна"
-                            tools:textColor="@android:color/holo_green_light" />
+                            tools:textColor="@android:color/holo_green_light"  android:visibility="gone"/>
 
                         <TextView
                             android:id="@+id/tv_update_time"
@@ -67,7 +67,7 @@
                             android:ellipsize="end"
                             android:textSize="10sp"
                             android:textColor="?android:attr/textColorSecondary"
-                            tools:text="15:58 (прошло 41 мин)" />
+                            tools:text="15:58 (прошло 41 мин)"  android:visibility="gone"/>
                     </LinearLayout>
 
                 </RelativeLayout>
@@ -272,7 +272,7 @@
                         android:text="@string/btn_mode_short"
                         app:cornerRadius="10dp"
                         app:icon="@drawable/ic_tune_24dp"
-                        app:iconGravity="textStart" />
+                        app:iconGravity="textStart"  android:visibility="gone"/>
 
                     <View
                         android:layout_width="0dp"
@@ -357,7 +357,7 @@
                         android:ellipsize="end"
                         android:text="@string/btn_label_filter"
                         android:textSize="11sp"
-                        app:icon="@drawable/ic_filter_24dp" />
+                        app:icon="@drawable/ic_filter_24dp"  android:visibility="gone"/>
                             android:visibility="gone"
 
                     <com.google.android.material.button.MaterialButton
@@ -371,7 +371,7 @@
                         android:ellipsize="end"
                         android:text="@string/btn_label_logs"
                         android:textSize="11sp"
-                        app:icon="@drawable/ic_logcat_24dp" />
+                        app:icon="@drawable/ic_logcat_24dp"  android:visibility="gone"/>
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_settings_quick"
@@ -398,7 +398,7 @@
                         android:ellipsize="end"
                         android:text="@string/btn_label_share"
                         android:textSize="11sp"
-                        app:icon="@drawable/ic_share_24dp" />
+                        app:icon="@drawable/ic_share_24dp"  android:visibility="gone"/>
 
                 </GridLayout>
 
@@ -409,8 +409,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:indeterminate="true"
-                android:visibility="invisible"
-                app:indicatorColor="@color/color_fab_active" />
+                app:indicatorColor="@color/color_fab_active"  android:visibility="gone"/>
 
         </androidx.coordinatorlayout.widget.CoordinatorLayout>
     
