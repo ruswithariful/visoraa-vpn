@@ -1159,4 +1159,7 @@
     <string name="esap_empty_state">No data for this slice yet. Run a full scan or Smart Connect — ASAP collects metrics automatically.</string>
     <string name="esap_empty_section">Not enough data yet</string>
     <string name="esap_samples_label">Samples</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_servers">Servers</string>
+    <string name="nav_account">Account</string>
 </resources>
