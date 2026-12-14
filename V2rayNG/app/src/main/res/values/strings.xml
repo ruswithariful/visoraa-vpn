@@ -1176,4 +1176,5 @@
     <string name="payment_pay_button">Pay 7 ₽ in Telegram</string>
     <string name="payment_open">Pay / extend</string>
     <string name="support_telegram">💬  Write to us in Telegram</string>
+    <string name="subscription_active">Subscription active — enjoy the VPN</string>
 </resources>

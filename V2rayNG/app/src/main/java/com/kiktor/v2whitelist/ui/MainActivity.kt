@@ -227,6 +227,32 @@ class MainActivity : HelperBaseActivity() {
             }
         }
 
+        // Opened from the bot/website after a confirmed payment: re-check and let the user in.
+        if (intent?.data?.scheme == "visoraa") {
+            Entitlement.check(this) { active, label ->
+                if (active) {
+                    android.widget.Toast.makeText(this, getString(R.string.subscription_active),
+                        android.widget.Toast.LENGTH_LONG).show()
+                } else {
+                    startActivity(Intent(this, PaymentActivity::class.java)
+                        .putExtra(PaymentActivity.EXTRA_STATUS, label))
+                }
+            }
+        }
+
+        // A short 5..1 countdown when Connect is pressed, so waiting does not feel dead.
+        binding.btnBigConnect.setOnTouchListener { _, event ->
+            if (event.action == android.view.MotionEvent.ACTION_DOWN) {
+                val detail = findViewById<android.widget.TextView>(R.id.tv_status_detail)
+                val steps = arrayOf("5", "4", "3", "2", "1")
+                steps.forEachIndexed { i, s -> binding.root.postDelayed({ detail?.text = s }, (i * 320).toLong()) }
+                binding.root.postDelayed({
+                    detail?.text = getString(R.string.status_starting_smart_connect)
+                }, (steps.size * 320).toLong())
+            }
+            false
+        }
+
         findViewById<android.view.View>(R.id.nav_home)?.setOnClickListener { /* Home: this is the home screen already */ }
         findViewById<android.view.View>(R.id.nav_servers)?.setOnClickListener {
             requestActivityLauncher.launch(Intent(this, ServerListActivity::class.java))
