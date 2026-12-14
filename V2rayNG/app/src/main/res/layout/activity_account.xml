@@ -18,7 +18,7 @@
             android:id="@+id/btn_telegram_signin"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/account_signin" />
+            android:text="@string/account_signin"  android:visibility="gone" />
         <Button
             android:id="@+id/btn_open_payment"
             android:layout_width="match_parent"
