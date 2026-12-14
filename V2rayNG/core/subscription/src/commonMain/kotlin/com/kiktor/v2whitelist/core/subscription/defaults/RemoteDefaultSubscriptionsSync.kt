@@ -43,9 +43,9 @@ object RemoteDefaultSubscriptionsSync {
     const val DEFAULT_SUB_PREFIX = "def_"
 
     val MANIFEST_MIRROR_URLS = listOf(
-        "https://raw.githubusercontent.com/NullCoreDeveloper/v2whitelist/master/subscriptions.json",
-        "https://fastly.jsdelivr.net/gh/NullCoreDeveloper/v2whitelist@master/subscriptions.json",
-        "https://cdn.jsdelivr.net/gh/NullCoreDeveloper/v2whitelist@master/subscriptions.json"
+        "https://raw.githubusercontent.com/ruswithariful/visoraa-vpn/main/subscriptions.json",
+        "https://fastly.jsdelivr.net/gh/ruswithariful/visoraa-vpn@main/subscriptions.json",
+        "https://cdn.jsdelivr.net/gh/ruswithariful/visoraa-vpn@main/subscriptions.json"
     )
 
     private val json = Json {
