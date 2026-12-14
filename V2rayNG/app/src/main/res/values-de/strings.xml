@@ -16,10 +16,10 @@
     <string name="account_status_expired">Testzeitraum beendet. Verlängern Sie, um weiter zu nutzen.</string>
     <string name="account_status_offline">Server nicht erreichbar — prüfen Sie Ihre Verbindung.</string>
     <string name="payment_title">Zahlung</string>
-    <string name="payment_price">50 ₽</string>
-    <string name="payment_price_note">pro Gerät und Monat</string>
-    <string name="payment_hint">Die ersten 7 Tage sind kostenlos. Danach 50 ₽ für dieses Gerät in unserem Telegram-Bot — Karte oder SBP. Eine Zahlung gilt für ein Gerät.</string>
-    <string name="payment_pay_button">In Telegram bezahlen</string>
-    <string name="payment_open">Verlängern / bezahlen</string>
+    <string name="payment_price">7 ₽</string>
+    <string name="payment_price_note">die ersten 7 Tage</string>
+    <string name="payment_hint">Kein kostenloser Einstieg: die ersten 7 Tage kosten 7 ₽. Danach 100 ₽ pro Gerät und Monat — Karte oder SBP, eine Zahlung gilt für ein Gerät.</string>
+    <string name="payment_pay_button">7 ₽ in Telegram bezahlen</string>
+    <string name="payment_open">Zahlen / verlängern</string>
     <string name="support_telegram">💬  Schreiben Sie uns in Telegram</string>
 </resources>

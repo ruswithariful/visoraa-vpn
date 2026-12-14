@@ -1170,10 +1170,10 @@
     <string name="account_status_expired">Trial ended. Renew to keep the connection.</string>
     <string name="account_status_offline">Could not reach the server — check your internet.</string>
     <string name="payment_title">Payment</string>
-    <string name="payment_price">50 ₽</string>
-    <string name="payment_price_note">per device, per month</string>
-    <string name="payment_hint">The first 7 days are free. After that, pay 50 ₽ for this device in our Telegram bot — bank card or SBP. One payment covers one device.</string>
-    <string name="payment_pay_button">Pay in Telegram</string>
-    <string name="payment_open">Extend / pay</string>
+    <string name="payment_price">7 ₽</string>
+    <string name="payment_price_note">the first 7 days</string>
+    <string name="payment_hint">No free entry: the first 7 days cost 7 ₽. After that it is 100 ₽ per device per month — bank card or SBP, one payment covers one device.</string>
+    <string name="payment_pay_button">Pay 7 ₽ in Telegram</string>
+    <string name="payment_open">Pay / extend</string>
     <string name="support_telegram">💬  Write to us in Telegram</string>
 </resources>

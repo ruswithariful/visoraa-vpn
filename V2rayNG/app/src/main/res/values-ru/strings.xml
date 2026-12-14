@@ -1163,10 +1163,10 @@
     <string name="account_status_expired">Пробный период закончился. Продлите, чтобы пользоваться.</string>
     <string name="account_status_offline">Не удалось связаться с сервером — проверьте интернет.</string>
     <string name="payment_title">Оплата</string>
-    <string name="payment_price">50 ₽</string>
-    <string name="payment_price_note">за устройство в месяц</string>
-    <string name="payment_hint">Первые 7 дней бесплатно. Дальше — 50 ₽ за это устройство в нашем Telegram-боте: карта или СБП. Одна оплата — одно устройство.</string>
-    <string name="payment_pay_button">Оплатить в Telegram</string>
-    <string name="payment_open">Продлить / оплатить</string>
+    <string name="payment_price">7 ₽</string>
+    <string name="payment_price_note">первые 7 дней</string>
+    <string name="payment_hint">Без бесплатного входа: первые 7 дней — 7 ₽. Дальше 100 ₽ за устройство в месяц — карта или СБП, одна оплата — одно устройство.</string>
+    <string name="payment_pay_button">Оплатить 7 ₽ в Telegram</string>
+    <string name="payment_open">Оплатить / продлить</string>
     <string name="support_telegram">💬  Написать нам в Telegram</string>
 </resources>
