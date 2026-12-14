@@ -216,6 +216,17 @@ class MainActivity : HelperBaseActivity() {
         // Visoraa: the bottom bar — Home, Servers, Account (plain ids, no view binding on the include).
         Heartbeat.ping(this)   // connection accounting: the panel sees a live device
 
+        // No free entry: without an active subscription the connection stays blocked.
+        Entitlement.check(this) { active, label ->
+            if (!active) {
+                binding.btnBigConnect.isEnabled = false
+                startActivity(
+                    Intent(this, PaymentActivity::class.java)
+                        .putExtra(PaymentActivity.EXTRA_STATUS, label)
+                )
+            }
+        }
+
         findViewById<android.view.View>(R.id.nav_home)?.setOnClickListener { /* Home: this is the home screen already */ }
         findViewById<android.view.View>(R.id.nav_servers)?.setOnClickListener {
             requestActivityLauncher.launch(Intent(this, ServerListActivity::class.java))
