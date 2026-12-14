@@ -5,8 +5,7 @@
    "id": "def_rkp_blacklist",
    "name": "RKP (Черные списки) [@roskompozor]",
    "urls": [
-    "https://hub.mos.ru/rkp/sub-roskompozor/raw/main/bl",
-    "https://raw.githubusercontent.com/rkp-community/sub/main/bl"
+    "https://vpn.visoraa.com/sub/def_rkp_blacklist.txt"
    ],
    "filter": "",
    "groupRegex": "(?i)#([A-Za-zА-Яа-я0-9]+)",
@@ -19,9 +18,7 @@
    "id": "def_aetris_yt",
    "name": "AetrisVPN (YouTube & BL) [@YoutubeUnBlockRu]",
    "urls": [
-    "https://raw.githubusercontent.com/flaafix/AetrisVPN/main/AetrisVPN.txt",
-    "https://fastly.jsdelivr.net/gh/flaafix/AetrisVPN@main/AetrisVPN.txt",
-    "https://cdn.jsdelivr.net/gh/flaafix/AetrisVPN@main/AetrisVPN.txt"
+    "https://vpn.visoraa.com/sub/def_aetris_yt.txt"
    ],
    "filter": "",
    "groupRegex": "",
@@ -34,8 +31,7 @@
    "id": "def_cp042_white",
    "name": "CYBERPORTAL (White Keys #42) [@cyb_portal]",
    "urls": [
-    "https://raw.githubusercontent.com/NullCoreDeveloper/cyberportal-mirror/master/cp-042.txt",
-    "https://warp-gen.cyb-portal.org/CP-042"
+    "https://vpn.visoraa.com/sub/def_cp042_white.txt"
    ],
    "filter": "",
    "groupRegex": "(?i)(White\\s*Keys)",
@@ -48,9 +44,7 @@
    "id": "def_igareck_bl",
    "name": "igareck (Черные списки [BL]) [@vpn_configs_ru]",
    "urls": [
-    "https://gitlab.com/igareck/vpn-configs-for-russia/raw/main/BLACK_VLESS_RUS_mobile.txt",
-    "https://codeberg.org/igareck/vpn-configs-for-russia/raw/branch/main/BLACK_VLESS_RUS_mobile.txt",
-    "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/BLACK_VLESS_RUS_mobile.txt"
+    "https://vpn.visoraa.com/sub/def_igareck_bl.txt"
    ],
    "filter": "",
    "groupRegex": "",
@@ -63,8 +57,7 @@
    "id": "def_white_cidr_ru",
    "name": "WHITE-CIDR-RU (Белые списки) [@vpn_configs_ru]",
    "urls": [
-    "https://bitbucket.org/igareck/vpn-configs-for-russia/raw/main/WHITE-CIDR-RU-all.txt",
-    "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/WHITE-CIDR-RU-all.txt"
+    "https://vpn.visoraa.com/sub/def_white_cidr_ru.txt"
    ],
    "filter": "",
    "groupRegex": "(?i)\\*([A-Z0-9_-]+)",
@@ -77,10 +70,7 @@
    "id": "def_etoneya_wl",
    "name": "ЭтоНеЯ (Белые списки) [@etoneya]",
    "urls": [
-    "https://etoneya.su/whitelist",
-    "https://etoneya.best/whitelist",
-    "https://alley.serv00.net/whitelist",
-    "https://etoskam.ru/whitelist"
+    "https://vpn.visoraa.com/sub/def_etoneya_wl.txt"
    ],
    "filter": "",
    "groupRegex": "(?i)(CIDR-[A-Za-z0-9_-]+|SNI-[A-Za-z0-9_-]+|YoutubeUnBlockRu)",
@@ -93,10 +83,7 @@
    "id": "def_etoneya_yt",
    "name": "ЭтоНеЯ (YouTube Unblock) [@etoneya]",
    "urls": [
-    "https://alley.serv00.net/youtube",
-    "https://etoneya.su/youtube",
-    "https://etoneya.best/youtube",
-    "https://etoskam.ru/youtube"
+    "https://vpn.visoraa.com/sub/def_etoneya_yt.txt"
    ],
    "filter": "",
    "groupRegex": "",
@@ -109,9 +96,7 @@
    "id": "def_rjsxrd_all",
    "name": "rjsxrd (Bypass All) [@rjsxrd]",
    "urls": [
-    "https://raw.githubusercontent.com/whoahaow/rjsxrd/main/githubmirror/bypass/bypass-all.txt",
-    "https://fastly.jsdelivr.net/gh/whoahaow/rjsxrd@main/githubmirror/bypass/bypass-all.txt",
-    "https://cdn.jsdelivr.net/gh/whoahaow/rjsxrd@main/githubmirror/bypass/bypass-all.txt"
+    "https://vpn.visoraa.com/sub/def_rjsxrd_all.txt"
    ],
    "filter": "",
    "groupRegex": "(?i)(rjsxrd)",
@@ -125,7 +110,7 @@
    "id": "def_vlessforu",
    "name": "VLESSFORU (Working Configs) [@VLESSFORU]",
    "urls": [
-    "https://sub.vlessfo.ru/vlessforu/working_configs.txt"
+    "https://vpn.visoraa.com/sub/def_vlessforu.txt"
    ],
    "filter": "",
    "groupRegex": "",
@@ -139,7 +124,7 @@
    "id": "def_bunker_bl",
    "name": "Бункер (Черные списки) [@akelladejavu]",
    "urls": [
-    "https://hub.mos.ru/akelladejavu/bunker/-/raw/main/BLACK_LIST.txt"
+    "https://vpn.visoraa.com/sub/def_bunker_bl.txt"
    ],
    "filter": "",
    "groupRegex": "",
@@ -152,8 +137,7 @@
    "id": "def_pizduk_sub",
    "name": "PizdukVPN (Main Sub) [@PizMod]",
    "urls": [
-    "https://raw.githubusercontent.com/PizdukMod/PizdukVPN/main/sub",
-    "https://fastly.jsdelivr.net/gh/PizdukMod/PizdukVPN@main/sub"
+    "https://vpn.visoraa.com/sub/def_pizduk_sub.txt"
    ],
    "filter": "",
    "groupRegex": "",
@@ -166,8 +150,7 @@
    "id": "def_kort_white",
    "name": "Vlesstrojan (kort0881 White) [@vlesstrojan]",
    "urls": [
-    "https://raw.githubusercontent.com/kort0881/vpn-checker-backend/main/checked/RU_Best/ru_white_all_WHITE.txt",
-    "https://fastly.jsdelivr.net/gh/kort0881/vpn-checker-backend@main/checked/RU_Best/ru_white_all_WHITE.txt"
+    "https://vpn.visoraa.com/sub/def_kort_white.txt"
    ],
    "filter": "",
    "groupRegex": "(?i)\\[\\d+ms\\s+([A-Z]{2})\\b",
@@ -180,8 +163,7 @@
    "id": "def_hiztin_gribi",
    "name": "VLESS-PO-GRIBI (Альтернативные маршруты) [github/hiztin]",
    "urls": [
-    "https://raw.githubusercontent.com/hiztin/VLESS-PO-GRIBI/main/deploy/subscriptions/25.txt",
-    "https://fastly.jsdelivr.net/gh/hiztin/VLESS-PO-GRIBI@main/deploy/subscriptions/25.txt"
+    "https://vpn.visoraa.com/sub/def_hiztin_gribi.txt"
    ],
    "filter": "",
    "groupRegex": "",
@@ -194,8 +176,7 @@
    "id": "def_cyberportal_cp002",
    "name": "CYBERPORTAL (VLESS Black All RU) [@cyb_portal]",
    "urls": [
-    "https://raw.githubusercontent.com/NullCoreDeveloper/cyberportal-mirror/master/cp-002.txt",
-    "https://warp-gen.cyb-portal.org/CP-002"
+    "https://vpn.visoraa.com/sub/def_cyberportal_cp002.txt"
    ],
    "filter": "",
    "groupRegex": "",
@@ -208,10 +189,7 @@
    "id": "def_etoneya_blacklist",
    "name": "ЭтоНеЯ (Черные списки) [@etoneya]",
    "urls": [
-    "https://etoneya.su/other",
-    "https://etoneya.best/other",
-    "https://alley.serv00.net/other",
-    "https://etoskam.ru/other"
+    "https://vpn.visoraa.com/sub/def_etoneya_blacklist.txt"
    ],
    "filter": "",
    "groupRegex": "",
