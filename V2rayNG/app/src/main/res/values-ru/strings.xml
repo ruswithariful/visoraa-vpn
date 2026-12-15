@@ -1158,7 +1158,7 @@
     <string name="account_hint">Ваше устройство и подписка. Оплата и поддержка — здесь же, без входа.</string>
     <string name="account_signin"></string>
     <string name="account_status_checking">Проверяем аккаунт…</string>
-    <string name="account_status_trial">Бесплатный период — осталось %1$d дней.</string>
+    <string name="account_status_trial">Нет активной подписки — выберите тариф.</string>
     <string name="account_status_paid">Подписка активна — спасибо!</string>
     <string name="account_status_expired">Пробный период закончился. Продлите, чтобы пользоваться.</string>
     <string name="account_status_offline">Не удалось связаться с сервером — проверьте интернет.</string>

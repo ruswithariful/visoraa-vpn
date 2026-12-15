@@ -11,7 +11,7 @@
     <string name="account_hint">Ihr Gerät und Ihr Abo. Zahlung und Support — direkt hier, ohne Anmeldung.</string>
     <string name="account_signin"></string>
     <string name="account_status_checking">Konto wird geprüft…</string>
-    <string name="account_status_trial">Kostenloser Testzeitraum — noch %1$d Tage.</string>
+    <string name="account_status_trial">Kein aktives Abo — wählen Sie einen Tarif.</string>
     <string name="account_status_paid">Abo aktiv — danke!</string>
     <string name="account_status_expired">Testzeitraum beendet. Verlängern Sie, um weiter zu nutzen.</string>
     <string name="account_status_offline">Server nicht erreichbar — prüfen Sie Ihre Verbindung.</string>
