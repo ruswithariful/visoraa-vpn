@@ -1522,4 +1522,22 @@ class MainActivity : HelperBaseActivity() {
         customEndpointCheckJob?.cancel()
         super.onDestroy()
     }
+
+    private var gateChecked = false
+
+    // ENTITLEMENT_GATE_ARMED: if the app comes back to the front without an active
+    // subscription, show the payment screen again — the home must not stay usable.
+    override fun onResume() {
+        super.onResume()
+        Entitlement.check(this) { active, label ->
+            if (!active && !gateChecked) {
+                gateChecked = true
+                binding.btnBigConnect.isEnabled = false
+                startActivity(Intent(this, PaymentActivity::class.java)
+                    .putExtra(PaymentActivity.EXTRA_STATUS, label))
+            } else if (!active) {
+                binding.btnBigConnect.isEnabled = false
+            }
+        }
+    }
 }

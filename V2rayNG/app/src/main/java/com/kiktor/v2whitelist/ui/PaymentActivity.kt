@@ -37,4 +37,11 @@ class PaymentActivity : BaseActivity() {
     companion object {
         const val EXTRA_STATUS = "status_text"
     }
+
+    // Back must not drop the user onto the home screen and leave the VPN usable:
+    // send the app to the background instead, so the payment step has to be faced.
+    @Deprecated("Deprecated in Java")
+    override fun onBackPressed() {
+        moveTaskToBack(true)
+    }
 }
