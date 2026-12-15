@@ -218,6 +218,8 @@ class MainActivity : HelperBaseActivity() {
 
         // No free entry: without an active subscription the connection stays blocked.
         Entitlement.check(this) { active, label ->
+            entitled = active
+            gateLabel = label
             if (!active) {
                 binding.btnBigConnect.isEnabled = false
                 startActivity(
@@ -240,8 +242,16 @@ class MainActivity : HelperBaseActivity() {
             }
         }
 
-        // A short 5..1 countdown when Connect is pressed, so waiting does not feel dead.
-        binding.btnBigConnect.setOnTouchListener { _, event ->
+        // One listener for both jobs: an unpaid tap never reaches the connect logic (it goes
+        // to the payment screen instead), a paid tap shows the 5..1 countdown while it works.
+        binding.btnBigConnect.setOnTouchListener { v, event ->
+            if (!entitled) {
+                if (event.action == android.view.MotionEvent.ACTION_DOWN) {
+                    startActivity(Intent(this, PaymentActivity::class.java)
+                        .putExtra(PaymentActivity.EXTRA_STATUS, gateLabel))
+                }
+                return@setOnTouchListener true   // consumed: the VPN cannot start unpaid
+            }
             if (event.action == android.view.MotionEvent.ACTION_DOWN) {
                 val detail = findViewById<android.widget.TextView>(R.id.tv_status_detail)
                 val steps = arrayOf("5", "4", "3", "2", "1")
@@ -1522,4 +1532,7 @@ class MainActivity : HelperBaseActivity() {
         customEndpointCheckJob?.cancel()
         super.onDestroy()
     }
+
+    @Volatile private var entitled = false
+    private var gateLabel = ""
 }
