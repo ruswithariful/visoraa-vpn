@@ -15,6 +15,7 @@ class AccountActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentViewWithToolbar(R.layout.activity_account, showHomeAsUp = true, title = getString(R.string.nav_account))
+        fillAccountInfo()
 
         findViewById<Button>(R.id.btn_telegram_signin).setOnClickListener {
             startActivity(
