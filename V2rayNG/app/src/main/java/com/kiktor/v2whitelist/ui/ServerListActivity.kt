@@ -158,6 +158,8 @@ class ServerListActivity : BaseActivity() {
         adapter = ServerListAdapter(
             onToggleExpand = { guid -> viewModel.toggleExpand(guid) },
             onConnect = { guid -> handleConnectClick(guid) },
+            // keep the process-wide entitlement fresh, this screen can connect too
+            Entitlement.check(this) { _, _ -> }
             onDisconnect = { handleDisconnectClick() },
             onLongPressConnect = { row -> handleLongPressConnect(row) },
             onSpeedTest = { guid -> viewModel.runSpeedTest(guid) },
@@ -449,7 +451,17 @@ class ServerListActivity : BaseActivity() {
         return SimpleDateFormat(pattern, Locale.getDefault()).format(Date(ms))
     }
 
+    /** No subscription: send the user to the payment screen instead of connecting. */
+    private fun gateToPayment() {
+        startActivity(android.content.Intent(this, PaymentActivity::class.java)
+            .putExtra(PaymentActivity.EXTRA_STATUS, "No active subscription"))
+    }
+
     private fun handleConnectClick(guid: String) {
+        if (!Entitlement.entitled) {
+            gateToPayment()
+            return
+        }
         if (SettingsManager.isVpnMode()) {
             val intent = VpnService.prepare(this)
             if (intent != null) {

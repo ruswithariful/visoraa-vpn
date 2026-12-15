@@ -18,6 +18,11 @@ import java.net.URL
  */
 object Entitlement {
 
+    /** The last answer from the backend — any screen may read it. */
+    @Volatile
+    var entitled: Boolean = false
+        private set
+
     private const val API_BASE = "https://vpn.visoraa.com"
 
     /** Calls back on the main thread with active = true only for a paid subscription. */
@@ -55,6 +60,7 @@ object Entitlement {
                 active = true
                 label = ""
             }
+            entitled = active
             main.post { onResult(active, label) }
         }.start()
     }
