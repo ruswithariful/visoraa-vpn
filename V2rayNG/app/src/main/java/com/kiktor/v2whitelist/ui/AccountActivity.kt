@@ -77,4 +77,21 @@ class AccountActivity : BaseActivity() {
     companion object {
         private const val API_BASE = "https://vpn.visoraa.com"
     }
+
+    private fun fillAccountInfo() {
+        findViewById<android.view.View>(R.id.btn_telegram_signin)?.visibility = android.view.View.GONE
+        val details = findViewById<TextView>(R.id.tv_account_details)
+        details?.text = "Visoraa VPN " + com.kiktor.v2whitelist.BuildConfig.VERSION_NAME
+        val base = "https://vpn.visoraa.com"
+        findViewById<android.view.View>(R.id.btn_privacy)?.setOnClickListener { openUrl("$base/privacy/") }
+        findViewById<android.view.View>(R.id.btn_terms)?.setOnClickListener { openUrl("$base/terms/") }
+    }
+
+    private fun openUrl(url: String) {
+        try {
+            startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url)))
+        } catch (e: Exception) {
+        }
+    }
+
 }
