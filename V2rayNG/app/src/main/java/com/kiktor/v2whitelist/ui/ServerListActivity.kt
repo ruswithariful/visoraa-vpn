@@ -158,8 +158,6 @@ class ServerListActivity : BaseActivity() {
         adapter = ServerListAdapter(
             onToggleExpand = { guid -> viewModel.toggleExpand(guid) },
             onConnect = { guid -> handleConnectClick(guid) },
-            // keep the process-wide entitlement fresh, this screen can connect too
-            Entitlement.check(this) { _, _ -> }
             onDisconnect = { handleDisconnectClick() },
             onLongPressConnect = { row -> handleLongPressConnect(row) },
             onSpeedTest = { guid -> viewModel.runSpeedTest(guid) },
