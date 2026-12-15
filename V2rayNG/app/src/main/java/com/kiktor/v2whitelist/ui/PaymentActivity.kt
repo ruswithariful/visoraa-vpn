@@ -16,6 +16,7 @@ class PaymentActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        wirePlans()
         setContentViewWithToolbar(
             R.layout.activity_payment,
             showHomeAsUp = true,
@@ -44,4 +45,18 @@ class PaymentActivity : BaseActivity() {
     override fun onBackPressed() {
         moveTaskToBack(true)
     }
+
+    private val PLAN_URL = "https://t.me/VisoraaVPNbot"
+
+    private fun wirePlans() {
+        findViewById<android.view.View>(R.id.btn_plan_7)?.setOnClickListener { openBot("7") }
+        findViewById<android.view.View>(R.id.btn_plan_100)?.setOnClickListener { openBot("100") }
+    }
+
+    private fun openBot(plan: String) {
+        val url = if (plan == "7") "$PLAN_URL?start=7" else "$PLAN_URL?start=100"
+        try { startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url))) }
+        catch (e: Exception) { }
+    }
+
 }

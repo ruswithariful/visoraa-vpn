@@ -155,6 +155,7 @@ class ServerListActivity : BaseActivity() {
     }
 
     private fun setupRecyclerView() {
+        visoraaHideTools()
         adapter = ServerListAdapter(
             onToggleExpand = { guid -> viewModel.toggleExpand(guid) },
             onConnect = { guid -> handleConnectClick(guid) },
@@ -744,4 +745,16 @@ class ServerListActivity : BaseActivity() {
             return "$shortName ($count)"
         }
     }
+
+    /** Per the product spec the servers screen shows countries only — no scanning or admin tools. */
+    private fun visoraaHideTools() {
+        for (id in intArrayOf(
+            R.id.tv_stats_summary, R.id.tv_scan_meta, R.id.progress_full_scan, R.id.btn_full_scan,
+            R.id.btn_filters, R.id.btn_find_more_vip, R.id.btn_ping_vip, R.id.btn_ping_alive,
+            R.id.switch_scan_services, R.id.tv_long_press_hint
+        )) {
+            findViewById<android.view.View>(id)?.visibility = android.view.View.GONE
+        }
+    }
+
 }

@@ -32,6 +32,18 @@
             android:paddingBottom="22dp" />
 
         <Button
+            android:id="@+id/btn_plan_7"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/plan_7" />
+
+        <Button
+            android:id="@+id/btn_plan_100"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/plan_100" />
+
+        <Button
             android:id="@+id/btn_pay_telegram"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

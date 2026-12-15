@@ -23,4 +23,6 @@
     <string name="payment_open">Zahlen / verlängern</string>
     <string name="support_telegram">💬  Schreiben Sie uns in Telegram</string>
     <string name="subscription_active">Abo aktiv — viel Spaß mit dem VPN</string>
+    <string name="plan_7">7 ₽ — die ersten 7 Tage · Jetzt bezahlen</string>
+    <string name="plan_100">100 ₽ — 30 Tage · Jetzt bezahlen</string>
 </resources>

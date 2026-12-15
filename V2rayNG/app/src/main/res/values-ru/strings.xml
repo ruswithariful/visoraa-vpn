@@ -1170,4 +1170,6 @@
     <string name="payment_open">Оплатить / продлить</string>
     <string name="support_telegram">💬  Написать нам в Telegram</string>
     <string name="subscription_active">Подписка активна — пользуйтесь VPN</string>
+    <string name="plan_7">7 ₽ — первые 7 дней · Оплатить</string>
+    <string name="plan_100">100 ₽ — 30 дней · Оплатить</string>
 </resources>
