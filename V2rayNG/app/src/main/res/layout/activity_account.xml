@@ -19,6 +19,24 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/account_signin"  android:visibility="gone" />
+        <TextView
+            android:id="@+id/tv_account_details"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/account_details_placeholder" />
+
+        <Button
+            android:id="@+id/btn_privacy"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/account_privacy" />
+
+        <Button
+            android:id="@+id/btn_terms"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/account_terms" />
+
         <Button
             android:id="@+id/btn_open_payment"
             android:layout_width="match_parent"

@@ -1172,4 +1172,7 @@
     <string name="subscription_active">Подписка активна — пользуйтесь VPN</string>
     <string name="plan_7">7 ₽ — первые 7 дней · Оплатить</string>
     <string name="plan_100">100 ₽ — 30 дней · Оплатить</string>
+    <string name="account_details_placeholder">Visoraa VPN</string>
+    <string name="account_privacy">Политика конфиденциальности</string>
+    <string name="account_terms">Пользовательское соглашение</string>
 </resources>
