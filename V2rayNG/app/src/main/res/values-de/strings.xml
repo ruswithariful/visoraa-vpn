@@ -28,6 +28,4 @@
     <string name="account_details_placeholder">Visoraa VPN</string>
     <string name="account_privacy">Datenschutz</string>
     <string name="account_terms">Nutzungsbedingungen</string>
-    <string name="accountUntil">Aktiv bis %1$s</string>
-    <string name="accountDaysLeft">Verbleibende Tage: %1$d</string>
 </resources>

@@ -1182,6 +1182,4 @@
     <string name="account_details_placeholder">Visoraa VPN</string>
     <string name="account_privacy">Privacy Policy</string>
     <string name="account_terms">Terms of Service</string>
-    <string name="accountUntil">Active until %1$s</string>
-    <string name="accountDaysLeft">Days left: %1$d</string>
 </resources>
