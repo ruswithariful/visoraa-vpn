@@ -143,8 +143,15 @@ jobs:
 
       - name: Build Unsigned Debug APKs (v0.0.1.debug)
         run: |
-          ./gradlew assembleFdroidRelease -PVERSION_NAME=0.0.${{ github.run_number }} -PversionName=0.0.${{ github.run_number }} -PENABLE_R8=true --no-daemon --stacktrace
+          ./gradlew assembleFdroidRelease -PVERSION_NAME=0.0.${{ github.run_number }} -PversionName=0.0.${{ github.run_number }} -PENABLE_R8=true --no-daemon --stacktrace 2>&1 | tee /tmp/gradle.log
         working-directory: V2rayNG
+      - name: HERMES-DIAG show kotlin errors (failure only)
+        if: failure()
+        run: |
+          echo "— kotlin/gradle errors —"
+          grep -nE "^e: |^> Task .*FAILED|error:|Unresolved|cannot access|expecting" /tmp/gradle.log 2>/dev/null | head -25 || true
+          ERR=$(grep -m1 -E "^e: " /tmp/gradle.log 2>/dev/null | head -c 400)
+          if [ -n "$ERR" ]; then echo "::error file=build::${ERR}"; else echo "::error file=build::no e: line found; tail follows"; tail -12 /tmp/gradle.log 2>/dev/null | sed "s/^/::error file=build::/"; fi
 
       - name: Collect Android Artifacts
         run: |
