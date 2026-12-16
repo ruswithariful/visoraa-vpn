@@ -21,6 +21,9 @@ object Entitlement {
     /** The last answer from the backend — any screen may read it. */
     var entitled: Boolean = false
 
+    /** The last raw answer from the backend (status, trial_days, paid_until). */
+    var lastJson: String = ""
+
     private const val API_BASE = "https://vpn.visoraa.com"
 
     /** Calls back on the main thread with active = true only for a paid subscription. */
@@ -42,6 +45,7 @@ object Entitlement {
                     .put("model", android.os.Build.MODEL).toString()
                 conn.outputStream.use { it.write(body.toByteArray()) }
                 val raw = (if (conn.responseCode in 200..299) conn.inputStream else conn.errorStream)
+                lastJson = raw
                     ?.bufferedReader()?.use { it.readText() } ?: ""
                 val json = JSONObject(raw)
                 val status = json.optString("status")
