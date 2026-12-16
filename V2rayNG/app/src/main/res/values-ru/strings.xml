@@ -1175,6 +1175,4 @@
     <string name="account_details_placeholder">Visoraa VPN</string>
     <string name="account_privacy">Политика конфиденциальности</string>
     <string name="account_terms">Пользовательское соглашение</string>
-    <string name="accountUntil">Активна до %1$s</string>
-    <string name="accountDaysLeft">Осталось дней: %1$d</string>
 </resources>

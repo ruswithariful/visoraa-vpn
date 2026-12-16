@@ -2,201 +2,121 @@
  "schemaVersion": 1,
  "subscriptions": [
   {
-   "id": "def_rkp_blacklist",
-   "name": "RKP (Черные списки) [@roskompozor]",
+   "id": "visoraa-own-01",
+   "name": "Visoraa own 01",
    "urls": [
-    "https://vpn.visoraa.com/sub/def_rkp_blacklist.txt"
+    "https://vpn.visoraa.com/sub/visoraa-own-01.txt"
    ],
-   "filter": "",
-   "groupRegex": "(?i)#([A-Za-zА-Яа-я0-9]+)",
    "enabled": true,
-   "targetScenarios": [
-    "BLACKLIST"
-   ]
+   "source": "owner"
   },
   {
-   "id": "def_aetris_yt",
-   "name": "AetrisVPN (YouTube & BL) [@YoutubeUnBlockRu]",
+   "id": "visoraa-own-02",
+   "name": "Visoraa own 02",
    "urls": [
-    "https://vpn.visoraa.com/sub/def_aetris_yt.txt"
+    "https://vpn.visoraa.com/sub/visoraa-own-02.txt"
    ],
-   "filter": "",
-   "groupRegex": "",
    "enabled": true,
-   "targetScenarios": [
-    "BLACKLIST"
-   ]
+   "source": "owner"
   },
   {
-   "id": "def_cp042_white",
-   "name": "CYBERPORTAL (White Keys #42) [@cyb_portal]",
+   "id": "visoraa-own-03",
+   "name": "Visoraa own 03",
    "urls": [
-    "https://vpn.visoraa.com/sub/def_cp042_white.txt"
+    "https://vpn.visoraa.com/sub/visoraa-own-03.txt"
    ],
-   "filter": "",
-   "groupRegex": "(?i)(White\\s*Keys)",
    "enabled": true,
-   "targetScenarios": [
-    "WHITELIST"
-   ]
+   "source": "owner"
   },
   {
-   "id": "def_igareck_bl",
-   "name": "igareck (Черные списки [BL]) [@vpn_configs_ru]",
+   "id": "visoraa-own-04",
+   "name": "Visoraa own 04",
    "urls": [
-    "https://vpn.visoraa.com/sub/def_igareck_bl.txt"
+    "https://vpn.visoraa.com/sub/visoraa-own-04.txt"
    ],
-   "filter": "",
-   "groupRegex": "",
    "enabled": true,
-   "targetScenarios": [
-    "BLACKLIST"
-   ]
+   "source": "owner"
   },
   {
-   "id": "def_white_cidr_ru",
-   "name": "WHITE-CIDR-RU (Белые списки) [@vpn_configs_ru]",
+   "id": "visoraa-own-05",
+   "name": "Visoraa own 05",
    "urls": [
-    "https://vpn.visoraa.com/sub/def_white_cidr_ru.txt"
+    "https://vpn.visoraa.com/sub/visoraa-own-05.txt"
    ],
-   "filter": "",
-   "groupRegex": "(?i)\\*([A-Z0-9_-]+)",
    "enabled": true,
-   "targetScenarios": [
-    "WHITELIST"
-   ]
+   "source": "owner"
   },
   {
-   "id": "def_etoneya_wl",
-   "name": "ЭтоНеЯ (Белые списки) [@etoneya]",
+   "id": "visoraa-own-06",
+   "name": "Visoraa own 06",
    "urls": [
-    "https://vpn.visoraa.com/sub/def_etoneya_wl.txt"
+    "https://vpn.visoraa.com/sub/visoraa-own-06.txt"
    ],
-   "filter": "",
-   "groupRegex": "(?i)(CIDR-[A-Za-z0-9_-]+|SNI-[A-Za-z0-9_-]+|YoutubeUnBlockRu)",
    "enabled": true,
-   "targetScenarios": [
-    "WHITELIST"
-   ]
+   "source": "owner"
   },
   {
-   "id": "def_etoneya_yt",
-   "name": "ЭтоНеЯ (YouTube Unblock) [@etoneya]",
+   "id": "visoraa-own-07",
+   "name": "Visoraa own 07",
    "urls": [
-    "https://vpn.visoraa.com/sub/def_etoneya_yt.txt"
+    "https://vpn.visoraa.com/sub/visoraa-own-07.txt"
    ],
-   "filter": "",
-   "groupRegex": "",
    "enabled": true,
-   "targetScenarios": [
-    "BLACKLIST"
-   ]
+   "source": "owner"
   },
   {
-   "id": "def_rjsxrd_all",
-   "name": "rjsxrd (Bypass All) [@rjsxrd]",
+   "id": "visoraa-own-08",
+   "name": "Visoraa own 08",
    "urls": [
-    "https://vpn.visoraa.com/sub/def_rjsxrd_all.txt"
+    "https://vpn.visoraa.com/sub/visoraa-own-08.txt"
    ],
-   "filter": "",
-   "groupRegex": "(?i)(rjsxrd)",
    "enabled": true,
-   "targetScenarios": [
-    "WHITELIST",
-    "BLACKLIST"
-   ]
+   "source": "owner"
   },
   {
-   "id": "def_vlessforu",
-   "name": "VLESSFORU (Working Configs) [@VLESSFORU]",
+   "id": "visoraa-own-09",
+   "name": "Visoraa own 09",
    "urls": [
-    "https://vpn.visoraa.com/sub/def_vlessforu.txt"
+    "https://vpn.visoraa.com/sub/visoraa-own-09.txt"
    ],
-   "filter": "",
-   "groupRegex": "",
    "enabled": true,
-   "targetScenarios": [
-    "WHITELIST",
-    "BLACKLIST"
-   ]
+   "source": "owner"
   },
   {
-   "id": "def_bunker_bl",
-   "name": "Бункер (Черные списки) [@akelladejavu]",
+   "id": "visoraa-own-10",
+   "name": "Visoraa own 10",
    "urls": [
-    "https://vpn.visoraa.com/sub/def_bunker_bl.txt"
+    "https://vpn.visoraa.com/sub/visoraa-own-10.txt"
    ],
-   "filter": "",
-   "groupRegex": "",
    "enabled": true,
-   "targetScenarios": [
-    "BLACKLIST"
-   ]
+   "source": "owner"
   },
   {
-   "id": "def_pizduk_sub",
-   "name": "PizdukVPN (Main Sub) [@PizMod]",
+   "id": "visoraa-own-11",
+   "name": "Visoraa own 11",
    "urls": [
-    "https://vpn.visoraa.com/sub/def_pizduk_sub.txt"
+    "https://vpn.visoraa.com/sub/visoraa-own-11.txt"
    ],
-   "filter": "",
-   "groupRegex": "",
    "enabled": true,
-   "targetScenarios": [
-    "BLACKLIST"
-   ]
+   "source": "owner"
   },
   {
-   "id": "def_kort_white",
-   "name": "Vlesstrojan (kort0881 White) [@vlesstrojan]",
+   "id": "visoraa-own-12",
+   "name": "Visoraa own 12",
    "urls": [
-    "https://vpn.visoraa.com/sub/def_kort_white.txt"
+    "https://vpn.visoraa.com/sub/visoraa-own-12.txt"
    ],
-   "filter": "",
-   "groupRegex": "(?i)\\[\\d+ms\\s+([A-Z]{2})\\b",
    "enabled": true,
-   "targetScenarios": [
-    "WHITELIST"
-   ]
+   "source": "owner"
   },
   {
-   "id": "def_hiztin_gribi",
-   "name": "VLESS-PO-GRIBI (Альтернативные маршруты) [github/hiztin]",
+   "id": "visoraa-own-13",
+   "name": "Visoraa own 13",
    "urls": [
-    "https://vpn.visoraa.com/sub/def_hiztin_gribi.txt"
+    "https://vpn.visoraa.com/sub/visoraa-own-13.txt"
    ],
-   "filter": "",
-   "groupRegex": "",
    "enabled": true,
-   "targetScenarios": [
-    "BLACKLIST"
-   ]
-  },
-  {
-   "id": "def_cyberportal_cp002",
-   "name": "CYBERPORTAL (VLESS Black All RU) [@cyb_portal]",
-   "urls": [
-    "https://vpn.visoraa.com/sub/def_cyberportal_cp002.txt"
-   ],
-   "filter": "",
-   "groupRegex": "",
-   "enabled": true,
-   "targetScenarios": [
-    "BLACKLIST"
-   ]
-  },
-  {
-   "id": "def_etoneya_blacklist",
-   "name": "ЭтоНеЯ (Черные списки) [@etoneya]",
-   "urls": [
-    "https://vpn.visoraa.com/sub/def_etoneya_blacklist.txt"
-   ],
-   "filter": "",
-   "groupRegex": "",
-   "enabled": true,
-   "targetScenarios": [
-    "BLACKLIST"
-   ]
+   "source": "owner"
   }
  ]
 }

@@ -81,26 +81,7 @@ class AccountActivity : BaseActivity() {
     private fun fillAccountInfo() {
         findViewById<android.view.View>(R.id.btn_telegram_signin)?.visibility = android.view.View.GONE
         val details = findViewById<TextView>(R.id.tv_account_details)
-        var info = "Visoraa VPN " + com.kiktor.v2whitelist.BuildConfig.VERSION_NAME
-        try {
-            val j = org.json.JSONObject(Entitlement.lastJson)
-            val until = j.optString("paid_until", "")
-            val trial = j.optInt("trial_days", 0)
-            if (until.isNotEmpty()) {
-                val rawFmt = java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", java.util.Locale.US)
-                val end = rawFmt.parse(until.substring(0, 19))
-                val days = ((end.time - System.currentTimeMillis()) / 86400000L).toInt()
-                val out = java.text.SimpleDateFormat("dd.MM.yyyy", java.util.Locale.getDefault()).format(end)
-                info += "
-" + getString(R.string.accountUntil, out) +
-                        "
-" + getString(R.string.accountDaysLeft, if (days > 0) days else 0)
-            } else if (trial > 0) {
-                info += "
-" + getString(R.string.accountDaysLeft, trial)
-            }
-        } catch (e: Exception) { }
-        details?.text = info
+        details?.text = "Visoraa VPN " + com.kiktor.v2whitelist.BuildConfig.VERSION_NAME
         val base = "https://vpn.visoraa.com"
         findViewById<android.view.View>(R.id.btn_privacy)?.setOnClickListener { openUrl("$base/privacy/") }
         findViewById<android.view.View>(R.id.btn_terms)?.setOnClickListener { openUrl("$base/terms/") }
