@@ -17,8 +17,6 @@ import java.net.URL
  * id, which survives an uninstall/reinstall, so the 7 ₽ offer cannot be reused.
  */
 object Entitlement {
-    /** last raw /status payload, used by the Account screen */
-    var lastJson: String = ""
 
     /** The last answer from the backend — any screen may read it. */
     var entitled: Boolean = false
@@ -45,8 +43,7 @@ object Entitlement {
                 conn.outputStream.use { it.write(body.toByteArray()) }
                 val raw = (if (conn.responseCode in 200..299) conn.inputStream else conn.errorStream)
                     ?.bufferedReader()?.use { it.readText() } ?: ""
-                lastJson = raw
-val json = JSONObject(raw)
+                val json = JSONObject(raw)
                 val status = json.optString("status")
                 val trialDays = json.optInt("trial_days", 0)
                 val paidUntil = json.optString("paid_until", "")

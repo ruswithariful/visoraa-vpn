@@ -82,21 +82,6 @@ class AccountActivity : BaseActivity() {
         findViewById<android.view.View>(R.id.btn_telegram_signin)?.visibility = android.view.View.GONE
         val details = findViewById<TextView>(R.id.tv_account_details)
         details?.text = "Visoraa VPN " + com.kiktor.v2whitelist.BuildConfig.VERSION_NAME
-        try {
-            val rawEnt = Entitlement.lastJson
-            if (rawEnt.isNotEmpty()) {
-                val until = org.json.JSONObject(rawEnt).optString("paid_until", "")
-                if (until.length >= 19) {
-                    val fmtIn = java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", java.util.Locale.US)
-                    val end = fmtIn.parse(until.substring(0, 19))
-                    if (end != null) {
-                        val left = ((end.time - System.currentTimeMillis()) / 86400000L).toInt()
-                        val fmtOut = java.text.SimpleDateFormat("dd.MM.yyyy", java.util.Locale.getDefault())
-                        info = info + "\n" + (if (left > 0) left else 0) + " Days left" + "\n" + "30-Day Plan · Expires " + fmtOut.format(end)
-                    }
-                }
-            }
-        } catch (e: Exception) { }
         val base = "https://vpn.visoraa.com"
         findViewById<android.view.View>(R.id.btn_privacy)?.setOnClickListener { openUrl("$base/privacy/") }
         findViewById<android.view.View>(R.id.btn_terms)?.setOnClickListener { openUrl("$base/terms/") }
