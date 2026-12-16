@@ -774,6 +774,32 @@ class MainActivity : HelperBaseActivity() {
         }
     }
 
+    private var uptimeJob: kotlinx.coroutines.Job? = null
+
+    /** Live connection duration on the home screen (00:00:00). */
+    private fun startUptimeTimer() {
+        val tv = findViewById<android.widget.TextView>(R.id.tv_connected_time) ?: return
+        tv.visibility = android.view.View.VISIBLE
+        uptimeJob?.cancel()
+        uptimeJob = lifecycleScope.launch {
+            var secs = 0
+            while (true) {
+                val h = secs / 3600
+                val m = (secs % 3600) / 60
+                val sec = secs % 60
+                tv.text = String.format("%02d:%02d:%02d", h, m, sec)
+                kotlinx.coroutines.delay(1000)
+                secs++
+            }
+        }
+    }
+
+    private fun stopUptimeTimer() {
+        uptimeJob?.cancel()
+        uptimeJob = null
+        findViewById<android.widget.TextView>(R.id.tv_connected_time)?.visibility = android.view.View.GONE
+    }
+
     private fun handleSwitchServer() {
         if (FullScanManager.state.value.isScanning) {
             toast(R.string.status_full_scan_running)
@@ -982,6 +1008,7 @@ class MainActivity : HelperBaseActivity() {
             binding.btnBigConnect.text = getString(R.string.btn_label_stop)
             binding.btnBigConnect.backgroundTintList = ColorStateList.valueOf(greenColor)
             binding.btnSwitchServer.isVisible = true
+            startUptimeTimer()
             binding.ivStatusIcon.setColorFilter(greenColor)
 
             // Показываем имя текущего сервера
@@ -1131,6 +1158,7 @@ class MainActivity : HelperBaseActivity() {
             binding.tvStatus.setTextColor(grayColor)
             binding.tvStatusDetail.text = getString(R.string.tv_status_disconnected_detail)
             binding.btnBigConnect.text = getString(R.string.btn_label_start)
+            stopUptimeTimer()
             binding.btnBigConnect.backgroundTintList = ColorStateList.valueOf(grayColor)
             binding.btnSwitchServer.isVisible = false
             binding.tvServerName.isVisible = false
