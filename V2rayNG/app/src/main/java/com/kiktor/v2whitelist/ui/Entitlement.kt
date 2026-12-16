@@ -47,6 +47,7 @@ object Entitlement {
                 val raw = (if (conn.responseCode in 200..299) conn.inputStream else conn.errorStream)
                     ?.bufferedReader()?.use { it.readText() } ?: ""
                 val json = JSONObject(raw)
+                lastJson = raw
                 val status = json.optString("status")
                 val trialDays = json.optInt("trial_days", 0)
                 val paidUntil = json.optString("paid_until", "")
