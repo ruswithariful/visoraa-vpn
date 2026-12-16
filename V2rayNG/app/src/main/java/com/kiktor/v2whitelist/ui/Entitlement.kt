@@ -20,6 +20,8 @@ object Entitlement {
 
     /** The last answer from the backend — any screen may read it. */
     var entitled: Boolean = false
+    /** last status text from /api/v1/register — shown on the Account screen */
+    var statusLabel: String = ""
 
     private const val API_BASE = "https://vpn.visoraa.com"
 
@@ -59,6 +61,7 @@ object Entitlement {
                 label = ""
             }
             entitled = active
+            statusLabel = label
             main.post { onResult(active, label) }
         }.start()
     }
