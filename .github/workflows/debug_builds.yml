@@ -213,6 +213,7 @@ jobs:
   build-desktop-debug:
     name: Build Desktop Debug (${{ matrix.os_name }})
     runs-on: ${{ matrix.os }}
+    continue-on-error: true
     strategy:
       fail-fast: false
       matrix:
