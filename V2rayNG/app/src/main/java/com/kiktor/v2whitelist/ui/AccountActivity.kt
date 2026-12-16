@@ -31,16 +31,80 @@ class AccountActivity : BaseActivity() {
                     .putExtra(PaymentActivity.EXTRA_STATUS, findViewById<TextView>(R.id.tv_account_status).text.toString())
             )
         }
-        // Support: a real person on the other side, not a bot.
-        findViewById<Button>(R.id.btn_support_telegram).setOnClickListener {
-            startActivity(
-                android.content.Intent(
-                    android.content.Intent.ACTION_VIEW,
-                    android.net.Uri.parse("https://t.me/HelloVisoraa")
-                )
-            )
-        }
+        // Support: an in-app chat — messages go straight to the operator's Telegram,
+        // their reply comes back here (the button also offers the Telegram fallback).
+        findViewById<Button>(R.id.btn_support_telegram).setOnClickListener { openSupportChat() }
         registerDevice()
+    }
+
+    private var chatCache = ""
+
+    /** In-app support chat: shows the thread and sends a new message. */
+    private fun openSupportChat() {
+        val input = android.widget.EditText(this).apply {
+            hint = "Напишите сообщение…"
+            setPadding(48, 32, 48, 32)
+            minLines = 2
+        }
+        android.app.AlertDialog.Builder(this)
+            .setTitle("Поддержка Visoraa")
+            .setMessage(chatCache.ifEmpty { "Опишите проблему — оператор ответит здесь. Ответ также можно получить в Telegram." })
+            .setView(input)
+            .setPositiveButton("Отправить") { _, _ ->
+                val text = input.text.toString().trim()
+                if (text.isNotEmpty()) sendSupport(text)
+            }
+            .setNeutralButton("Telegram") { _, _ -> openUrl("https://t.me/HelloVisoraa") }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
+    }
+
+    private fun sendSupport(text: String) {
+        android.widget.Toast.makeText(this, "Отправляем…", android.widget.Toast.LENGTH_SHORT).show()
+        Thread {
+            try {
+                val token = registerToken()
+                post("$API_BASE/api/v1/support/send", JSONObject().put("token", token).put("text", text))
+                val res = post("$API_BASE/api/v1/support/list", JSONObject().put("token", token))
+                val arr = res.optJSONArray("messages") ?: org.json.JSONArray()
+                val sb = StringBuilder()
+                for (i in 0 until arr.length()) {
+                    val m = arr.getJSONObject(i)
+                    sb.append(if (m.optString("dir") == "out") "▸ " else "• ")
+                        .append(m.optString("text")).append("\n")
+                }
+                chatCache = sb.toString()
+                runOnUiThread { openSupportChat() }
+            } catch (e: Exception) {
+                runOnUiThread {
+                    android.widget.Toast.makeText(this, "Нет связи — попробуйте Telegram", android.widget.Toast.LENGTH_LONG).show()
+                }
+            }
+        }.start()
+    }
+
+    /** Registers this device and returns its access token. */
+    private fun registerToken(): String {
+        val deviceId = Settings.Secure.getString(contentResolver, Settings.Secure.ANDROID_ID) ?: "unknown"
+        val json = post(
+            "$API_BASE/api/v1/register",
+            JSONObject().put("device_id", deviceId).put("platform", "android").put("model", android.os.Build.MODEL)
+        )
+        return json.optString("token")
+    }
+
+    private fun post(url: String, body: JSONObject): JSONObject {
+        val conn = (URL(url).openConnection() as HttpURLConnection).apply {
+            requestMethod = "POST"
+            doOutput = true
+            connectTimeout = 15000
+            readTimeout = 15000
+            setRequestProperty("Content-Type", "application/json")
+        }
+        conn.outputStream.use { it.write(body.toString().toByteArray()) }
+        val raw = (if (conn.responseCode in 200..299) conn.inputStream else conn.errorStream)
+            ?.bufferedReader()?.use { it.readText() } ?: ""
+        return JSONObject(raw)
     }
 
     private fun registerDevice() {
