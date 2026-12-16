@@ -87,14 +87,17 @@ class AccountActivity : BaseActivity() {
             val until = j.optString("paid_until", "")
             val trial = j.optInt("trial_days", 0)
             if (until.isNotEmpty()) {
-                val end = java.time.Instant.parse(until)
-                val days = java.time.Duration.between(java.time.Instant.now(), end).toDays()
-                val fmt = java.time.format.DateTimeFormatter.ofPattern("dd.MM.yyyy")
-                val when_ = fmt.format(java.time.LocalDate.ofInstant(end, java.time.ZoneId.systemDefault()))
-                info += "\n" + getString(R.string.accountUntil, when_) +
-                        "\n" + getString(R.string.accountDaysLeft, if (days > 0) days else 0)
+                val rawFmt = java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", java.util.Locale.US)
+                val end = rawFmt.parse(until.substring(0, 19))
+                val days = ((end.time - System.currentTimeMillis()) / 86400000L).toInt()
+                val out = java.text.SimpleDateFormat("dd.MM.yyyy", java.util.Locale.getDefault()).format(end)
+                info += "
+" + getString(R.string.accountUntil, out) +
+                        "
+" + getString(R.string.accountDaysLeft, if (days > 0) days else 0)
             } else if (trial > 0) {
-                info += "\n" + getString(R.string.accountDaysLeft, trial)
+                info += "
+" + getString(R.string.accountDaysLeft, trial)
             }
         } catch (e: Exception) { }
         details?.text = info
