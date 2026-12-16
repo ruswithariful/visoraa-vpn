@@ -83,7 +83,7 @@ class AccountActivity : BaseActivity() {
         val details = findViewById<TextView>(R.id.tv_account_details)
         details?.text = "Visoraa VPN " + com.kiktor.v2whitelist.BuildConfig.VERSION_NAME
         if (Entitlement.statusLabel.isNotEmpty()) {
-            info = info + "\n" + Entitlement.statusLabel
+            details?.text = details?.text.toString() + "\n" + Entitlement.statusLabel
         }
         val base = "https://vpn.visoraa.com"
         findViewById<android.view.View>(R.id.btn_privacy)?.setOnClickListener { openUrl("$base/privacy/") }
