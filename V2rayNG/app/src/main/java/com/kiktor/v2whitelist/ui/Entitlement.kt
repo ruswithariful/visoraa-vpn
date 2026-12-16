@@ -20,10 +20,26 @@ object Entitlement {
 
     /** The last answer from the backend — any screen may read it. */
     var entitled: Boolean = false
+    /** human readable "23 Days left / Expires 07.01.2027" for the Account screen */
+    var statusLine: String = ""
 
     private const val API_BASE = "https://vpn.visoraa.com"
 
     /** Calls back on the main thread with active = true only for a paid subscription. */
+    /** "23 Days left" + "Expires 07.01.2027" — plain java.util.Date, no java.time. */
+    private fun fmtLeft(paidUntil: String, trialDays: Int, active: Boolean): String {
+        if (!active) return ""
+        val raw = paidUntil.replace("Z", "")
+        if (raw.length < 19) return if (trialDays > 0) "$trialDays days left" else ""
+        return try {
+            val inFmt = java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", java.util.Locale.US)
+            val end = inFmt.parse(raw.substring(0, 19))!!
+            val left = ((end.time - System.currentTimeMillis()) / 86400000L).toInt()
+            val outFmt = java.text.SimpleDateFormat("dd.MM.yyyy", java.util.Locale.getDefault())
+            (if (left > 0) left else 0).toString() + " Days left" + "\n" + "Expires " + outFmt.format(end)
+        } catch (e: Exception) { "" }
+    }
+
     fun check(context: Context, onResult: (active: Boolean, label: String) -> Unit) {
         val deviceId = Settings.Secure.getString(context.contentResolver, Settings.Secure.ANDROID_ID) ?: ""
         val main = Handler(Looper.getMainLooper())
@@ -53,6 +69,7 @@ object Entitlement {
                     active -> "Access active — $trialDays days left"
                     else -> "Subscription needed to use the VPN"
                 }
+                statusLine = fmtLeft(paidUntil, trialDays, active)
             } catch (e: Exception) {
                 // offline: do not lock the user out on a network error
                 active = true
