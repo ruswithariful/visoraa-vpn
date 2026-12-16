@@ -45,7 +45,6 @@ object Entitlement {
                     .put("model", android.os.Build.MODEL).toString()
                 conn.outputStream.use { it.write(body.toByteArray()) }
                 val raw = (if (conn.responseCode in 200..299) conn.inputStream else conn.errorStream)
-                lastJson = raw
                     ?.bufferedReader()?.use { it.readText() } ?: ""
                 val json = JSONObject(raw)
                 val status = json.optString("status")
