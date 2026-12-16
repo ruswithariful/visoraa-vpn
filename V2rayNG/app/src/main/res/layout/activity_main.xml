@@ -147,6 +147,19 @@
                                     android:text="@string/tv_status_disconnected_detail"
                                     android:textAppearance="@style/TextAppearance.Material3.BodySmall" />
 
+                                <!-- connection duration (updated by MainActivity once connected) -->
+                                <TextView
+                                    android:id="@+id/tv_connected_time"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="4dp"
+                                    android:textSize="15sp"
+                                    android:textStyle="bold"
+                                    android:singleLine="true"
+                                    android:visibility="gone"
+                                    android:textColor="@color/colorSuccess"
+                                    tools:text="00:12:34" />
+
                                 <TextView
                                     android:id="@+id/tv_server_name"
                                     android:layout_width="match_parent"
@@ -199,16 +212,20 @@
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_big_connect"
-                        style="@style/Widget.Material3.Button.TonalButton"
+                        style="@style/Widget.Material3.Button"
                         android:layout_width="190dp"
                         android:layout_height="190dp"
                         android:layout_gravity="center"
                         android:insetTop="0dp"
                         android:insetBottom="0dp"
                         android:text="@string/btn_label_start"
-                        android:textSize="19sp"
-                        app:backgroundTint="@color/divider_color_light"
-                        app:cornerRadius="95dp" />
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        android:textColor="#FFFFFF"
+                        android:letterSpacing="0.02"
+                        app:backgroundTint="@color/colorConfigType"
+                        app:cornerRadius="95dp"
+                        app:elevation="8dp" />
 
                     <com.google.android.material.progressindicator.CircularProgressIndicator
                         android:id="@+id/progress_bar_circular"
@@ -234,23 +251,22 @@
                         tools:visibility="visible" />
                 </FrameLayout>
 
-                <!-- Switch Server Button (Visible only when connected) -->
+                <!-- Switch Server Button (compact, visible only when connected) -->
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btn_switch_server"
-                    style="@style/Widget.Material3.Button.TonalButton"
-                    android:layout_width="match_parent"
+                    style="@style/Widget.Material3.Button.TextButton"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:minHeight="64dp"
+                    android:layout_gravity="center_horizontal"
                     android:layout_marginBottom="8dp"
-                    android:paddingTop="16dp"
-                    android:paddingBottom="16dp"
+                    android:paddingTop="10dp"
+                    android:paddingBottom="10dp"
                     android:text="@string/btn_label_switch"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
+                    android:textSize="14sp"
                     android:visibility="gone"
-                    app:cornerRadius="16dp"
+                    app:cornerRadius="12dp"
                     app:icon="@drawable/ic_check_update_24dp"
-                    app:iconSize="24dp"
+                    app:iconSize="18dp"
                     app:iconGravity="textStart" />
 
                 <!-- Mode (left) & QR / Scan (right) above bottom panel -->
