@@ -2,24 +2,24 @@
 <resources>
     <color name="colorPing">#009966</color>
     <color name="colorPingRed">#BA1A1A</color>
-    <color name="colorConfigType">#635BFF</color>
+    <color name="colorConfigType">#3B82F6</color>
     <color name="colorWhite">#FFFFFF</color>
-    <color name="color_fab_active">#635BFF</color>
+    <color name="color_fab_active">#3B82F6</color>
     <color name="color_fab_inactive">#9C9C9C</color>
     <color name="divider_color_light">#E0E0E0</color>
     <color name="colorIndicator">@color/md_theme_primary</color>
 
     <!-- Primary colors - main tone: black -->
-    <color name="md_theme_primary">#635BFF</color>
+    <color name="md_theme_primary">#3B82F6</color>
     <color name="md_theme_onPrimary">#FFFFFF</color>
     <color name="md_theme_primaryContainer">#E9ECF5</color>
-    <color name="md_theme_onPrimaryContainer">#151923</color>
+    <color name="md_theme_onPrimaryContainer">#0A0B2E</color>
 
     <!-- Secondary colors - accent color: orange -->
     <color name="md_theme_secondary">#4a43d6</color>
     <color name="md_theme_onSecondary">#FFFFFF</color>
     <color name="md_theme_secondaryContainer">#E9ECF5</color>
-    <color name="md_theme_onSecondaryContainer">#151923</color>
+    <color name="md_theme_onSecondaryContainer">#0A0B2E</color>
 
     <!-- Tertiary colors - accent color: green -->
     <color name="md_theme_tertiary">#009966</color>
@@ -35,11 +35,11 @@
 
     <!-- Background colors -->
     <color name="md_theme_background">#FFFFFF</color>
-    <color name="md_theme_onBackground">#151923</color>
+    <color name="md_theme_onBackground">#0A0B2E</color>
 
     <!-- Surface colors -->
     <color name="md_theme_surface">#FFFFFF</color>
-    <color name="md_theme_onSurface">#151923</color>
+    <color name="md_theme_onSurface">#0A0B2E</color>
     <color name="md_theme_surfaceVariant">#E9ECF5</color>
     <color name="md_theme_onSurfaceVariant">#545c6e</color>
     <color name="md_theme_inverseSurface">#313033</color>
@@ -61,4 +61,8 @@
     <color name="md_theme_shadow">#000000</color>
     <color name="md_theme_surfaceTint">#6750A4</color>
     <color name="md_theme_scrim">#000000</color>
+    <color name="colorSuccess">#34D399</color>
+    <color name="colorNavyDeep">#0A0B2E</color>
+    <color name="colorNavyMid">#1B2A4A</color>
+    <color name="colorAccentPurple">#6D28D9</color>
 </resources>

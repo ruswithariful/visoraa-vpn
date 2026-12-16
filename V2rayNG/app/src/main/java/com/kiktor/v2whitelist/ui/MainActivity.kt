@@ -174,6 +174,17 @@ class MainActivity : HelperBaseActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // VISORAA-PURGE: keep only our own subscriptions and their servers
+        try {
+            val keepSub = Regex("^visoraa-own-\\d+$")
+            for (sub in com.kiktor.v2whitelist.handler.MmkvManager.decodeSubscriptions()) {
+                val guid = sub.guid
+                if (!keepSub.matches(guid)) {
+                    com.kiktor.v2whitelist.handler.MmkvManager.removeServerViaSubid(guid)
+                    com.kiktor.v2whitelist.handler.MmkvManager.removeSubscription(guid)
+                }
+            }
+        } catch (e: Exception) { }
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
 
