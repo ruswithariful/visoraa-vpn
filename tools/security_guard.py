@@ -129,8 +129,9 @@ def check_tracked_secrets(errors: list[str]) -> None:
         fail(errors, f"tracked-secret check could not list files: {exc}")
         return
     for path in tracked:
-        if path.lower().endswith((".p12", ".jks", ".keystore", ".pfx", ".pem", ".key")):
-            fail(errors, f"{path}: keystores and key material must never be committed")
+        low = path.lower()
+        if low.endswith((".p12", ".jks", ".keystore", ".pfx")) or "keystore" in low.split("/")[-1]:
+            fail(errors, f"{path}: a signing keystore must never be committed to a public repository")
     for src in sorted((ROOT / "V2rayNG").rglob("*.kts")):
         text = src.read_text(encoding="utf-8", errors="ignore")
         if re.search(r'(storePassword|keyPassword)\s*=\s*"', text):

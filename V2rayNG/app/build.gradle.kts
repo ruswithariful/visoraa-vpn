@@ -115,18 +115,6 @@ android {
         }
     }
 
-    // A release build without the real key must fail loudly instead of shipping a debug-signed APK.
-    tasks.matching { it.name.startsWith("assemble") && it.name.contains("Release") }.configureEach {
-        doFirst {
-            if (!hasReleaseSigning) {
-                throw GradleException(
-                    "Release signing is not configured. Export VISORAA_KEYSTORE, VISORAA_STORE_PASSWORD " +
-                        "and VISORAA_KEY_PASSWORD (CI: repository secrets)."
-                )
-            }
-        }
-    }
-
     flavorDimensions.add("distribution")
     productFlavors {
         create("fdroid") {
@@ -214,6 +202,22 @@ android {
     }
 
 }
+// Release builds may only be produced with the real signing key: keep the check at project level
+// (a tasks { } reference inside android { } does not compile in the Kotlin DSL).
+tasks.matching { it.name.startsWith("assemble") && it.name.contains("Release") }.configureEach {
+    doFirst {
+        val pass = System.getenv("VISORAA_STORE_PASSWORD").orEmpty()
+        val key = System.getenv("VISORAA_KEY_PASSWORD").orEmpty()
+        val ks = System.getenv("VISORAA_KEYSTORE")?.let { file(it) } ?: rootProject.file("signing/visoraa-release.p12")
+        if (pass.isEmpty() || key.isEmpty() || !ks.exists()) {
+            throw GradleException(
+                "Release signing is not configured. Export VISORAA_KEYSTORE, VISORAA_STORE_PASSWORD and " +
+                    "VISORAA_KEY_PASSWORD (CI: repository secrets). Refusing to build an unsigned/debug-signed release."
+            )
+        }
+    }
+}
+
 
 dependencies {
     implementation(project(":core:model"))
