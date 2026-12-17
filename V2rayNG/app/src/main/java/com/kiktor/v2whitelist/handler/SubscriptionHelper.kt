@@ -209,7 +209,9 @@ object SubscriptionHelper {
 
         // Версионированная миграция предустановленных подписок:
         // Полное очищение устаревших def_* подписок и серверов при 100% сохранении пользовательских кастомных подписок
-        val CURRENT_DEFAULTS_VERSION = 4
+        // 5 (2026-12-17): the release ships no third-party feeds at all, so this migration has to run
+        // once more for existing installs and purge every def_* subscription they still carry.
+        val CURRENT_DEFAULTS_VERSION = 5
         val currentDefaultsVersion = MmkvManager.decodeSettingsInt("pref_defaults_version_v2", 1)
 
         if (currentDefaultsVersion < CURRENT_DEFAULTS_VERSION) {
