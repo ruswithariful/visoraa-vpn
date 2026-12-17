@@ -215,11 +215,37 @@ jobs:
 
     - name: Verify signature and checksum
       if: ${{ github.event_name == 'workflow_dispatch' }}
+      env:
+        EXPECTED_CERT_SHA256: ${{ secrets.EXPECTED_CERT_SHA256 }}
       run: |
         APK=$(ls V2rayNG/app/build/outputs/apk/playstore/release/*.apk | head -n 1)
         echo "apk=$APK" >> "$GITHUB_ENV"
         APKSIGNER=$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -n 1)
-        "$APKSIGNER" verify --print-certs "$APK" | head -n 8
+        CERTS=$("$APKSIGNER" verify --print-certs "$APK")
+        echo "$CERTS" | head -n 8
+
+        # never publish an APK that is not signed with the real VISORAA key
+        if echo "$CERTS" | grep -qi 'debug'; then
+          echo "::error::the APK is signed with a debug key - refusing to publish"
+          exit 1
+        fi
+        FPR=$(echo "$CERTS" | grep -m1 'certificate SHA-256 digest' | awk '{print $NF}' | tr -d ':' | tr 'A-F' 'a-f')
+        if [ -z "$FPR" ]; then
+          echo "::error::could not read the signing certificate fingerprint"
+          exit 1
+        fi
+        echo "signer SHA-256: $FPR"
+        if [ -z "$EXPECTED_CERT_SHA256" ]; then
+          echo "::warning::EXPECTED_CERT_SHA256 is not set - the signing identity cannot be pinned"
+        else
+          WANT=$(echo "$EXPECTED_CERT_SHA256" | tr -d ':' | tr 'A-F' 'a-f')
+          if [ "$FPR" != "$WANT" ]; then
+            echo "::error::signing certificate mismatch: expected $WANT, got $FPR"
+            exit 1
+          fi
+          echo "signing identity matches the expected fingerprint"
+        fi
+
         cp "$APK" /tmp/visoraa-vpn-android.apk
         sha256sum /tmp/visoraa-vpn-android.apk | tee /tmp/visoraa-vpn-android.apk.sha256
 
