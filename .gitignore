@@ -81,3 +81,9 @@ release-apks/
 
 ui.txt
 release-desktop/
+
+# never track signing material
+signing/
+*.p12
+*.jks
+*.keystore

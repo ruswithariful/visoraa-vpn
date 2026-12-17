@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import pathlib
 import re
+import subprocess
 import sys
 import xml.etree.ElementTree as ET
 
@@ -119,6 +120,23 @@ def check_workflows(errors: list[str]) -> None:
                 fail(errors, f"{rel}:{idx}: curl -sSL without -f/--fail is forbidden (use curl -fsSL)")
 
 
+def check_tracked_secrets(errors: list[str]) -> None:
+    """A public repository must never carry a signing keystore or a stored password."""
+    try:
+        tracked = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True,
+                                 check=True).stdout.splitlines()
+    except Exception as exc:  # noqa: BLE001
+        fail(errors, f"tracked-secret check could not list files: {exc}")
+        return
+    for path in tracked:
+        if path.lower().endswith((".p12", ".jks", ".keystore", ".pfx", ".pem", ".key")):
+            fail(errors, f"{path}: keystores and key material must never be committed")
+    for src in sorted((ROOT / "V2rayNG").rglob("*.kts")):
+        text = src.read_text(encoding="utf-8", errors="ignore")
+        if re.search(r'(storePassword|keyPassword)\s*=\s*"', text):
+            fail(errors, f"{src.relative_to(ROOT)}: keystore password is hardcoded")
+
+
 def main() -> int:
     errors: list[str] = []
     check_android_manifest(errors)
@@ -128,6 +146,7 @@ def main() -> int:
     check_tproxy_service(errors)
     check_compile_hevtun(errors)
     check_workflows(errors)
+    check_tracked_secrets(errors)
 
     if errors:
         print("SECURITY GUARD FAILED:")
@@ -135,7 +154,7 @@ def main() -> int:
             print(f"  - {err}")
         return 1
 
-    print("SECURITY GUARD OK: all 7 policy checks passed.")
+    print("SECURITY GUARD OK: all 8 policy checks passed.")
     return 0
 
 

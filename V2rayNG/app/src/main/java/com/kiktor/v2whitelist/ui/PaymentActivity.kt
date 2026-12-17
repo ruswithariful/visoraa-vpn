@@ -80,14 +80,18 @@ class PaymentActivity : BaseActivity() {
                     setStatus("Order failed — no access token. Check your connection.")
                     return@Thread
                 }
-                val res = post("$API_BASE/api/v1/order", org.json.JSONObject().put("token", token).toString())
+                val planCode = if (plan == "100") "month" else "week"
+                val res = post(
+                    "$API_BASE/api/v1/order",
+                    org.json.JSONObject().put("token", token).put("plan", planCode).toString()
+                )
                 val amount = res.optDouble("amount", 0.0)
                 val ref = res.optString("order_ref")
                 if (ref.isEmpty()) {
                     setStatus("Order failed. Please try again.")
                     return@Thread
                 }
-                val days = if (plan == "7") "7 days" else "30 days"
+                val days = if (planCode == "month") "30 days" else "7 days"
                 setStatus(
                     "Order " + ref + " — " + days + "\n" +
                         "Send exactly " + String.format("%.2f", amount) + " ₽ via SBP (Sber / T-Bank).\n" +

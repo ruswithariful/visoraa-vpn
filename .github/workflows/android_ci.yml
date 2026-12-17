@@ -3,12 +3,21 @@ name: Android CI Build
 on:
   push:
     branches:
+      - main
       - master
     paths-ignore:
       - '**.md'
   pull_request:
     branches:
+      - main
       - master
+  # Manual run = signed release APK (needs the signing secrets) + publish to the android-latest release.
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Build the signed release APK and upload it to the android-latest release'
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -58,6 +67,8 @@ jobs:
   build:
     name: Build Debug APK
     runs-on: ubuntu-latest
+    permissions:
+      contents: write   # only used by the manual signed-release steps below
     steps:
     - uses: actions/checkout@v4
       with:
@@ -176,3 +187,54 @@ jobs:
     - name: Build Debug APK
       run: ./gradlew assembleDebug
       working-directory: V2rayNG
+
+    # ---------------------------------------------------------------- signed release (manual run)
+    - name: Decode signing keystore
+      if: ${{ github.event_name == 'workflow_dispatch' }}
+      env:
+        KEYSTORE_B64: ${{ secrets.SIGNING_P12_BASE64 }}
+      run: |
+        if [ -z "$KEYSTORE_B64" ]; then
+          echo "::error::SIGNING_P12_BASE64 secret is missing - add the keystore as a repository secret"
+          exit 1
+        fi
+        mkdir -p V2rayNG/signing
+        printf '%s' "$KEYSTORE_B64" | base64 -d > V2rayNG/signing/visoraa-release.p12
+        chmod 600 V2rayNG/signing/visoraa-release.p12
+        ls -l V2rayNG/signing/visoraa-release.p12
+
+    - name: Build signed release APK
+      if: ${{ github.event_name == 'workflow_dispatch' }}
+      working-directory: V2rayNG
+      env:
+        VISORAA_KEYSTORE: ${{ github.workspace }}/V2rayNG/signing/visoraa-release.p12
+        VISORAA_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
+        VISORAA_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+        VISORAA_KEY_ALIAS: visoraa
+      run: ./gradlew :app:assemblePlaystoreRelease --console=plain
+
+    - name: Verify signature and checksum
+      if: ${{ github.event_name == 'workflow_dispatch' }}
+      run: |
+        APK=$(ls V2rayNG/app/build/outputs/apk/playstore/release/*.apk | head -n 1)
+        echo "apk=$APK" >> "$GITHUB_ENV"
+        APKSIGNER=$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -n 1)
+        "$APKSIGNER" verify --print-certs "$APK" | head -n 8
+        cp "$APK" /tmp/visoraa-vpn-android.apk
+        sha256sum /tmp/visoraa-vpn-android.apk | tee /tmp/visoraa-vpn-android.apk.sha256
+
+    - name: Publish to the android-latest release
+      if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish }}
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: |
+        gh release view android-latest >/dev/null 2>&1 \
+          || gh release create android-latest --title "VISORAA VPN - Android" \
+               --notes "Latest signed build. Verify the sha256 before installing."
+        gh release upload android-latest /tmp/visoraa-vpn-android.apk --clobber
+        gh release upload android-latest /tmp/visoraa-vpn-android.apk.sha256 --clobber
+        gh release view android-latest --json assets --jq '.assets[].name'
+
+    - name: Remove the decoded keystore
+      if: ${{ always() && github.event_name == 'workflow_dispatch' }}
+      run: rm -f V2rayNG/signing/visoraa-release.p12

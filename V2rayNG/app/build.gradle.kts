@@ -28,7 +28,7 @@ fun getVersionCodeFromGit(): Int {
 }
 
 android {
-    namespace = "com.kiktor.v2whitelist"
+    namespace = "com.visoraa.vpn"
     compileSdk = 36
 
     lint {
@@ -37,7 +37,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.kiktor.v2whitelist"
+        applicationId = "com.visoraa.vpn"
         minSdk = 24
         targetSdk = 36
         versionCode = getVersionCodeFromGit()
@@ -70,19 +70,32 @@ android {
         ?: (project.findProperty("enableR8") as? String)?.toBoolean()
         ?: false
 
+    // Signing material comes from the environment (CI secrets or a local export). This repository is
+    // public: anything committed here must be assumed leaked, so no keystore and no password is tracked.
+    val visoraaStorePass = System.getenv("VISORAA_STORE_PASSWORD").orEmpty()
+    val visoraaKeyPass = System.getenv("VISORAA_KEY_PASSWORD").orEmpty()
+    val visoraaKeyAlias = System.getenv("VISORAA_KEY_ALIAS") ?: "visoraa"
+    val visoraaKeystore = System.getenv("VISORAA_KEYSTORE")?.let { file(it) }
+        ?: rootProject.file("signing/visoraa-release.p12")
+    val hasReleaseSigning = visoraaStorePass.isNotEmpty() && visoraaKeyPass.isNotEmpty() &&
+        visoraaKeystore.exists()
+
     signingConfigs {
-        create("visoraa") {
-            storeFile = rootProject.file("signing/visoraa.p12")
-            storePassword = "visoraa-vpn-2026"
-            keyAlias = "visoraa"
-            keyPassword = "visoraa-vpn-2026"
-            storeType = "PKCS12"
+        if (hasReleaseSigning) {
+            create("visoraa") {
+                storeFile = visoraaKeystore
+                storePassword = visoraaStorePass
+                keyAlias = visoraaKeyAlias
+                keyPassword = visoraaKeyPass
+                storeType = "PKCS12"
+            }
         }
     }
 
     buildTypes {
         debug {
-            signingConfig = signingConfigs.getByName("visoraa")
+            signingConfig = if (hasReleaseSigning) signingConfigs.getByName("visoraa")
+            else signingConfigs.getByName("debug")
             isMinifyEnabled = enableR8
             if (enableR8) {
                 proguardFiles(
@@ -92,13 +105,25 @@ android {
             }
         }
         release {
-            signingConfig = signingConfigs.getByName("visoraa")
+            if (hasReleaseSigning) signingConfig = signingConfigs.getByName("visoraa")
             isShrinkResources = true
             isMinifyEnabled = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+        }
+    }
+
+    // A release build without the real key must fail loudly instead of shipping a debug-signed APK.
+    tasks.matching { it.name.startsWith("assemble") && it.name.contains("Release") }.configureEach {
+        doFirst {
+            if (!hasReleaseSigning) {
+                throw GradleException(
+                    "Release signing is not configured. Export VISORAA_KEYSTORE, VISORAA_STORE_PASSWORD " +
+                        "and VISORAA_KEY_PASSWORD (CI: repository secrets)."
+                )
+            }
         }
     }
 
