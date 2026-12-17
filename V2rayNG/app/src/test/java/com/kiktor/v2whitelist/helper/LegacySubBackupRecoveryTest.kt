@@ -12,7 +12,16 @@ class LegacySubBackupRecoveryTest {
 
     @Test
     fun `parseCustomSubArray recovers obfuscated R8 fields and drops broken blank entries`() {
-        val sampleDefault = DefaultSubscriptions.PREPOPULATED_SUBS.first()
+        // The release ships no prepopulated catalogue any more, so this test builds its own
+        // default-shaped sample: the recovery path only cares about the id/name/url shape.
+        val sampleDefault = CustomSubData(
+            id = "def_legacy_sample",
+            name = "Legacy sample [@legacy]",
+            url = "https://legacy.example.org/wl|https://legacy-mirror.example.org/wl",
+            groupRegex = "(?i)#([A-Za-z]+)",
+            enabled = false,
+            targetScenarios = listOf(CustomSubData.SCENARIO_WHITELIST)
+        )
         val sampleMirror = sampleDefault.url.split("|").first()
 
         // Сымитированный JSON из старой R8-минифицированной release-сборки (поля a, b, c...)

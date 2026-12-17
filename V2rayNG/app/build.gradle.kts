@@ -28,7 +28,10 @@ fun getVersionCodeFromGit(): Int {
 }
 
 android {
-    namespace = "com.visoraa.vpn"
+    // The namespace generates the R/BuildConfig classes and 65 source files import
+    // com.kiktor.v2whitelist.R, so it stays as the code package; applicationId below is what
+    // identifies the app on a device (and it is what the store/update path sees).
+    namespace = "com.kiktor.v2whitelist"
     compileSdk = 36
 
     lint {
