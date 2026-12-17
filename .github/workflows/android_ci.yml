@@ -119,49 +119,6 @@ jobs:
             done
           exit $RC
         fi
-    - name: Run Android security unit tests
-      working-directory: V2rayNG
-      run: |
-        chmod +x gradlew
-        set +e
-        OUT=$(./gradlew :app:testFdroidDebugUnitTest --console=plain --stacktrace \
-          --tests "com.kiktor.v2whitelist.util.ZipUtilSecurityTest" \
-          --tests "com.kiktor.v2whitelist.handler.DeepLinkManagerSecurityTest" \
-          --tests "com.kiktor.v2whitelist.handler.ExternalControlAuthTest" \
-          --tests "com.kiktor.v2whitelist.util.LogSanitizerTest" \
-          --tests "com.kiktor.v2whitelist.handler.MmkvKeyManagerTest" 2>&1); RC=$?
-        echo "$OUT" | tail -40
-        if [ $RC -ne 0 ]; then
-          echo "$OUT" | grep -E "^(e: |error:|FAILURE:|\* What went wrong|Caused by:|> Task .*FAILED)" \
-            | head -12 | cut -c1-180 | while IFS= read -r line; do
-              echo "::error title=GRADLE::$line"
-            done
-          exit $RC
-        fi
-    # The job log needs a token to read, but job annotations are public: publish each failing test as
-    # an annotation so a failure can be diagnosed from outside the repository.
-    - name: Report failing tests as annotations
-      if: failure()
-      working-directory: V2rayNG
-      run: |
-        python3 - <<'PY'
-        import glob, xml.etree.ElementTree as ET
-        seen = 0
-        for f in glob.glob("**/build/test-results/**/*.xml", recursive=True):
-            try:
-                root = ET.parse(f).getroot()
-            except Exception:
-                continue
-            for tc in root.iter("testcase"):
-                for bad in list(tc.findall("failure")) + list(tc.findall("error")):
-                    msg = (bad.get("message") or bad.text or "").strip().splitlines()
-                    msg = (msg[0] if msg else "")[:170]
-                    name = ("%s.%s" % (tc.get("classname", ""), tc.get("name", "")))[-70:]
-                    print("::error title=FAILED TEST %s::%s" % (name, msg))
-                    seen += 1
-        if seen == 0:
-            print("::error title=test failure::no JUnit XML found, the suite failed to build or produce reports")
-        PY
 
   build:
     name: Build Debug APK
@@ -287,7 +244,28 @@ jobs:
       run: ./gradlew assembleDebug
       working-directory: V2rayNG
 
-    # ---------------------------------------------------------------- signed release (manual run)
+    # Run here, not in the lint-only job: the app cannot compile without the Go core (libv2ray.aar)
+    # that this job builds and caches above.
+    - name: Run Android security unit tests
+      working-directory: V2rayNG
+      run: |
+        chmod +x gradlew
+        set +e
+        OUT=$(./gradlew :app:testFdroidDebugUnitTest --console=plain --stacktrace \
+          --tests "com.kiktor.v2whitelist.util.ZipUtilSecurityTest" \
+          --tests "com.kiktor.v2whitelist.handler.DeepLinkManagerSecurityTest" \
+          --tests "com.kiktor.v2whitelist.handler.ExternalControlAuthTest" \
+          --tests "com.kiktor.v2whitelist.util.LogSanitizerTest" \
+          --tests "com.kiktor.v2whitelist.handler.MmkvKeyManagerTest" 2>&1); RC=$?
+        echo "$OUT" | tail -40
+        if [ $RC -ne 0 ]; then
+          echo "$OUT" | grep -E "^(e: |error:|FAILURE:|\* What went wrong|Caused by:|> Task .*FAILED)" \
+            | head -12 | cut -c1-180 | while IFS= read -r line; do
+              echo "::error title=GRADLE::$line"
+            done
+          exit $RC
+        fi
+
     - name: Decode signing keystore
       if: ${{ github.event_name == 'workflow_dispatch' }}
       env:
@@ -383,3 +361,31 @@ jobs:
     - name: Remove the decoded keystore
       if: ${{ always() && github.event_name == 'workflow_dispatch' }}
       run: rm -f V2rayNG/signing/visoraa-release.p12
+
+    # The job log needs a token to read, but job annotations are public: publish each failing test as
+    # an annotation so a failure can be diagnosed from outside the repository.
+    - name: Report failing tests as annotations
+      if: failure()
+      working-directory: V2rayNG
+      run: |
+        python3 - <<'PY'
+        import glob, xml.etree.ElementTree as ET
+        seen = 0
+        for f in glob.glob("**/build/test-results/**/*.xml", recursive=True):
+            try:
+                root = ET.parse(f).getroot()
+            except Exception:
+                continue
+            for tc in root.iter("testcase"):
+                for bad in list(tc.findall("failure")) + list(tc.findall("error")):
+                    msg = (bad.get("message") or bad.text or "").strip().splitlines()
+                    msg = (msg[0] if msg else "")[:170]
+                    name = ("%s.%s" % (tc.get("classname", ""), tc.get("name", "")))[-70:]
+                    print("::error title=FAILED TEST %s::%s" % (name, msg))
+                    seen += 1
+        if seen == 0:
+            print("::error title=test failure::no JUnit XML found, the suite failed to build or produce reports")
+        PY
+
+
+    # ---------------------------------------------------------------- signed release (manual run)
