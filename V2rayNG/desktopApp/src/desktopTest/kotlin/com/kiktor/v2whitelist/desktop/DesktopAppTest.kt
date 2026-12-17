@@ -329,7 +329,7 @@ class DesktopAppTest {
     }
 
     @Test
-    fun testDefaultSubscriptionsAllEnabledInAutoMode() = runTest {
+    fun testSubscriptionsSeededByTheAppAreEnabledInAutoMode() = runTest {
         val serverRepo = InMemoryServerRepository()
         val settingsRepo = InMemorySettingsRepository()
         val runner = XrayDesktopRunner()
@@ -341,10 +341,33 @@ class DesktopAppTest {
             autoCheckNetworkOnStart = false
         )
 
-        val subs = state.subscriptions.value
-        assertTrue(subs.isNotEmpty(), "Subscriptions must not be empty")
-        assertTrue(subs.size >= 18, "Should have all prepopulated subscriptions")
-        assertTrue(subs.all { it.enabled }, "All default subscriptions must be enabled in Auto mode like on Android")
+        // The release no longer bundles a prepopulated catalogue (see the contract test below), so this
+        // test seeds its own entries and then checks the behaviour that matters: in Auto mode a stored
+        // subscription stays enabled, exactly as on Android.
+        val seedIds = listOf("pub_seed_auto_1", "pub_seed_auto_2")
+        seedIds.forEach { id ->
+            state.saveSubscription(
+                com.kiktor.v2whitelist.core.subscription.model.CustomSubData(
+                    id = id,
+                    name = "seed $id",
+                    url = "https://example.org/$id",
+                    enabled = true
+                )
+            )
+        }
+
+        val subs = state.subscriptions.value.filter { it.id in seedIds }
+        assertEquals(seedIds.size, subs.size, "Every seeded subscription must be stored")
+        assertTrue(subs.all { it.enabled }, "Seeded subscriptions must be enabled in Auto mode like on Android")
+    }
+
+    @Test
+    fun testReleaseShipsNoPrepopulatedSubscriptionCatalogue() {
+        // Contract of this release: no legacy/third-party subscription feeds are bundled with the app.
+        assertTrue(
+            com.kiktor.v2whitelist.core.subscription.defaults.DefaultSubscriptions.PREPOPULATED_SUBS.isEmpty(),
+            "The release must not ship prepopulated subscriptions"
+        )
     }
 
     @Test
@@ -744,6 +767,17 @@ class DesktopAppTest {
         assertTrue(state.subShowElapsedTime.value)
         assertEquals(60, state.subStaleTimeoutMinutes.value)
 
+        // Seed one public subscription: the release ships no catalogue, and the status logic below needs
+        // exactly one enabled, non-personal subscription to reason about.
+        state.saveSubscription(
+            com.kiktor.v2whitelist.core.subscription.model.CustomSubData(
+                id = "pub_seed_status_1",
+                name = "status seed",
+                url = "https://example.org/status",
+                enabled = true
+            )
+        )
+
         // Проверка дефолтного нейтрального статуса (не помечает как Устарела)
         val firstId = state.subscriptions.value.first().id
         val twentyMinAgo = System.currentTimeMillis() - 20 * 60_000L
@@ -778,6 +812,17 @@ class DesktopAppTest {
             settingsRepo = settingsRepo,
             autoCheckNetworkOnStart = false
         )
+        // Seed two public subscriptions (the release ships no catalogue) plus the personal one below.
+        listOf("pub_seed_reorder_1", "pub_seed_reorder_2").forEach { id ->
+            state.saveSubscription(
+                com.kiktor.v2whitelist.core.subscription.model.CustomSubData(
+                    id = id,
+                    name = "seed $id",
+                    url = "https://example.org/$id",
+                    enabled = true
+                )
+            )
+        }
         state.saveSubscription(
             com.kiktor.v2whitelist.core.subscription.model.CustomSubData(
                 id = "personal_sub_custom_1",
