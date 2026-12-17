@@ -79,6 +79,16 @@ jobs:
       working-directory: V2rayNG
       run: ./gradlew :desktopApp:desktopTest --console=plain --stacktrace
 
+    - name: Run Android security unit tests
+      working-directory: V2rayNG
+      run: |
+        ./gradlew :app:testFdroidDebugUnitTest --console=plain --stacktrace \
+          --tests "com.kiktor.v2whitelist.util.ZipUtilSecurityTest" \
+          --tests "com.kiktor.v2whitelist.handler.DeepLinkManagerSecurityTest" \
+          --tests "com.kiktor.v2whitelist.handler.ExternalControlAuthTest" \
+          --tests "com.kiktor.v2whitelist.util.LogSanitizerTest" \
+          --tests "com.kiktor.v2whitelist.handler.MmkvKeyManagerTest"
+
     # The job log needs a token to read, but job annotations are public: publish each failing test as
     # an annotation so a failure can be diagnosed from outside the repository.
     - name: Report failing tests as annotations
@@ -103,16 +113,6 @@ jobs:
         if seen == 0:
             print("::error title=test failure::no JUnit XML found, the suite failed to build or produce reports")
         PY
-
-    - name: Run Android security unit tests
-      working-directory: V2rayNG
-      run: |
-        ./gradlew :app:testFdroidDebugUnitTest --console=plain --stacktrace \
-          --tests "com.kiktor.v2whitelist.util.ZipUtilSecurityTest" \
-          --tests "com.kiktor.v2whitelist.handler.DeepLinkManagerSecurityTest" \
-          --tests "com.kiktor.v2whitelist.handler.ExternalControlAuthTest" \
-          --tests "com.kiktor.v2whitelist.util.LogSanitizerTest" \
-          --tests "com.kiktor.v2whitelist.handler.MmkvKeyManagerTest"
 
   build:
     name: Build Debug APK
