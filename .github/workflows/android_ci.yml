@@ -299,6 +299,26 @@ jobs:
         cp "$APK" /tmp/visoraa-vpn-android.apk
         sha256sum /tmp/visoraa-vpn-android.apk | tee /tmp/visoraa-vpn-android.apk.sha256
 
+    # The release job publishes the APK; these notices publish the facts needed to verify it without
+    # reading the job log (annotations are public): package, SDK levels, ABIs, certificate and hash.
+    - name: Publish verification facts as annotations
+      if: ${{ github.event_name == 'workflow_dispatch' }}
+      run: |
+        APK=$(ls V2rayNG/app/build/outputs/apk/playstore/release/*.apk | head -n 1)
+        APKSIGNER=$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -n 1)
+        AAPT=$(ls -d "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -n 1)
+        FPR=$("$APKSIGNER" verify --print-certs "$APK" | grep -m1 'certificate SHA-256 digest' | awk '{print $NF}')
+        SHA=$(sha256sum "$APK" | awk '{print $1}')
+        VERIFY=$("$APKSIGNER" verify --verbose "$APK" 2>&1 | head -n 4 | tr '\n' ' ')
+        BADGE=$("$AAPT" dump badging "$APK" 2>/dev/null || true)
+        echo "::notice title=APK-FILE::$(basename "$APK")"
+        echo "::notice title=APK-PACKAGE::$(echo "$BADGE" | grep -m1 '^package:' || echo unknown)"
+        echo "::notice title=APK-SDK::$(echo "$BADGE" | grep -m1 'sdkVersion' || echo unknown) | $(echo "$BADGE" | grep -m1 'targetSdkVersion' || echo unknown)"
+        echo "::notice title=APK-ABI::$(echo "$BADGE" | grep -m1 'native-code' || echo none)"
+        echo "::notice title=APK-CERT-SHA256::$FPR"
+        echo "::notice title=APK-SHA256::$SHA"
+        echo "::notice title=APK-VERIFY::$VERIFY"
+
     - name: Publish to the android-latest release
       if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish }}
       env:
