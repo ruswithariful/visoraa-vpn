@@ -65,30 +65,79 @@ jobs:
 
     - name: Tests - core:domain
       working-directory: V2rayNG
-      run: ./gradlew :core:domain:testDebugUnitTest --console=plain --stacktrace
-
+      run: |
+        chmod +x gradlew
+        set +e
+        OUT=$(./gradlew :core:domain:testDebugUnitTest --console=plain --stacktrace 2>&1); RC=$?
+        echo "$OUT" | tail -40
+        if [ $RC -ne 0 ]; then
+          echo "$OUT" | grep -E "^(e: |error:|FAILURE:|\* What went wrong|Caused by:|> Task .*FAILED)" \
+            | head -12 | cut -c1-180 | while IFS= read -r line; do
+              echo "::error title=GRADLE::$line"
+            done
+          exit $RC
+        fi
     - name: Tests - core:config
       working-directory: V2rayNG
-      run: ./gradlew :core:config:testDebugUnitTest --console=plain --stacktrace
-
+      run: |
+        chmod +x gradlew
+        set +e
+        OUT=$(./gradlew :core:config:testDebugUnitTest --console=plain --stacktrace 2>&1); RC=$?
+        echo "$OUT" | tail -40
+        if [ $RC -ne 0 ]; then
+          echo "$OUT" | grep -E "^(e: |error:|FAILURE:|\* What went wrong|Caused by:|> Task .*FAILED)" \
+            | head -12 | cut -c1-180 | while IFS= read -r line; do
+              echo "::error title=GRADLE::$line"
+            done
+          exit $RC
+        fi
     - name: Tests - core:subscription
       working-directory: V2rayNG
-      run: ./gradlew :core:subscription:testDebugUnitTest --console=plain --stacktrace
-
+      run: |
+        chmod +x gradlew
+        set +e
+        OUT=$(./gradlew :core:subscription:testDebugUnitTest --console=plain --stacktrace 2>&1); RC=$?
+        echo "$OUT" | tail -40
+        if [ $RC -ne 0 ]; then
+          echo "$OUT" | grep -E "^(e: |error:|FAILURE:|\* What went wrong|Caused by:|> Task .*FAILED)" \
+            | head -12 | cut -c1-180 | while IFS= read -r line; do
+              echo "::error title=GRADLE::$line"
+            done
+          exit $RC
+        fi
     - name: Tests - desktopApp
       working-directory: V2rayNG
-      run: ./gradlew :desktopApp:desktopTest --console=plain --stacktrace
-
+      run: |
+        chmod +x gradlew
+        set +e
+        OUT=$(./gradlew :desktopApp:desktopTest --console=plain --stacktrace 2>&1); RC=$?
+        echo "$OUT" | tail -40
+        if [ $RC -ne 0 ]; then
+          echo "$OUT" | grep -E "^(e: |error:|FAILURE:|\* What went wrong|Caused by:|> Task .*FAILED)" \
+            | head -12 | cut -c1-180 | while IFS= read -r line; do
+              echo "::error title=GRADLE::$line"
+            done
+          exit $RC
+        fi
     - name: Run Android security unit tests
       working-directory: V2rayNG
       run: |
-        ./gradlew :app:testFdroidDebugUnitTest --console=plain --stacktrace \
+        chmod +x gradlew
+        set +e
+        OUT=$(./gradlew :app:testFdroidDebugUnitTest --console=plain --stacktrace \
           --tests "com.kiktor.v2whitelist.util.ZipUtilSecurityTest" \
           --tests "com.kiktor.v2whitelist.handler.DeepLinkManagerSecurityTest" \
           --tests "com.kiktor.v2whitelist.handler.ExternalControlAuthTest" \
           --tests "com.kiktor.v2whitelist.util.LogSanitizerTest" \
-          --tests "com.kiktor.v2whitelist.handler.MmkvKeyManagerTest"
-
+          --tests "com.kiktor.v2whitelist.handler.MmkvKeyManagerTest" 2>&1); RC=$?
+        echo "$OUT" | tail -40
+        if [ $RC -ne 0 ]; then
+          echo "$OUT" | grep -E "^(e: |error:|FAILURE:|\* What went wrong|Caused by:|> Task .*FAILED)" \
+            | head -12 | cut -c1-180 | while IFS= read -r line; do
+              echo "::error title=GRADLE::$line"
+            done
+          exit $RC
+        fi
     # The job log needs a token to read, but job annotations are public: publish each failing test as
     # an annotation so a failure can be diagnosed from outside the repository.
     - name: Report failing tests as annotations
