@@ -57,12 +57,27 @@ jobs:
         distribution: 'temurin'
         cache: gradle
 
-    # Split on purpose: when one of these fails, the failing step name says which suite it was.
-    - name: Run KMP and Desktop unit tests
+    # One step per gradle task on purpose: the failing step name identifies the failing suite, which is
+    # the only signal available when the job log cannot be read (no token in this environment).
+    - name: chmod gradlew
       working-directory: V2rayNG
-      run: |
-        chmod +x gradlew
-        ./gradlew :core:domain:testDebugUnitTest :core:config:testDebugUnitTest :core:subscription:testDebugUnitTest :desktopApp:desktopTest --console=plain --stacktrace
+      run: chmod +x gradlew
+
+    - name: Tests - core:domain
+      working-directory: V2rayNG
+      run: ./gradlew :core:domain:testDebugUnitTest --console=plain --stacktrace
+
+    - name: Tests - core:config
+      working-directory: V2rayNG
+      run: ./gradlew :core:config:testDebugUnitTest --console=plain --stacktrace
+
+    - name: Tests - core:subscription
+      working-directory: V2rayNG
+      run: ./gradlew :core:subscription:testDebugUnitTest --console=plain --stacktrace
+
+    - name: Tests - desktopApp
+      working-directory: V2rayNG
+      run: ./gradlew :desktopApp:desktopTest --console=plain --stacktrace
 
     - name: Run Android security unit tests
       working-directory: V2rayNG
