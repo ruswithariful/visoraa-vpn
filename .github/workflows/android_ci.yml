@@ -79,6 +79,31 @@ jobs:
       working-directory: V2rayNG
       run: ./gradlew :desktopApp:desktopTest --console=plain --stacktrace
 
+    # The job log needs a token to read, but job annotations are public: publish each failing test as
+    # an annotation so a failure can be diagnosed from outside the repository.
+    - name: Report failing tests as annotations
+      if: failure()
+      working-directory: V2rayNG
+      run: |
+        python3 - <<'PY'
+        import glob, xml.etree.ElementTree as ET
+        seen = 0
+        for f in glob.glob("**/build/test-results/**/*.xml", recursive=True):
+            try:
+                root = ET.parse(f).getroot()
+            except Exception:
+                continue
+            for tc in root.iter("testcase"):
+                for bad in list(tc.findall("failure")) + list(tc.findall("error")):
+                    msg = (bad.get("message") or bad.text or "").strip().splitlines()
+                    msg = (msg[0] if msg else "")[:170]
+                    name = ("%s.%s" % (tc.get("classname", ""), tc.get("name", "")))[-70:]
+                    print("::error title=FAILED TEST %s::%s" % (name, msg))
+                    seen += 1
+        if seen == 0:
+            print("::error title=test failure::no JUnit XML found, the suite failed to build or produce reports")
+        PY
+
     - name: Run Android security unit tests
       working-directory: V2rayNG
       run: |
