@@ -270,24 +270,39 @@ jobs:
       if: ${{ github.event_name == 'workflow_dispatch' }}
       env:
         KEYSTORE_B64: ${{ secrets.SIGNING_P12_BASE64 }}
+        STORE_PASSWORD_RAW: ${{ secrets.SIGNING_STORE_PASSWORD }}
+        KEY_PASSWORD_RAW: ${{ secrets.SIGNING_KEY_PASSWORD }}
       run: |
-        if [ -z "$KEYSTORE_B64" ]; then
-          echo "::error::SIGNING_P12_BASE64 secret is missing - add the keystore as a repository secret"
+        if [ -z "$KEYSTORE_B64" ] || [ -z "$STORE_PASSWORD_RAW" ] || [ -z "$KEY_PASSWORD_RAW" ]; then
+          echo "::error title=SIGNING::a signing secret is missing - set SIGNING_P12_BASE64, SIGNING_STORE_PASSWORD and SIGNING_KEY_PASSWORD"
           exit 1
         fi
+        # A secret pasted by hand can carry a trailing newline or CR; normalise before use.
+        B64=$(printf '%s' "$KEYSTORE_B64" | tr -d ' \t\r\n')
+        STORE_PASSWORD=$(printf '%s' "$STORE_PASSWORD_RAW" | tr -d '\r\n')
+        KEY_PASSWORD=$(printf '%s' "$KEY_PASSWORD_RAW" | tr -d '\r\n')
         mkdir -p V2rayNG/signing
-        printf '%s' "$KEYSTORE_B64" | base64 -d > V2rayNG/signing/visoraa-release.p12
+        printf '%s' "$B64" | base64 -d > V2rayNG/signing/visoraa-release.p12
         chmod 600 V2rayNG/signing/visoraa-release.p12
-        ls -l V2rayNG/signing/visoraa-release.p12
+        echo "keystore bytes: $(stat -c%s V2rayNG/signing/visoraa-release.p12)"
+        # Pre-flight: prove the password opens the keystore before spending build minutes on it.
+        if ! keytool -list -keystore V2rayNG/signing/visoraa-release.p12 -storetype PKCS12 \
+              -storepass "$STORE_PASSWORD" -alias visoraa >/dev/null 2>&1; then
+          echo "::error title=SIGNING::the keystore does not open with SIGNING_STORE_PASSWORD (typo, or a stray character in the secret)"
+          exit 1
+        fi
+        echo "keystore opens with the supplied password"
+        echo "VISORAA_STORE_PASSWORD=$STORE_PASSWORD" >> "$GITHUB_ENV"
+        echo "VISORAA_KEY_PASSWORD=$KEY_PASSWORD" >> "$GITHUB_ENV"
 
     - name: Build signed release APK
       if: ${{ github.event_name == 'workflow_dispatch' }}
       working-directory: V2rayNG
       env:
         VISORAA_KEYSTORE: ${{ github.workspace }}/V2rayNG/signing/visoraa-release.p12
-        VISORAA_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
-        VISORAA_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
         VISORAA_KEY_ALIAS: visoraa
+        # the normalised passwords arrive through $GITHUB_ENV from the decode step
+
       run: ./gradlew :app:assemblePlaystoreRelease --console=plain
 
     - name: Verify signature and checksum
