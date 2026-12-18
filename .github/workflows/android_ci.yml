@@ -126,7 +126,6 @@ jobs:
           app/build/test-results/testFdroidDebugUnitTest/*.xml | tail -5 || true
 
 
-    # The Visoraa screens live in :app, so their tests have to be run explicitly.
     - name: Tests - app:visoraa UI
       working-directory: V2rayNG
       run: |
