@@ -125,6 +125,7 @@ jobs:
         grep -h -oE 'tests="[0-9]+" skipped="[0-9]+" failures="[0-9]+" errors="[0-9]+"' \
           app/build/test-results/testFdroidDebugUnitTest/*.xml | tail -5 || true
 
+
     # The Visoraa screens live in :app, so their tests have to be run explicitly.
     - name: Tests - app:visoraa UI
       working-directory: V2rayNG
@@ -298,6 +299,26 @@ jobs:
             done
           exit $RC
         fi
+
+    # The Visoraa screens live in :app, and :app only compiles in this job (it needs the Go core).
+    - name: Tests - app:visoraa UI
+      working-directory: V2rayNG
+      run: |
+        chmod +x gradlew
+        set +e
+        OUT=$(./gradlew :app:testFdroidDebugUnitTest --tests "com.kiktor.v2whitelist.ui.visoraa.*" --console=plain --stacktrace 2>&1); RC=$?
+        echo "$OUT" | tail -40
+        if [ $RC -ne 0 ]; then
+          echo "$OUT" | grep -E "^(e: |error:|FAILURE:|\* What went wrong|Caused by:|> Task .*FAILED)" \
+            | head -12 | cut -c1-180 | while IFS= read -r line; do
+              echo "::error title=GRADLE::$line"
+            done
+          exit $RC
+        fi
+        echo "--- Visoraa UI suite ---"
+        for f in app/build/test-results/testFdroidDebugUnitTest/*.xml; do
+          echo "$(basename "$f"): $(grep -oE 'tests="[0-9]+" skipped="[0-9]+" failures="[0-9]+" errors="[0-9]+"' "$f" | head -1)"
+        done
 
     - name: Decode signing keystore
       if: ${{ github.event_name == 'workflow_dispatch' }}
