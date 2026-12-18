@@ -125,22 +125,6 @@ jobs:
         grep -h -oE 'tests="[0-9]+" skipped="[0-9]+" failures="[0-9]+" errors="[0-9]+"' \
           app/build/test-results/testFdroidDebugUnitTest/*.xml | tail -5 || true
 
-
-    - name: Tests - app:visoraa UI
-      working-directory: V2rayNG
-      run: |
-        chmod +x gradlew
-        set +e
-        OUT=$(./gradlew :app:testFdroidDebugUnitTest --tests "com.kiktor.v2whitelist.ui.visoraa.*" --console=plain --stacktrace 2>&1); RC=$?
-        echo "$OUT" | tail -40
-        if [ $RC -ne 0 ]; then
-          echo "$OUT" | grep -E "^(e: |error:|FAILURE:|\* What went wrong|Caused by:|> Task .*FAILED)" \
-            | head -12 | cut -c1-180 | while IFS= read -r line; do
-              echo "::error title=GRADLE::$line"
-            done
-          exit $RC
-        fi
-
   build:
     name: Build Debug APK
     runs-on: ubuntu-latest
