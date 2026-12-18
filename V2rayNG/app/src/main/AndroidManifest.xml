@@ -59,7 +59,6 @@
             android:launchMode="singleTask">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
             <intent-filter>
@@ -319,6 +318,37 @@
             <activity
             android:name=".ui.AccountActivity"
             android:exported="false" />
+
+            <!-- Visoraa VPN: the redesigned screens -->
+            <activity
+                android:name=".ui.visoraa.VsWelcomeActivity"
+                android:exported="true"
+                android:theme="@style/Theme.Visoraa">
+                <intent-filter>
+                    <action android:name="android.intent.action.MAIN" />
+                    <category android:name="android.intent.category.LAUNCHER" />
+                </intent-filter>
+            </activity>
+            <activity
+                android:name=".ui.visoraa.VsPlansActivity"
+                android:exported="false"
+                android:theme="@style/Theme.Visoraa" />
+            <activity
+                android:name=".ui.visoraa.VsPaymentStatusActivity"
+                android:exported="false"
+                android:theme="@style/Theme.Visoraa" />
+            <activity
+                android:name=".ui.visoraa.VsServersActivity"
+                android:exported="false"
+                android:theme="@style/Theme.Visoraa" />
+            <activity
+                android:name=".ui.visoraa.VsAccountActivity"
+                android:exported="false"
+                android:theme="@style/Theme.Visoraa" />
+            <activity
+                android:name=".ui.visoraa.VsSettingsActivity"
+                android:exported="false"
+                android:theme="@style/Theme.Visoraa" />
         <activity
             android:name=".ui.PaymentActivity"
             android:exported="false" />

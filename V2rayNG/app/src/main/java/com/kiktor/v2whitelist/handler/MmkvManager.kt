@@ -56,7 +56,22 @@ object MmkvManager {
     @Volatile
     private var cryptKey: String? = null
 
+    //region Visoraa session
+    /**
+     * Visoraa screens keep their small session snapshot in the encrypted settings storage
+     * (the storage is opened with the Keystore-derived key, see [initializeEncryption]).
+     * Only identifiers and timestamps are stored here — never a VPN credential.
+     */
+    fun putVisoraaValue(key: String, value: String) {
+        settingsStorage.encode(VISORAA_KEY_PREFIX + key, value)
+    }
+
+    fun getVisoraaValue(key: String, def: String = ""): String =
+        settingsStorage.decodeString(VISORAA_KEY_PREFIX + key) ?: def
+    //endregion
+
     private val serverListLock = Any()
+    private val VISORAA_KEY_PREFIX = "vs_"
 
     fun initializeEncryption(context: Context) {
         val key = MmkvKeyManager.getOrCreateCryptKey(context)

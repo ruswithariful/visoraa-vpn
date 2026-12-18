@@ -1,0 +1,94 @@
+package com.kiktor.v2whitelist.ui.visoraa
+
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import java.util.TimeZone
+
+/**
+ * Visoraa VPN — subscription state, derived only from what the backend answers.
+ * Plain Kotlin so the rules (days left, active/expired, label) can be unit-tested.
+ */
+object VsSubscription {
+
+    const val STATE_PAID = "paid"
+    const val STATE_NONE = "none"
+    const val STATE_EXPIRED = "expired"
+    const val STATE_OFFLINE = "offline"
+
+    data class Info(
+        val state: String,
+        val paidUntil: String = "",
+        val daysLeft: Int = 0,
+        val plan: String = "",
+        val online: Boolean = true
+    ) {
+        val active: Boolean get() = state == STATE_PAID
+    }
+
+    private val PATTERNS = listOf(
+        "yyyy-MM-dd'T'HH:mm:ss.SSSXXX",
+        "yyyy-MM-dd'T'HH:mm:ssXXX",
+        "yyyy-MM-dd'T'HH:mm:ss'Z'",
+        "yyyy-MM-dd HH:mm:ss",
+        "yyyy-MM-dd"
+    )
+
+    /** Parses the backend's ISO timestamp. Returns null when it cannot be read. */
+    fun parse(value: String?): Date? {
+        if (value.isNullOrBlank()) return null
+        val cleaned = value.trim().replace("+00:00", "Z")
+        for (p in PATTERNS) {
+            try {
+                val fmt = SimpleDateFormat(p, Locale.US)
+                if (!p.endsWith("XXX")) fmt.timeZone = TimeZone.getTimeZone("UTC")
+                return fmt.parse(cleaned)
+            } catch (ignored: Exception) {
+                // try the next pattern
+            }
+        }
+        return null
+    }
+
+    /** Whole days between now and paid_until, floored at 0. */
+    fun daysLeft(paidUntil: String?, nowMs: Long = System.currentTimeMillis()): Int {
+        val until = parse(paidUntil) ?: return 0
+        val diff = until.time - nowMs
+        if (diff <= 0) return 0
+        return (diff / 86400000L).toInt()
+    }
+
+    /** The state the UI must show, computed from the backend answer. */
+    fun stateOf(backendStatus: String?, paidUntil: String?, online: Boolean = true): String {
+        if (!online) return STATE_OFFLINE
+        val days = daysLeft(paidUntil)
+        return when {
+            backendStatus == STATE_PAID && days > 0 -> STATE_PAID
+            backendStatus == STATE_PAID -> STATE_EXPIRED
+            backendStatus == "trial" && days > 0 -> STATE_PAID
+            backendStatus == STATE_EXPIRED -> STATE_EXPIRED
+            backendStatus == null || backendStatus.isEmpty() -> STATE_NONE
+            else -> STATE_NONE
+        }
+    }
+
+    fun info(backendStatus: String?, paidUntil: String?, plan: String = "", online: Boolean = true): Info {
+        val state = stateOf(backendStatus, paidUntil, online)
+        return Info(state, paidUntil.orEmpty(), daysLeft(paidUntil), plan, online)
+    }
+
+    /** "07 Jan 2027" — the format the design reference uses on the account card (UTC, deterministic). */
+    fun formatExpiry(paidUntil: String?): String {
+        val d = parse(paidUntil) ?: return ""
+        val fmt = SimpleDateFormat("dd MMM yyyy", Locale.ENGLISH)
+        fmt.timeZone = TimeZone.getTimeZone("UTC")
+        return fmt.format(d)
+    }
+
+    /** "30 days" / "7 days" — a plan is described by its own length, never as a renewal. */
+    fun describe(planCode: String?): String {
+        val days = VsPlans.daysOf(planCode)
+        if (days <= 0) return ""
+        return "$days days"
+    }
+}

@@ -1,0 +1,109 @@
+package com.kiktor.v2whitelist.ui.visoraa
+
+import android.content.Intent
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.widget.LinearLayout
+import android.widget.ProgressBar
+import android.widget.TextView
+import android.widget.Toast
+import com.kiktor.v2whitelist.R
+import com.kiktor.v2whitelist.handler.MmkvManager
+import com.kiktor.v2whitelist.ui.BaseActivity
+import com.kiktor.v2whitelist.ui.MainActivity
+
+/**
+ * Visoraa VPN — server list and selection.
+ *
+ * Before a subscription the screen says a subscription is required instead of showing an empty list.
+ * After activation the list is the one our backend issued for THIS device; a server is chosen
+ * automatically and can be switched by hand. Nothing is pasted by the user and no credential is
+ * stored in the app package.
+ */
+class VsServersActivity : BaseActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_vs_servers)
+        VsUi.bindNav(this, VsUi.TAB_SERVERS)
+
+        findViewById<View>(R.id.btn_vs_servers_settings).setOnClickListener {
+            startActivity(Intent(this, VsSettingsActivity::class.java))
+        }
+        findViewById<View>(R.id.btn_vs_go_plans).setOnClickListener {
+            startActivity(Intent(this, VsPlansActivity::class.java))
+        }
+        findViewById<View>(R.id.btn_vs_auto_server).setOnClickListener {
+            Toast.makeText(this, getString(R.string.vs_servers_hint), Toast.LENGTH_SHORT).show()
+            load()
+        }
+        findViewById<View>(R.id.nav_home)?.setOnClickListener {
+            startActivity(Intent(this, MainActivity::class.java))
+            finish()
+        }
+        findViewById<View>(R.id.nav_account)?.setOnClickListener {
+            startActivity(Intent(this, VsAccountActivity::class.java))
+            finish()
+        }
+
+        load()
+    }
+
+    private fun load() {
+        val status = findViewById<TextView>(R.id.tv_vs_servers_status)
+        val progress = findViewById<ProgressBar>(R.id.pb_vs_servers)
+        val list = findViewById<LinearLayout>(R.id.ll_vs_server_list)
+        val needSub = findViewById<View>(R.id.card_vs_need_sub)
+
+        status.visibility = View.VISIBLE
+        progress.visibility = View.VISIBLE
+        status.text = getString(R.string.vs_servers_loading)
+        list.removeAllViews()
+        needSub.visibility = View.GONE
+
+        VsProvisioner.load(this) { result, items ->
+            progress.visibility = View.GONE
+            when (result) {
+                VsProvisioner.OK -> if (items.isEmpty()) {
+                    status.text = getString(R.string.vs_servers_empty)
+                } else {
+                    status.text = getString(R.string.vs_servers_hint)
+                    render(list, items)
+                }
+                VsProvisioner.NO_SUBSCRIPTION -> {
+                    status.visibility = View.GONE
+                    needSub.visibility = View.VISIBLE
+                }
+                VsProvisioner.NO_SERVERS -> status.text = getString(R.string.vs_servers_empty)
+                else -> status.text = getString(R.string.vs_servers_offline)
+            }
+        }
+    }
+
+    private fun render(container: LinearLayout, items: List<Pair<VsLink.Node, String>>) {
+        val selected = VsProvisioner.selectedGuid()
+        val inflater = LayoutInflater.from(this)
+        for ((node, guid) in items) {
+            val row = inflater.inflate(R.layout.item_vs_server, container, false)
+            val isCurrent = guid == selected
+            row.findViewById<TextView>(R.id.tv_vs_server_name).text =
+                if (node.name.isNotEmpty()) node.name else node.endpoint
+            row.findViewById<TextView>(R.id.tv_vs_server_host).text = node.endpoint
+            val state = row.findViewById<TextView>(R.id.tv_vs_server_state)
+            state.setText(if (isCurrent) R.string.vs_server_selected else R.string.vs_server_tap)
+            VsUi.pillStyle(state, isCurrent)
+            row.setOnClickListener { choose(node, guid) }
+            container.addView(row)
+        }
+    }
+
+    private fun choose(node: VsLink.Node, guid: String) {
+        MmkvManager.setSelectServer(guid)
+        val remarks = MmkvManager.decodeServerConfig(guid)?.remarks.orEmpty()
+        val name = if (remarks.isNotEmpty()) remarks else node.endpoint
+        Toast.makeText(this, getString(R.string.vs_server_selected) + ": " + name, Toast.LENGTH_SHORT).show()
+        startActivity(Intent(this, MainActivity::class.java))
+        finish()
+    }
+}

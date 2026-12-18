@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Visoraa VPN design tokens (approved reference: dark navy + blue / violet / cyan accents). -->
+<resources>
+    <color name="vs_bg_top">#0A0A2A</color>
+    <color name="vs_bg_bottom">#121A44</color>
+    <color name="vs_surface">#141A3D</color>
+    <color name="vs_surface_high">#1B2350</color>
+    <color name="vs_border">#232B54</color>
+    <color name="vs_border_accent">#3B82F6</color>
+
+    <color name="vs_primary">#3B82F6</color>
+    <color name="vs_violet">#7B68EE</color>
+    <color name="vs_cyan">#22D3EE</color>
+    <color name="vs_success">#27AE60</color>
+    <color name="vs_danger">#E74C3C</color>
+
+    <color name="vs_text">#FFFFFF</color>
+    <color name="vs_text_dim">#9AA4C7</color>
+    <color name="vs_text_muted">#6C77A3</color>
+
+    <color name="vs_pill_bg">#1E2650</color>
+    <color name="vs_pill_border">#2C3568</color>
+    <color name="vs_success_bg">#123A26</color>
+    <color name="vs_danger_bg">#3A1B22</color>
+    <color name="vs_nav_bg">#101638</color>
+</resources>

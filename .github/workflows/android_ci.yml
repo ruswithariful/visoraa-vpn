@@ -5,6 +5,8 @@ on:
     branches:
       - main
       - master
+      # the Visoraa redesign branch builds and tests like main, before it is merged
+      - 'ui/**'
     paths-ignore:
       - '**.md'
   pull_request:

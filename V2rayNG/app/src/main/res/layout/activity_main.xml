@@ -223,8 +223,10 @@
                         android:textStyle="bold"
                         android:textColor="#FFFFFF"
                         android:letterSpacing="0.02"
-                        app:backgroundTint="@color/colorConfigType"
+                        app:backgroundTint="@color/vs_primary"
                         app:cornerRadius="95dp"
+                        app:strokeWidth="2dp"
+                        app:strokeColor="@color/vs_cyan"
                         app:elevation="8dp" />
 
                     <com.google.android.material.progressindicator.CircularProgressIndicator
@@ -268,6 +270,48 @@
                     app:icon="@drawable/ic_check_update_24dp"
                     app:iconSize="18dp"
                     app:iconGravity="textStart" />
+
+                <!-- Visoraa subscription card: state, plan, days left (filled by VsHome) -->
+                <LinearLayout
+                    android:id="@+id/card_vs_subscription"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/vs_card"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <TextView
+                            android:id="@+id/tv_vs_home_state"
+                            style="@style/VsPill"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/vs_subscription_inactive" />
+
+                        <TextView
+                            android:id="@+id/tv_vs_home_plan"
+                            style="@style/VsText.Caption"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="10dp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tv_vs_home_days"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:textColor="@color/vs_text"
+                        android:textSize="20sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
 
                 <!-- Mode (left) & QR / Scan (right) above bottom panel -->
                 <LinearLayout

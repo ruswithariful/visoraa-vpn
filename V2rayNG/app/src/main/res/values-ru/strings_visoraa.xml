@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Visoraa VPN — русские строки для новых экранов. -->
+<resources>
+    <string name="vs_tagline">Надёжно. Быстро. Стабильно.</string>
+    <string name="vs_welcome_title">Добро пожаловать в Visoraa VPN</string>
+    <string name="vs_welcome_body">Подключение одним нажатием, без форм регистрации: устройство регистрируется само и хранит свою подписку.</string>
+    <string name="vs_welcome_point_one">7 дней — 7 ₽ или 30 дней — 100 ₽</string>
+    <string name="vs_welcome_point_two">Работает в мобильной сети и в Wi-Fi</string>
+    <string name="vs_welcome_point_three">Android 8.0 и новее</string>
+    <string name="vs_continue">Продолжить</string>
+    <string name="vs_sign_in_telegram">Войти через Telegram</string>
+    <string name="vs_registering">Регистрируем устройство…</string>
+    <string name="vs_register_ok">Устройство зарегистрировано</string>
+    <string name="vs_signed_in">Вы вошли — можно продолжить</string>
+    <string name="vs_error_offline">Нет связи с сервером. Проверьте интернет и попробуйте снова.</string>
+    <string name="vs_error_device">Не удалось зарегистрировать устройство. Попробуйте ещё раз.</string>
+
+    <string name="vs_plans_title">Выберите тариф</string>
+    <string name="vs_plans_subtitle">Одна подписка — одно активное устройство.</string>
+    <string name="vs_plan_week">7 дней</string>
+    <string name="vs_plan_month">30 дней</string>
+    <string name="vs_plan_week_desc">Неделя доступа на одном устройстве.</string>
+    <string name="vs_plan_month_desc">Месяц доступа на одном устройстве.</string>
+    <string name="vs_price_week">7 ₽</string>
+    <string name="vs_price_month">100 ₽</string>
+    <string name="vs_plan_selected">Выбрано</string>
+    <string name="vs_plan_select">Выбрать</string>
+    <string name="vs_plans_note">Любой тариф можно купить первым. Тариф действует свой срок; автоматического продления нет.</string>
+    <string name="vs_pay_now">Оплатить</string>
+    <string name="vs_payment_unavailable">Оплата пока недоступна</string>
+    <string name="vs_payment_unavailable_body">Платёжные данные ещё согласовываются. Заявка сохранена — оператор напишет вам в Telegram. Деньги в приложении не списываются.</string>
+    <string name="vs_secure_payment">Оплата и поддержка — в Telegram.</string>
+    <string name="vs_order_created">Заявка %1$s — %2$s</string>
+    <string name="vs_order_amount">К оплате: %1$s ₽</string>
+    <string name="vs_order_failed">Не удалось создать заявку. Попробуйте ещё раз.</string>
+    <string name="vs_order_sending">Создаём заявку…</string>
+
+    <string name="vs_payment_status_title">Статус оплаты</string>
+    <string name="vs_status_order">Заявка</string>
+    <string name="vs_status_state">Статус</string>
+    <string name="vs_status_pending">Ожидает подтверждения</string>
+    <string name="vs_status_paid">Подтверждено — подписка активна</string>
+    <string name="vs_status_cancelled">Отменено</string>
+    <string name="vs_check_status">Проверить статус</string>
+    <string name="vs_back_to_plans">К тарифам</string>
+    <string name="vs_open_home">Перейти в приложение</string>
+    <string name="vs_no_order">Заявки пока нет.</string>
+
+    <string name="vs_servers_title">Серверы</string>
+    <string name="vs_servers_hint">Visoraa сама выбирает рабочий сервер. Можно выбрать и вручную.</string>
+    <string name="vs_servers_need_subscription">Нужна подписка</string>
+    <string name="vs_servers_need_subscription_body">Серверы выдаются устройству с активной подпиской. Выберите тариф — список и подключение откроются сразу.</string>
+    <string name="vs_servers_empty">Свободных серверов сейчас нет. Попробуйте через минуту.</string>
+    <string name="vs_servers_offline">Не удалось связаться с сервером. Проверьте интернет.</string>
+    <string name="vs_servers_loading">Получаем ваши серверы…</string>
+    <string name="vs_servers_auto">Выбрать сервер автоматически</string>
+    <string name="vs_server_selected">Выбран</string>
+    <string name="vs_server_tap">Нажмите, чтобы выбрать</string>
+    <string name="vs_servers_one_device">Одна подписка — одно активное устройство: список выдан только для этого телефона.</string>
+    <string name="vs_go_to_plans">Выбрать тариф</string>
+
+    <string name="vs_account_title">Аккаунт</string>
+    <string name="vs_subscription_active">Подписка активна</string>
+    <string name="vs_subscription_inactive">Подписки нет</string>
+    <string name="vs_days_left">Осталось %1$d дн.</string>
+    <string name="vs_day_left">Остался 1 день</string>
+    <string name="vs_plan_expires">%1$s • Действует до: %2$s</string>
+    <string name="vs_device_id">Устройство</string>
+    <string name="vs_pay_extend">Оплатить / продлить подписку</string>
+    <string name="vs_support">Поддержка</string>
+    <string name="vs_support_telegram">Поддержка в Telegram</string>
+    <string name="vs_app_version">Версия приложения %1$s</string>
+    <string name="vs_privacy_policy">Политика конфиденциальности</string>
+    <string name="vs_terms">Условия использования</string>
+    <string name="vs_settings">Настройки</string>
+
+    <string name="vs_settings_title">Настройки</string>
+    <string name="vs_settings_connection">Настройки подключения</string>
+    <string name="vs_settings_connection_sub">Маршрутизация, DNS, правила для приложений</string>
+    <string name="vs_settings_diagnostics">Диагностика</string>
+    <string name="vs_settings_diagnostics_sub">Логи и устранение неполадок</string>
+    <string name="vs_settings_privacy_sub">Что приложение хранит и что никогда не отправляет</string>
+    <string name="vs_settings_terms_sub">Правила сервиса</string>
+    <string name="vs_settings_support_sub">Напишите оператору — ответ придёт сюда</string>
+
+    <string name="vs_support_title">Поддержка</string>
+    <string name="vs_support_hint">Опишите проблему — оператор ответит здесь. Тот же диалог доступен в Telegram.</string>
+    <string name="vs_support_send">Отправить</string>
+    <string name="vs_support_sending">Отправляем…</string>
+    <string name="vs_support_failed">Нет связи — попробуйте Telegram.</string>
+</resources>

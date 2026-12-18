@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Visoraa VPN — strings for the redesigned screens (English is the default locale). -->
+<resources>
+    <!-- Welcome / registration -->
+    <string name="vs_tagline">Secure. Fast. Reliable.</string>
+    <string name="vs_welcome_title">Welcome to Visoraa VPN</string>
+    <string name="vs_welcome_body">One tap to connect, no account forms: this device registers itself and keeps its own subscription.</string>
+    <string name="vs_welcome_point_one">7 days — 7 ₽, or 30 days — 100 ₽</string>
+    <string name="vs_welcome_point_two">Works on mobile data and on Wi-Fi</string>
+    <string name="vs_welcome_point_three">Android 8.0 and newer</string>
+    <string name="vs_continue">Continue</string>
+    <string name="vs_sign_in_telegram">Sign in with Telegram</string>
+    <string name="vs_registering">Registering this device…</string>
+    <string name="vs_register_ok">Device registered</string>
+    <string name="vs_signed_in">Signed in — you can continue</string>
+    <string name="vs_error_offline">No connection to the server. Check your internet and try again.</string>
+    <string name="vs_error_device">This device could not be registered. Please try again.</string>
+
+    <!-- Plans / subscription -->
+    <string name="vs_plans_title">Choose a plan</string>
+    <string name="vs_plans_subtitle">One subscription — one active device.</string>
+    <string name="vs_plan_week">7 days</string>
+    <string name="vs_plan_month">30 days</string>
+    <string name="vs_plan_week_desc">A week of access on one device.</string>
+    <string name="vs_plan_month_desc">A month of access on one device.</string>
+    <string name="vs_price_week">7 ₽</string>
+    <string name="vs_price_month">100 ₽</string>
+    <string name="vs_plan_selected">Selected</string>
+    <string name="vs_plan_select">Select</string>
+    <string name="vs_plans_note">Both plans can be bought as your first purchase. A plan runs for its own length; nothing renews automatically.</string>
+    <string name="vs_pay_now">Pay Now</string>
+    <string name="vs_payment_unavailable">Payment is not available yet</string>
+    <string name="vs_payment_unavailable_body">Payments are being finalised. Your order is reserved and the operator will contact you in Telegram — no money is collected in the app.</string>
+    <string name="vs_secure_payment">Payment and support happen in Telegram.</string>
+    <string name="vs_order_created">Order %1$s — %2$s</string>
+    <string name="vs_order_amount">Amount due: %1$s ₽</string>
+    <string name="vs_order_failed">The order could not be created. Please try again.</string>
+    <string name="vs_order_sending">Creating the order…</string>
+
+    <!-- Payment status -->
+    <string name="vs_payment_status_title">Payment status</string>
+    <string name="vs_status_order">Order</string>
+    <string name="vs_status_state">Status</string>
+    <string name="vs_status_pending">Waiting for confirmation</string>
+    <string name="vs_status_paid">Confirmed — subscription active</string>
+    <string name="vs_status_cancelled">Cancelled</string>
+    <string name="vs_check_status">Check status</string>
+    <string name="vs_back_to_plans">Back to plans</string>
+    <string name="vs_open_home">Go to the app</string>
+    <string name="vs_no_order">No order yet.</string>
+
+    <!-- Servers -->
+    <string name="vs_servers_title">Servers</string>
+    <string name="vs_servers_hint">Visoraa picks a working server itself. You can also choose one.</string>
+    <string name="vs_servers_need_subscription">A subscription is required</string>
+    <string name="vs_servers_need_subscription_body">Servers are handed to a device that has an active subscription. Choose a plan to unlock the list and the connection.</string>
+    <string name="vs_servers_empty">No server is available right now. Please try again in a moment.</string>
+    <string name="vs_servers_offline">Could not reach the server. Check your internet connection.</string>
+    <string name="vs_servers_loading">Fetching your servers…</string>
+    <string name="vs_servers_auto">Choose a server automatically</string>
+    <string name="vs_server_selected">Selected</string>
+    <string name="vs_server_tap">Tap to use</string>
+    <string name="vs_servers_one_device">One active device per subscription — the list is issued for this phone only.</string>
+    <string name="vs_go_to_plans">Choose a plan</string>
+
+    <!-- Account -->
+    <string name="vs_account_title">Account</string>
+    <string name="vs_subscription_active">Subscription active</string>
+    <string name="vs_subscription_inactive">No active subscription</string>
+    <string name="vs_days_left">%1$d days left</string>
+    <string name="vs_day_left">1 day left</string>
+    <string name="vs_plan_expires">%1$s • Expires: %2$s</string>
+    <string name="vs_device_id">Device</string>
+    <string name="vs_pay_extend">Pay / Extend subscription</string>
+    <string name="vs_support">Support</string>
+    <string name="vs_support_telegram">Telegram support</string>
+    <string name="vs_app_version">App version %1$s</string>
+    <string name="vs_privacy_policy">Privacy Policy</string>
+    <string name="vs_terms">Terms of Service</string>
+    <string name="vs_settings">Settings</string>
+
+    <!-- Settings -->
+    <string name="vs_settings_title">Settings</string>
+    <string name="vs_settings_connection">Connection settings</string>
+    <string name="vs_settings_connection_sub">Routing, DNS, per-app rules</string>
+    <string name="vs_settings_diagnostics">Diagnostics</string>
+    <string name="vs_settings_diagnostics_sub">Logs and troubleshooting</string>
+    <string name="vs_settings_privacy_sub">What the app stores and what it never sends</string>
+    <string name="vs_settings_terms_sub">The rules of the service</string>
+    <string name="vs_settings_support_sub">Write to the operator — the reply arrives here</string>
+
+    <!-- Support chat -->
+    <string name="vs_support_title">Support</string>
+    <string name="vs_support_hint">Describe the problem — the operator replies here. The same conversation works in Telegram.</string>
+    <string name="vs_support_send">Send</string>
+    <string name="vs_support_sending">Sending…</string>
+    <string name="vs_support_failed">No connection — try Telegram instead.</string>
+</resources>

@@ -41,6 +41,11 @@ import com.kiktor.v2whitelist.handler.FullScanManager
 import com.kiktor.v2whitelist.handler.FullScanMode
 import com.kiktor.v2whitelist.handler.FullScanUiState
 import com.kiktor.v2whitelist.handler.MmkvManager
+import com.kiktor.v2whitelist.ui.visoraa.VsAccountActivity
+import com.kiktor.v2whitelist.ui.visoraa.VsHome
+import com.kiktor.v2whitelist.ui.visoraa.VsServersActivity
+import com.kiktor.v2whitelist.ui.visoraa.VsSettingsActivity
+import com.kiktor.v2whitelist.ui.visoraa.VsUi
 import com.kiktor.v2whitelist.handler.NotificationManager
 import com.kiktor.v2whitelist.handler.PersonalServersManager
 import com.kiktor.v2whitelist.handler.SettingsChangeManager
@@ -187,6 +192,7 @@ class MainActivity : HelperBaseActivity() {
         } catch (e: Exception) { }
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
+        VsUi.bindNav(this, VsUi.TAB_HOME)
 
         processDeepLink(intent)
         if (intent?.getBooleanExtra(EXTRA_START_YANDEX_UPDATE, false) == true) {
@@ -231,12 +237,13 @@ class MainActivity : HelperBaseActivity() {
         Entitlement.check(this) { active, label ->
             entitled = active
             gateLabel = label
-            if (!active) {
+            VsHome.fillCards(this, active)
+            if (active) {
+                // subscription is in: fetch this device's own servers and select one
+                VsHome.provision(this)
+            } else {
                 binding.btnBigConnect.isEnabled = false
-                startActivity(
-                    Intent(this, PaymentActivity::class.java)
-                        .putExtra(PaymentActivity.EXTRA_STATUS, label)
-                )
+                VsUi.openPlans(this, label)
             }
         }
 
@@ -247,8 +254,7 @@ class MainActivity : HelperBaseActivity() {
                     android.widget.Toast.makeText(this, getString(R.string.subscription_active),
                         android.widget.Toast.LENGTH_LONG).show()
                 } else {
-                    startActivity(Intent(this, PaymentActivity::class.java)
-                        .putExtra(PaymentActivity.EXTRA_STATUS, label))
+                    VsUi.openPlans(this, label)
                 }
             }
         }
@@ -258,8 +264,7 @@ class MainActivity : HelperBaseActivity() {
         binding.btnBigConnect.setOnTouchListener { v, event ->
             if (!entitled) {
                 if (event.action == android.view.MotionEvent.ACTION_DOWN) {
-                    startActivity(Intent(this, PaymentActivity::class.java)
-                        .putExtra(PaymentActivity.EXTRA_STATUS, gateLabel))
+                    VsUi.openPlans(this, gateLabel)
                 }
                 return@setOnTouchListener true   // consumed: the VPN cannot start unpaid
             }
@@ -276,10 +281,13 @@ class MainActivity : HelperBaseActivity() {
 
         findViewById<android.view.View>(R.id.nav_home)?.setOnClickListener { /* Home: this is the home screen already */ }
         findViewById<android.view.View>(R.id.nav_servers)?.setOnClickListener {
-            requestActivityLauncher.launch(Intent(this, ServerListActivity::class.java))
+            requestActivityLauncher.launch(Intent(this, VsServersActivity::class.java))
         }
         findViewById<android.view.View>(R.id.nav_account)?.setOnClickListener {
-            requestActivityLauncher.launch(Intent(this, AccountActivity::class.java))
+            requestActivityLauncher.launch(Intent(this, VsAccountActivity::class.java))
+        }
+        findViewById<android.view.View>(R.id.btn_settings_quick)?.setOnClickListener {
+            startActivity(Intent(this, VsSettingsActivity::class.java))
         }
         binding.btnUpdateSubQuick.setOnClickListener { handleUpdateSubscription() }
         binding.btnFilterQuick.setOnClickListener { startActivity(Intent(this, LocationFilterActivity::class.java)) }
