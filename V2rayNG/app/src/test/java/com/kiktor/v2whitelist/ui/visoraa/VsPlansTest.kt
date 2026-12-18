@@ -48,9 +48,11 @@ class VsPlansTest {
         val file = File("src/main/res/values/strings_visoraa.xml")
         org.junit.Assume.assumeTrue("string resources not reachable from the test working dir", file.exists())
         val text = file.readText().lowercase()
-        for (forbidden in listOf("auto-renew", "автоматическ", "renews automatically", "продлевается автоматически")) {
+        // The phrase itself is fine only when it is denied: the note must say nothing renews automatically.
+        for (forbidden in listOf("auto-renew", "автоматическ", "продлевается автоматически")) {
             assertFalse("plan copy must not promise automatic renewal: $forbidden", text.contains(forbidden))
         }
         assertTrue("the plans note must say nothing renews automatically", text.contains("nothing renews automatically"))
+        assertFalse("a renewal must never be promised without the denial", text.contains("renews automatically") && !text.contains("nothing renews automatically"))
     }
 }
