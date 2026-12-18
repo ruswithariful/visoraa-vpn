@@ -25,7 +25,13 @@ class PaymentActivity : BaseActivity() {
 
         findViewById<TextView>(R.id.tv_payment_status).text = intent.getStringExtra(EXTRA_STATUS).orEmpty()
 
-        findViewById<Button>(R.id.btn_pay_telegram).setOnClickListener { openUrl(SBP_LINK) }
+        val payButton = findViewById<Button>(R.id.btn_pay_telegram)
+        if (BuildConfig.PAY_SBP_ENABLED) {
+            payButton.setOnClickListener { openUrl(SBP_LINK) }
+        } else {
+            // No verified payment instructions in this build: show no payment details at all.
+            payButton.visibility = android.view.View.GONE
+        }
     }
 
     companion object {
@@ -40,8 +46,8 @@ class PaymentActivity : BaseActivity() {
         moveTaskToBack(true)
     }
 
-    private val SBP_LINK =
-        "https://www.sberbank.ru/ru/choise_bank?requisiteNumber=79694555226&bankCode=100000000111"
+    // Supplied at build time; empty unless verified payment instructions were provided for the build.
+    private val SBP_LINK: String = BuildConfig.PAY_SBP_URL
 
     private fun wirePlans() {
         findViewById<android.view.View>(R.id.btn_plan_7)?.setOnClickListener { createOrder("7") }
@@ -92,12 +98,22 @@ class PaymentActivity : BaseActivity() {
                     return@Thread
                 }
                 val days = if (planCode == "month") "30 days" else "7 days"
-                setStatus(
-                    "Order " + ref + " — " + days + "\n" +
-                        "Send exactly " + String.format("%.2f", amount) + " ₽ via SBP (Sber / T-Bank).\n" +
-                        "Activates right after the payment is confirmed."
-                )
-                openUrl(SBP_LINK)
+                if (BuildConfig.PAY_SBP_ENABLED) {
+                    setStatus(
+                        "Order " + ref + " — " + days + "\n" +
+                            "Send exactly " + String.format("%.2f", amount) + " ₽ via SBP (Sber / T-Bank).\n" +
+                            "Activates right after the payment is confirmed."
+                    )
+                    openUrl(SBP_LINK)
+                } else {
+                    // Keep the order flow working (the operator is notified) but never show requisites
+                    // that were not verified for this build.
+                    setStatus(
+                        "Order " + ref + " — " + days + "\n" +
+                            "Amount due: " + String.format("%.2f", amount) + " ₽\n" +
+                            "Payment instructions are sent by the operator."
+                    )
+                }
             } catch (e: Exception) {
                 setStatus("Network error: " + (e.message ?: "unknown"))
             }

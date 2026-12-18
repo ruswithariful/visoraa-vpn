@@ -39,10 +39,17 @@ android {
         abortOnError = false
     }
 
+    // Payment requisites are never baked in: the SBP link is passed at build time and defaults to empty,
+    // so a build without verified payment instructions ships no payment details whatsoever.
+    val visoraaSbpUrl: String =
+        (System.getenv("VISORAA_SBP_URL") ?: (project.findProperty("visoraa.sbpUrl") as String?) ?: "").trim()
+
     defaultConfig {
         applicationId = "com.visoraa.vpn"
         minSdk = 24
         targetSdk = 36
+        buildConfigField("String", "PAY_SBP_URL", "\"${visoraaSbpUrl.replace("\"", "")}\"")
+        buildConfigField("Boolean", "PAY_SBP_ENABLED", visoraaSbpUrl.isNotBlank().toString())
         versionCode = getVersionCodeFromGit()
         versionName = getVersionName(project)
         multiDexEnabled = true
