@@ -3,14 +3,15 @@ package com.kiktor.v2whitelist.ui
 import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
+import com.kiktor.v2whitelist.BuildConfig
 import com.kiktor.v2whitelist.R
 
 /**
  * Visoraa VPN — payment screen.
  *
- * 7 days are free; after that 50 ₽ per device per month. The payment itself is settled in
- * our Telegram bot (SBP QR or card, one order per device), so this screen states the price,
- * opens the bot and shows whether the device is still in trial or already paid.
+ * Two plans, both available from the first purchase: 7 ₽ for 7 days and 100 ₽ for 30 days, one active
+ * device per subscription. Payment instructions are supplied by the operator and are only shown when this
+ * build was given verified ones (see BuildConfig.PAY_SBP_ENABLED).
  */
 class PaymentActivity : BaseActivity() {
 
