@@ -1202,6 +1202,8 @@ class MainActivity : HelperBaseActivity() {
 
         PersonalServersManager.sanitizeExitNode()
         updateSubscriptionStatusUI()
+        // A payment confirmed in the Telegram bot has to unlock this screen without a restart.
+        VsHome.refresh(this)
         updateModeButtonUI()
         activeModeBottomSheet?.refreshServicesState()
 

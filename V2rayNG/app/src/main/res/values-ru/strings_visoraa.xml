@@ -88,4 +88,16 @@
     <string name="vs_support_send">Отправить</string>
     <string name="vs_support_sending">Отправляем…</string>
     <string name="vs_support_failed">Нет связи — попробуйте Telegram.</string>
+    <!-- Telegram binding + on-screen diagnostics (bug report 2026-12-18) -->
+    <string name="vs_linking">Получаем код привязки на сервере…</string>
+    <string name="vs_link_code_label">Отправьте этот код боту в Telegram:</string>
+    <string name="vs_link_hint">В боте: /start %1$s — затем нажмите «Проверить подписку» здесь.</string>
+    <string name="vs_link_failed">Не удалось начать вход через Telegram</string>
+    <string name="vs_linked">Telegram привязан к этому устройству</string>
+    <string name="vs_check_again">Проверить подписку</string>
+    <string name="vs_checking">Проверяем подписку…</string>
+    <string name="vs_paid_found">Подписка активна — открываем VPN.</string>
+    <string name="vs_still_unpaid">Активной подписки пока нет (статус: %1$s).</string>
+    <string name="vs_detail_label">Подробности: %1$s</string>
+    <string name="vs_storage_degraded">Внимание: защищённое хранилище недоступно, используется резервное.</string>
 </resources>

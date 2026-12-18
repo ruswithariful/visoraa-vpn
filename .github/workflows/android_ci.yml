@@ -410,6 +410,22 @@ jobs:
         gh release upload android-latest /tmp/visoraa-vpn-android.apk.sha256 --clobber
         gh release view android-latest --json assets --jq '.assets[].name'
 
+    - name: Upload the signed release APK (dispatch without publishing)
+      if: ${{ github.event_name == 'workflow_dispatch' && !inputs.publish }}
+      run: |
+        cp /tmp/visoraa-vpn-android.apk .
+        cp /tmp/visoraa-vpn-android.apk.sha256 .
+        ls -l visoraa-vpn-android.apk
+    - if: ${{ github.event_name == 'workflow_dispatch' && !inputs.publish }}
+      uses: actions/upload-artifact@v4
+      with:
+        name: visoraa-release-apk
+        path: |
+          visoraa-vpn-android.apk
+          visoraa-vpn-android.apk.sha256
+        if-no-files-found: error
+        retention-days: 14
+
     - name: Remove the decoded keystore
       if: ${{ always() && github.event_name == 'workflow_dispatch' }}
       run: rm -f V2rayNG/signing/visoraa-release.p12

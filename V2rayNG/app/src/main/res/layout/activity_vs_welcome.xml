@@ -126,6 +126,38 @@
             android:gravity="center"
             android:textColor="@color/vs_text_dim" />
 
+        <TextView
+            android:id="@+id/tv_vs_welcome_code"
+            style="@style/VsText.Title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:gravity="center"
+            android:letterSpacing="0.22"
+            android:textColor="@color/vs_cyan"
+            android:textSize="30sp"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/tv_vs_welcome_detail"
+            style="@style/VsText.Caption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/vs_input"
+            android:padding="10dp"
+            android:textIsSelectable="true"
+            android:visibility="gone" />
+
+        <Button
+            android:id="@+id/btn_vs_check"
+            style="@style/VsButton.Ghost"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:visibility="gone"
+            android:text="@string/vs_check_again" />
+
         <Button
             android:id="@+id/btn_vs_continue"
             style="@style/VsButton.Primary"

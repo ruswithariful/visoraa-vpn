@@ -36,7 +36,7 @@ object VsApi {
         }
     }
 
-    fun post(path: String, body: JSONObject, timeoutMs: Int = 15000): Answer = try {
+    fun post(path: String, body: JSONObject, timeoutMs: Int = 12000): Answer = try {
         val conn = (URL(BASE + path).openConnection() as HttpURLConnection).apply {
             requestMethod = "POST"
             doOutput = true
@@ -73,10 +73,24 @@ object VsApi {
             .put("model", model).put("app_version", BuildConfig.VERSION_NAME)
     )
 
+    /** Registers and returns the access token, or "" when the server did not hand one out. */
+    fun tokenFor(deviceId: String, model: String): String =
+        register(deviceId, model).obj()?.optString("token").orEmpty()
+
     fun me(token: String): Answer = post("/api/v1/me", JSONObject().put("token", token))
 
     /** The authorized server list of the signed-in device; 402 while no subscription is active. */
     fun servers(token: String): Answer = post("/api/v1/servers", JSONObject().put("token", token))
+
+    /**
+     * A short code the owner sends to the bot (`/start <code>`). It binds this device to his Telegram
+     * account on the server, so a payment made in the bot lands on this phone and vice versa.
+     */
+    fun linkCode(token: String): Answer =
+        post("/api/v1/link/code", JSONObject().put("token", token), 12000)
+
+    /** The text a screen shows when a call failed (kept in [VsFailure] so it can be unit-tested). */
+    fun describe(answer: Answer): String = VsFailure.summary(answer.code, answer.raw)
 
     fun order(token: String, planCode: String): Answer =
         post("/api/v1/order", JSONObject().put("token", token).put("plan", planCode))

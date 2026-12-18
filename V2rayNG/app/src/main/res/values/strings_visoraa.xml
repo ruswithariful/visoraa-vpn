@@ -95,4 +95,16 @@
     <string name="vs_support_send">Send</string>
     <string name="vs_support_sending">Sending…</string>
     <string name="vs_support_failed">No connection — try Telegram instead.</string>
+    <!-- Telegram binding + on-screen diagnostics (bug report 2026-12-18) -->
+    <string name="vs_linking">Getting a link code from the server…</string>
+    <string name="vs_link_code_label">Send this code to the bot in Telegram:</string>
+    <string name="vs_link_hint">In the bot: /start %1$s — then press “Check subscription” here.</string>
+    <string name="vs_link_failed">Could not start the Telegram sign-in</string>
+    <string name="vs_linked">Telegram is linked to this device</string>
+    <string name="vs_check_again">Check subscription</string>
+    <string name="vs_checking">Checking the subscription…</string>
+    <string name="vs_paid_found">Subscription active — opening the VPN.</string>
+    <string name="vs_still_unpaid">No active subscription yet (status: %1$s).</string>
+    <string name="vs_detail_label">Details: %1$s</string>
+    <string name="vs_storage_degraded">Note: the secure storage was unavailable, a fallback is in use.</string>
 </resources>

@@ -6,6 +6,7 @@ import androidx.core.content.ContextCompat
 import com.kiktor.v2whitelist.BuildConfig
 import com.kiktor.v2whitelist.R
 import com.kiktor.v2whitelist.handler.MmkvManager
+import com.kiktor.v2whitelist.ui.Entitlement
 
 /**
  * Visoraa VPN — the parts the home screen needs.
@@ -48,6 +49,40 @@ object VsHome {
                     activity.getString(R.string.vs_plan_expires, described, expiry)
                 expiry.isNotEmpty() -> activity.getString(R.string.vs_plan_expires, "", expiry)
                 else -> activity.getString(R.string.vs_subscription_inactive)
+            }
+        }
+    }
+
+    /**
+     * Re-reads the subscription from the backend. A purchase made in the Telegram bot must unlock the
+     * home screen without a restart, so this re-runs the same gate the screen starts with.
+     */
+    fun refresh(activity: Activity, onUnlocked: () -> Unit = {}) {
+        Entitlement.check(activity) { active, _ ->
+            fillCards(activity, active)
+            if (!active) return@check
+            val token = VsSession.token()
+            if (token.isEmpty()) {
+                provision(activity)
+                onUnlocked()
+                return@check
+            }
+            // the cached snapshot may predate the payment: take the fresh one before showing the plan
+            VsApi.background {
+                val answer = VsApi.me(token)
+                val json = answer.obj()
+                val fresh = answer.ok && json != null
+                VsApi.ui {
+                    if (fresh && json != null) {
+                        VsSession.saveStatus(
+                            json.optString("status"), json.optString("paid_until"), json.optString("plan"),
+                            json.optBoolean("linked") || json.optBoolean("telegram_linked")
+                        )
+                        fillCards(activity, active)
+                    }
+                    provision(activity)
+                    onUnlocked()
+                }
             }
         }
     }
