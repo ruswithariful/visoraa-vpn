@@ -146,7 +146,7 @@ object VsProvisioner {
     /** Imports every node that is not in the app yet and selects the first available one. */
     private fun importMissing(nodes: List<VsLink.Node>): Int {
         var added = 0
-        var existing = profiles()
+        var existing = importedProfiles()
         for (node in nodes) {
             if (existing.any { VsLink.matches(it.second, node) }) continue
             val link = VsLink.build(node)
@@ -157,7 +157,7 @@ object VsProvisioner {
             } catch (ignored: Exception) {
                 // a broken import must never break the connect flow
             }
-            existing = profiles()
+            existing = importedProfiles()
         }
         for (node in nodes) {
             val hit = existing.firstOrNull { VsLink.matches(it.second, node) }
