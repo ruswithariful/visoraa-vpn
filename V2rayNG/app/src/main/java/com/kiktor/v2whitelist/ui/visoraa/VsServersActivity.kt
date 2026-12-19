@@ -1,13 +1,16 @@
 package com.kiktor.v2whitelist.ui.visoraa
 
 import android.content.Intent
+import android.graphics.Typeface
 import android.os.Bundle
+import android.util.TypedValue
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.TextView
 import android.widget.Toast
+import androidx.core.content.ContextCompat
 import com.kiktor.v2whitelist.R
 import com.kiktor.v2whitelist.handler.MmkvManager
 import com.kiktor.v2whitelist.ui.BaseActivity
@@ -90,7 +93,14 @@ class VsServersActivity : BaseActivity() {
     private fun render(container: LinearLayout, items: List<Pair<VsLink.Node, String>>) {
         val selected = VsProvisioner.selectedGuid()
         val inflater = LayoutInflater.from(this)
+        // The backend sends the list grouped by country; print a header whenever the group changes so
+        // a country with 2-4 servers reads as one block instead of a flat wall of rows.
+        var lastGroup = ""
         for ((node, guid) in items) {
+            if (node.group != lastGroup) {
+                lastGroup = node.group
+                addGroupHeader(container, node.group, items.count { it.first.group == node.group })
+            }
             val row = inflater.inflate(R.layout.item_vs_server, container, false)
             val isCurrent = guid == selected
             // one row per country: the country is the title, the endpoint the detail
@@ -105,6 +115,24 @@ class VsServersActivity : BaseActivity() {
             container.addView(row)
         }
     }
+
+    private fun addGroupHeader(container: LinearLayout, country: String, count: Int) {
+        if (country.isEmpty()) return
+        val tv = TextView(this)
+        tv.text = getString(
+            R.string.vs_servers_group, country.uppercase(),
+            resources.getQuantityString(R.plurals.vs_servers_group_count, count, count)
+        )
+        tv.setTextColor(ContextCompat.getColor(this, R.color.vs_text_dim))
+        tv.setTypeface(Typeface.DEFAULT_BOLD)
+        tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
+        tv.letterSpacing = 0.08f
+        tv.setPadding(dp(4), dp(16), dp(4), dp(6))
+        container.addView(tv)
+    }
+
+    private fun dp(value: Int): Int =
+        (value * resources.displayMetrics.density + 0.5f).toInt()
 
     private fun choose(node: VsLink.Node, guid: String) {
         MmkvManager.setSelectServer(guid)

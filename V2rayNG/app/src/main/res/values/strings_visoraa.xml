@@ -123,7 +123,12 @@
     <string name="vs_tg_blocked_body">Telegram cannot be reached from this connection. Switch network (mobile data ↔ Wi-Fi), connect through another VPN, or use the alternative payment option below.</string>
     <string name="vs_tg_payment_options">Payment options</string>
     <string name="vs_tg_retry">Try Telegram again</string>
-    <string name="vs_servers_count">%1$d countries available — one is picked automatically.</string>
+    <string name="vs_servers_count">%1$d servers available — one is picked automatically.</string>
+    <string name="vs_servers_group">%1$s · %2$s</string>
+    <plurals name="vs_servers_group_count">
+        <item quantity="one">%d server</item>
+        <item quantity="other">%d servers</item>
+    </plurals>
     <string name="vs_server_shared">free / shared server</string>
     <string name="vs_open_app">Open the app</string>
     <string name="vs_ru_notice">If you are in Russia, turn the VPN on first to pay — Telegram does not work on Russian networks. Below you can scan a QR code to add your own server or a custom VPN.</string>

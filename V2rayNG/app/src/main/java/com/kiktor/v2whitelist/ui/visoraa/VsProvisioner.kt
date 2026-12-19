@@ -74,6 +74,7 @@ object VsProvisioner {
             network = o.optString("network").ifEmpty { "tcp" },
             country = o.optString("country"),
             countryCode = o.optString("country_code"),
+            city = o.optString("city"),
             tier = o.optString("tier")
         )
         return if (node.usable) node else null
@@ -211,6 +212,23 @@ object VsProvisioner {
     /** Imports every node that is not in the app yet and selects the first available one. */
     private fun importMissing(nodes: List<VsLink.Node>): Int {
         var added = 0
+        // The owner replaces the catalogue as a whole, so a changed list must REPLACE what we put in
+        // the app earlier: the same host:port can carry a new SNI/key and keeping the old profile
+        // would leave a server that silently never connects. Our profiles are the ones under SUB_ID,
+        // so only they are dropped.
+        val revision = VsLink.revision(nodes)
+        val stored = try {
+            MmkvManager.decodeSettingsString(REV_KEY)
+        } catch (ignored: Throwable) {
+            null
+        }
+        if (stored != null && stored != revision) {
+            try {
+                MmkvManager.removeServerViaSubid(SUB_ID)
+            } catch (ignored: Throwable) {
+                // an empty group is the same as a wiped one for our purposes
+            }
+        }
         for (node in nodes) {
             val link = VsLink.build(node)
             if (link.isEmpty()) continue
@@ -252,8 +270,14 @@ object VsProvisioner {
             }
             break
         }
+        try {
+            MmkvManager.encodeSettings(REV_KEY, revision)
+        } catch (ignored: Throwable) {
+            // re-importing next time is harmless
+        }
         return added
     }
+
 
     /**
      * Writes the node straight into the app's configuration store. This is the same path the app's own

@@ -116,9 +116,14 @@
     <string name="vs_tg_blocked_body">Telegram недоступен с этого подключения. Смените сеть (мобильный интернет ↔ Wi-Fi), подключитесь через другой VPN или используйте альтернативный способ оплаты ниже.</string>
     <string name="vs_tg_payment_options">Способы оплаты</string>
     <string name="vs_tg_retry">Попробовать Telegram снова</string>
-    <string name="vs_servers_count">Доступно стран: %1$d — сервер выбирается автоматически.</string>
+    <string name="vs_servers_count">Доступно серверов: %1$d — один выбирается автоматически.</string>
     <string name="vs_server_shared">бесплатный общий сервер</string>
     <string name="vs_open_app">Открыть приложение</string>
     <string name="vs_ru_notice">Если вы в России, сначала включите VPN, чтобы оплатить — Telegram не работает в российских сетях. Ниже можно отсканировать QR-код, чтобы добавить свой сервер или свой VPN.</string>
     <string name="vs_link_code_toast">Код %1$s — отправьте его боту: %2$s</string>
+    <string name="vs_servers_group">%1$s · %2$s</string>
+    <plurals name="vs_servers_group_count">
+        <item quantity="one">%d сервер</item>
+        <item quantity="other">%d серверов</item>
+    </plurals>
 </resources>

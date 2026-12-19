@@ -24,17 +24,26 @@ object VsLink {
         val network: String = "tcp",
         val country: String = "",
         val countryCode: String = "",
+        val city: String = "",
         val tier: String = ""
     ) {
         val usable: Boolean get() = host.isNotEmpty() && port in 1..65535 && uuid.isNotEmpty()
 
-        /** What a row shows: the country when the backend grouped the server by country (report VV-2). */
+        /**
+         * What a row shows. The backend groups its list by country (VV-2) and can now send several
+         * servers per country (VV-4), so the country stays the headline and the city tells the extra
+         * endpoints apart.
+         */
         val label: String
             get() = when {
+                country.isNotEmpty() && city.isNotEmpty() -> "$country · $city"
                 country.isNotEmpty() -> country
                 name.isNotEmpty() -> name
                 else -> endpoint
             }
+
+        /** Country the row belongs to; the servers screen prints one header per group. */
+        val group: String get() = country.ifEmpty { countryCode }
 
         /** True for a shared third-party node, which the screens label instead of hiding. */
         val shared: Boolean get() = tier.isNotEmpty() && tier != "own"
@@ -65,6 +74,19 @@ object VsLink {
         URLEncoder.encode(value, "UTF-8").replace("+", "%20")
     } catch (e: Exception) {
         value
+    }
+
+    /**
+     * Stable fingerprint of a served server list. Any change to a country, host, port, SNI or key moves
+     * it, which is how the provisioner notices that the catalogue was replaced rather than extended.
+     */
+    fun revision(nodes: List<Node>): String {
+        val sb = StringBuilder()
+        for (node in nodes.sortedBy { it.endpoint }) {
+            sb.append(node.endpoint).append('|').append(node.sni).append('|').append(node.pbk)
+                .append('|').append(node.uuid).append(';')
+        }
+        return Integer.toHexString(sb.toString().hashCode())
     }
 
     /** True when [raw] is the configuration of [node] (i.e. it is already inside the app). */
