@@ -43,6 +43,7 @@ import com.kiktor.v2whitelist.handler.FullScanUiState
 import com.kiktor.v2whitelist.handler.MmkvManager
 import com.kiktor.v2whitelist.ui.visoraa.VsAccountActivity
 import com.kiktor.v2whitelist.ui.visoraa.VsHome
+import com.kiktor.v2whitelist.ui.visoraa.VsImport
 import com.kiktor.v2whitelist.ui.visoraa.VsServersActivity
 import com.kiktor.v2whitelist.ui.visoraa.VsSettingsActivity
 import com.kiktor.v2whitelist.ui.visoraa.VsUi
