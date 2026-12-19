@@ -25,9 +25,10 @@ object VsLink {
         val country: String = "",
         val countryCode: String = "",
         val city: String = "",
-        val tier: String = ""
+        val tier: String = "",
+        val simOk: Boolean = false
     ) {
-        val usable: Boolean get() = host.isNotEmpty() && port in 1..65535 && uuid.isNotEmpty()
+        val usable: Boolean get() = host.isNotEmpty() && port in 1..65535 && uuid.isNotEmpty
 
         /**
          * What a row shows. The backend groups its list by country (VV-2) and can now send several
@@ -50,6 +51,18 @@ object VsLink {
 
         /** Stable identity of the endpoint, used to spot a node that is already in the app. */
         val endpoint: String get() = "$host:$port"
+    }
+
+    /**
+     * Report VV-9: endpoints we retired on purpose. 187.127.68.21 is our own Hostinger box, which the
+     * owner reports does not carry VPN traffic from his phone; it must never be listed or picked again,
+     * whatever the backend sends. Kept here as well as on the server so an old install cannot resurrect it.
+     */
+    val RETIRED_HOSTS = listOf("187.127.68.21")
+
+    fun isRetired(host: String): Boolean {
+        val clean = host.trim().substringBefore(":").lowercase()
+        return clean.isNotEmpty() && RETIRED_HOSTS.any { it == clean }
     }
 
     fun build(node: Node): String {

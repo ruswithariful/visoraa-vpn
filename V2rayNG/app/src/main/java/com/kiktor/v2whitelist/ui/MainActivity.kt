@@ -44,6 +44,7 @@ import com.kiktor.v2whitelist.handler.MmkvManager
 import com.kiktor.v2whitelist.ui.visoraa.VsAccountActivity
 import com.kiktor.v2whitelist.ui.visoraa.VsHome
 import com.kiktor.v2whitelist.ui.visoraa.VsImport
+import com.kiktor.v2whitelist.ui.visoraa.VsLink
 import com.kiktor.v2whitelist.ui.visoraa.VsServersActivity
 import com.kiktor.v2whitelist.ui.visoraa.VsSettingsActivity
 import com.kiktor.v2whitelist.ui.visoraa.VsUi
@@ -210,6 +211,19 @@ class MainActivity : HelperBaseActivity() {
                 if (!keepSub.matches(guid)) {
                     com.kiktor.v2whitelist.handler.MmkvManager.removeServerViaSubid(guid)
                     com.kiktor.v2whitelist.handler.MmkvManager.removeSubscription(guid)
+                }
+            }
+        } catch (e: Exception) { }
+        // Report VV-9: a profile of a retired endpoint may already be stored by an older install — drop it,
+        // together with the selection if it pointed there, so it can never be connected to again.
+        try {
+            for (guid in com.kiktor.v2whitelist.handler.MmkvManager.decodeServerList()) {
+                val profile = com.kiktor.v2whitelist.handler.MmkvManager.decodeServerConfig(guid) ?: continue
+                if (VsLink.isRetired(profile.server.orEmpty())) {
+                    if (com.kiktor.v2whitelist.handler.MmkvManager.getSelectServer() == guid) {
+                        com.kiktor.v2whitelist.handler.MmkvManager.setSelectServer("")
+                    }
+                    com.kiktor.v2whitelist.handler.MmkvManager.removeServer(guid)
                 }
             }
         } catch (e: Exception) { }

@@ -86,6 +86,9 @@ object VsProvisioner {
         val host = o.optString("host")
         val uuid = o.optString("uuid")
         if (host.isEmpty() || uuid.isEmpty()) return null
+        // Report VV-9: a retired endpoint is not even built into a node, so it cannot be listed, imported
+        // or picked — no matter what the backend answer contains.
+        if (VsLink.isRetired(host)) return null
         val port = o.optInt("port", 443)
         val node = VsLink.Node(
             id = o.optInt("id", 0),
@@ -102,7 +105,8 @@ object VsProvisioner {
             country = o.optString("country"),
             countryCode = o.optString("country_code"),
             city = o.optString("city"),
-            tier = o.optString("tier")
+            tier = o.optString("tier"),
+            simOk = o.optInt("sim_ok", 0) == 1
         )
         return if (node.usable) node else null
     }
@@ -148,7 +152,10 @@ object VsProvisioner {
                 return@background
             }
             val added = importMissing(nodes)
-            val guid = nodes.firstNotNullOfOrNull { configGuidFor(it) }
+            // Report VV-9: prefer an endpoint our own checks could carry traffic through over simply the
+            // first row. Everyone else stays in the list, so the user can still switch by hand.
+            val preferred = nodes.firstOrNull { it.simOk } ?: nodes.firstOrNull()
+            val guid = preferred?.let { configGuidFor(it) }
             report = "nodes=${nodes.size} imported=$added selected=${if (guid == null) "no" else "yes"}"
             VsApi.ui { onDone(if (guid == null) NO_SERVERS else OK, added, nodes.size) }
         }
