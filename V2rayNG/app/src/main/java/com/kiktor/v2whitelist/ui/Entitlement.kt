@@ -20,10 +20,41 @@ import java.net.URL
  */
 object Entitlement {
 
+    /** True when a backend answer actually stated a status. */
+    private fun isNotEmptyStatus(status: String?): Boolean = !status.isNullOrEmpty()
+
     /** The last answer from the backend — any screen may read it. */
     var entitled: Boolean = false
     /** last status text from /api/v1/register — shown on the Account screen */
     var statusLabel: String = ""
+
+    /**
+     * The decision a network answer leads to (report VV-7).
+     *
+     * Only a successful answer that actually carries a status may take the subscription away. Anything
+     * else — a 4xx/5xx body, an error object, an unreadable status — says nothing about the subscription,
+     * so the last known state is kept. Treating an error body as "unpaid" is what sent an active user to
+     * the payment screen. Pure on purpose: it is unit-tested.
+     */
+    fun decide(httpCode: Int, backendStatus: String?, trialDays: Int, knownActive: Boolean): Boolean {
+        val decisive = httpCode in 200..299 && !backendStatus.isNullOrEmpty()
+        return when {
+            decisive && (backendStatus == "paid" || trialDays > 0) -> true
+            decisive -> false
+            else -> knownActive
+        }
+    }
+
+    /** Active according to the snapshot stored on this device (survives connect/disconnect). */
+    fun cachedActive(context: Context): Boolean = try {
+        VsSession.attach(context)
+        VsSession.cached().active
+    } catch (t: Throwable) {
+        false
+    }
+
+    /** Active by any source — in memory or the stored snapshot. Screens gate on this, never on one flag. */
+    fun active(context: Context): Boolean = entitled || cachedActive(context)
 
     private const val API_BASE = "https://vpn.visoraa.com"
 
@@ -45,34 +76,48 @@ object Entitlement {
                 val body = JSONObject().put("device_id", deviceId).put("platform", "android")
                     .put("model", android.os.Build.MODEL).toString()
                 conn.outputStream.use { it.write(body.toByteArray()) }
-                val raw = (if (conn.responseCode in 200..299) conn.inputStream else conn.errorStream)
+                val code = conn.responseCode
+                val raw = (if (code in 200..299) conn.inputStream else conn.errorStream)
                     ?.bufferedReader()?.use { it.readText() } ?: ""
-                val json = JSONObject(raw)
-                val status = json.optString("status")
-                val trialDays = json.optInt("trial_days", 0)
-                val paidUntil = json.optString("paid_until", "")
-                active = status == "paid" || trialDays > 0
+                val json = try {
+                    JSONObject(raw)
+                } catch (ignored: Exception) {
+                    null
+                }
+                val status = json?.optString("status").orEmpty()
+                val trialDays = json?.optInt("trial_days", 0) ?: 0
+                val paidUntil = json?.optString("paid_until").orEmpty()
+                active = decide(code, status, trialDays, entitled || cachedActive(context))
                 // Home is the first screen now, so this call is also the sign-in: keep the session it
-                // returns, otherwise nobody stores a token until the plans screen is opened.
-                try {
-                    VsSession.attach(context)
-                    val freshToken = json.optString("token")
-                    if (freshToken.isNotEmpty()) {
-                        VsSession.save(freshToken, status, paidUntil, json.optString("plan"))
-                    } else {
-                        VsSession.saveStatus(status, paidUntil, json.optString("plan"), false)
+                // returns, otherwise nobody stores a token until the plans screen is opened. Only a real
+                // answer is stored — an error body must not overwrite a good snapshot (report VV-7).
+                val decisive = code in 200..299 && status.isNotEmpty()
+                if (decisive) {
+                    try {
+                        VsSession.attach(context)
+                        val freshToken = json?.optString("token").orEmpty()
+                        val plan = json?.optString("plan").orEmpty()
+                        if (freshToken.isNotEmpty()) {
+                            VsSession.save(freshToken, status, paidUntil, plan)
+                        } else {
+                            VsSession.saveStatus(status, paidUntil, plan, null)
+                        }
+                    } catch (ignored: Throwable) {
+                        // a storage hiccup must not block the screen
                     }
-                } catch (ignored: Throwable) {
-                    // a storage hiccup must not block the screen
                 }
                 label = when {
-                    active && status == "paid" -> context.getString(R.string.vs_sub_active_until, paidUntil)
+                    active && status == "paid" ->
+                        context.getString(R.string.vs_sub_active_until, paidUntil)
                     active -> context.getString(R.string.vs_days_left, trialDays)
-                    else -> context.getString(R.string.vs_servers_need_subscription)
+                    isNotEmptyStatus(status) ->
+                        context.getString(R.string.vs_servers_need_subscription)
+                    else -> ""
                 }
             } catch (e: Exception) {
-                // offline: do not lock the user out on a network error
-                active = true
+                // offline (or the request went through a tunnel that is not up yet): never lock a paying
+                // user out on a network error — keep what we already knew (report VV-7)
+                active = entitled || cachedActive(context)
                 label = ""
             }
             entitled = active

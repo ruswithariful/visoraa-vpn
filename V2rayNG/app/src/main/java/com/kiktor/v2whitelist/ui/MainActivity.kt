@@ -233,6 +233,11 @@ class MainActivity : HelperBaseActivity() {
         // Visoraa: the bottom bar — Home, Servers, Account (plain ids, no view binding on the include).
         Heartbeat.ping(this)   // connection accounting: the panel sees a live device
 
+        // Report VV-7: start from the snapshot stored on this device. The network check below takes its
+        // time (up to 15 s through a fresh tunnel), and the gate used to read a flag that is false until
+        // that check returns — so an active user tapping Stop in that window was sent to the payment page.
+        entitled = Entitlement.entitled || Entitlement.cachedActive(this)
+
         // No free entry: without an active subscription the connection stays blocked.
         Entitlement.check(this) { active, label ->
             entitled = active
@@ -261,20 +266,23 @@ class MainActivity : HelperBaseActivity() {
             }
         }
 
-        // One listener for both jobs: an unpaid tap never reaches the connect logic (it goes
-        // to the payment screen instead), a paid tap shows the 5..1 countdown while it works.
+        // One listener for both jobs (report VV-7): with the tunnel up this tap only stops it — it must
+        // never open the payment screen, whatever any flag or answer says. With the tunnel down, a device
+        // that is not active by ANY source (memory or the stored snapshot) goes to the plans screen
+        // instead of connecting, and an active subscription is never routed there.
         binding.btnBigConnect.setOnTouchListener { v, event ->
-            if (!entitled) {
-                if (event.action == android.view.MotionEvent.ACTION_DOWN) {
-                    VsUi.openPlans(this, gateLabel)
-                }
-                return@setOnTouchListener true   // consumed: the VPN cannot start unpaid
+            if (event.action != android.view.MotionEvent.ACTION_DOWN) return@setOnTouchListener false
+            val tunnelUp = mainViewModel.isRunning.value == true || V2RayServiceManager.isRunning()
+            if (tunnelUp) {
+                return@setOnTouchListener false   // the click handler stops the tunnel; no gate here
             }
-            if (event.action == android.view.MotionEvent.ACTION_DOWN) {
-                // the connect is immediate now, so say so at once instead of counting 5..1
-                findViewById<android.widget.TextView>(R.id.tv_status_detail)
-                    ?.text = getString(R.string.status_starting_smart_connect)
+            if (!entitled && !Entitlement.active(this)) {
+                VsUi.openPlans(this, gateLabel)
+                return@setOnTouchListener true    // consumed: the VPN cannot start unpaid
             }
+            // the connect is immediate now, so say so at once instead of counting 5..1
+            findViewById<android.widget.TextView>(R.id.tv_status_detail)
+                ?.text = getString(R.string.status_starting_smart_connect)
             false
         }
 
