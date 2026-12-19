@@ -11,9 +11,10 @@ import com.kiktor.v2whitelist.ui.BaseActivity
 /**
  * Visoraa VPN — subscription & pricing.
  *
- * The two approved plans, both buyable as a first purchase and shown side by side. Nothing here
- * renews automatically and no plan is described as following another one. Payments are not enabled
- * yet, so the screen reserves the order with the operator and says so instead of asking for money.
+ * The three approved plans, each buyable as a first purchase: week and month side by side, the
+ * 12-month plan full width underneath with its saving marked. Nothing here renews automatically and
+ * no plan is described as following another one. Payments are not enabled yet, so the screen reserves
+ * the order with the operator and says so instead of asking for money.
  */
 class VsPlansActivity : BaseActivity() {
 
@@ -24,19 +25,24 @@ class VsPlansActivity : BaseActivity() {
 
     private var selected: String = VsPlans.CODE_WEEK
 
+    /** card id, its Selected/Select pill, and the plan it stands for. */
+    private val cards = listOf(
+        Triple(R.id.card_vs_plan_week, R.id.tv_vs_week_badge, VsPlans.CODE_WEEK),
+        Triple(R.id.card_vs_plan_month, R.id.tv_vs_month_badge, VsPlans.CODE_MONTH),
+        Triple(R.id.card_vs_plan_year, R.id.tv_vs_year_badge, VsPlans.CODE_YEAR),
+    )
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_vs_plans)
 
         intent?.getStringExtra(EXTRA_STATUS)?.takeIf { it.isNotEmpty() }?.let { setStatus(it) }
 
-        findViewById<View>(R.id.card_vs_plan_week).setOnClickListener {
-            selected = VsPlans.CODE_WEEK
-            render()
-        }
-        findViewById<View>(R.id.card_vs_plan_month).setOnClickListener {
-            selected = VsPlans.CODE_MONTH
-            render()
+        for ((cardId, _, code) in cards) {
+            findViewById<View>(cardId).setOnClickListener {
+                selected = code
+                render()
+            }
         }
         findViewById<Button>(R.id.btn_vs_pay).setOnClickListener { createOrder() }
         findViewById<View>(R.id.btn_vs_payment_status).setOnClickListener {
@@ -51,20 +57,44 @@ class VsPlansActivity : BaseActivity() {
     }
 
     private fun render() {
-        val weekSelected = selected == VsPlans.CODE_WEEK
-        findViewById<View>(R.id.card_vs_plan_week).setBackgroundResource(
-            if (weekSelected) R.drawable.vs_card_accent else R.drawable.vs_card
-        )
-        findViewById<View>(R.id.card_vs_plan_month).setBackgroundResource(
-            if (weekSelected) R.drawable.vs_card else R.drawable.vs_card_accent
-        )
-        val weekBadge = findViewById<TextView>(R.id.tv_vs_week_badge)
-        val monthBadge = findViewById<TextView>(R.id.tv_vs_month_badge)
-        weekBadge.setText(if (weekSelected) R.string.vs_plan_selected else R.string.vs_plan_select)
-        monthBadge.setText(if (weekSelected) R.string.vs_plan_select else R.string.vs_plan_selected)
-        weekBadge.setBackgroundResource(if (weekSelected) R.drawable.vs_pill_success else R.drawable.vs_pill)
-        monthBadge.setBackgroundResource(if (weekSelected) R.drawable.vs_pill else R.drawable.vs_pill_success)
+        // Report VV-11: the 12-month card keeps its own (cyan) accent whichever card is selected, so it
+        // reads as the long plan at a glance; only its dimmer shade means "not selected".
+        for ((cardId, badgeId, code) in cards) {
+            val isSelected = selected == code
+            findViewById<View>(cardId).setBackgroundResource(
+                when {
+                    code == VsPlans.CODE_YEAR -> if (isSelected) R.drawable.vs_card_best
+                                                 else R.drawable.vs_card_best_soft
+                    isSelected -> R.drawable.vs_card_accent
+                    else -> R.drawable.vs_card
+                }
+            )
+            val badge = findViewById<TextView>(badgeId)
+            badge.setText(if (isSelected) R.string.vs_plan_selected else R.string.vs_plan_select)
+            badge.setBackgroundResource(if (isSelected) R.drawable.vs_pill_success else R.drawable.vs_pill)
+        }
+        // the total and the button both follow the current selection
+        val price = priceString(selected)
+        findViewById<TextView>(R.id.tv_vs_plan_total).text =
+            getString(R.string.vs_plan_total, price, durationString(selected))
+        findViewById<Button>(R.id.btn_vs_pay).text = getString(R.string.vs_pay_now_amount, price)
     }
+
+    private fun priceString(code: String?): String = getString(
+        when (code) {
+            VsPlans.CODE_MONTH -> R.string.vs_price_month
+            VsPlans.CODE_YEAR -> R.string.vs_price_year
+            else -> R.string.vs_price_week
+        }
+    )
+
+    private fun durationString(code: String?): String = getString(
+        when (code) {
+            VsPlans.CODE_MONTH -> R.string.vs_plan_month
+            VsPlans.CODE_YEAR -> R.string.vs_plan_year
+            else -> R.string.vs_plan_week
+        }
+    )
 
     private fun setStatus(text: String) {
         findViewById<TextView>(R.id.tv_vs_plan_status).text = text

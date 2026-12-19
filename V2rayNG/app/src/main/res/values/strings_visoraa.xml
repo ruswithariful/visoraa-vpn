@@ -27,7 +27,7 @@
     <string name="vs_price_month">100 ₽</string>
     <string name="vs_plan_selected">Selected</string>
     <string name="vs_plan_select">Select</string>
-    <string name="vs_plans_note">Both plans can be bought as your first purchase. A plan runs for its own length; nothing renews automatically.</string>
+    <string name="vs_plans_note">All plans can be bought as a first purchase. Each plan runs for its own length; nothing renews automatically.</string>
     <string name="vs_pay_now">Pay Now</string>
     <string name="vs_payment_unavailable">Payment is not available yet</string>
     <string name="vs_payment_unavailable_body">Payments are being finalised. Your order is reserved and the operator will contact you in Telegram — no money is collected in the app.</string>
@@ -158,4 +158,12 @@
     <string name="vs_servers_stale">Could not refresh right now — this is the saved list.</string>
     <string name="vs_servers_load_failed">Could not load the server list.</string>
     <string name="vs_servers_auto_picked">Chosen automatically: %1$s</string>
+    <string name="vs_plan_year">12 months</string>
+    <string name="vs_plan_year_desc">A whole year on one device.</string>
+    <string name="vs_price_year">1000 ₽</string>
+    <string name="vs_plan_year_line">12 months — 1000 ₽</string>
+    <string name="vs_plan_best">Best Value</string>
+    <string name="vs_plan_saving">2 months free — save 200 ₽</string>
+    <string name="vs_plan_total">Total %1$s · %2$s</string>
+    <string name="vs_pay_now_amount">Pay Now — %1$s</string>
 </resources>

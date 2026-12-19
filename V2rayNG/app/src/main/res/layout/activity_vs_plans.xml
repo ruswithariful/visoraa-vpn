@@ -136,12 +136,89 @@
                 </LinearLayout>
             </LinearLayout>
 
+            <!-- Report VV-11: the 12-month plan, full width under the two short plans. -->
+            <LinearLayout
+                android:id="@+id/card_vs_plan_year"
+                style="@style/VsCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:id="@+id/tv_vs_year_badge"
+                        style="@style/VsPill"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/vs_plan_select" />
+
+                    <TextView
+                        android:id="@+id/tv_vs_year_best"
+                        style="@style/VsPill"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:background="@drawable/vs_pill_best"
+                        android:text="@string/vs_plan_best"
+                        android:textColor="@color/vs_cyan" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal"
+                    android:gravity="bottom">
+
+                    <TextView
+                        style="@style/VsText.Price"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/vs_price_year" />
+
+                    <TextView
+                        style="@style/VsText.Section"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:text="@string/vs_plan_year" />
+                </LinearLayout>
+
+                <TextView
+                    style="@style/VsText.Caption"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="@string/vs_plan_year_desc" />
+
+                <TextView
+                    style="@style/VsText.Caption"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="@string/vs_plan_saving"
+                    android:textColor="@color/vs_cyan" />
+            </LinearLayout>
+
             <TextView
                 style="@style/VsText.Caption"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:text="@string/vs_plans_note" />
+
+            <TextView
+                android:id="@+id/tv_vs_plan_total"
+                style="@style/VsText.Section"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp" />
 
             <Button
                 android:id="@+id/btn_vs_pay"

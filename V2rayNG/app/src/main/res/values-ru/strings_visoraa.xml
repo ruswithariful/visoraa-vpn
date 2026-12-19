@@ -25,7 +25,7 @@
     <string name="vs_price_month">100 ₽</string>
     <string name="vs_plan_selected">Выбрано</string>
     <string name="vs_plan_select">Выбрать</string>
-    <string name="vs_plans_note">Любой тариф можно купить первым. Тариф действует свой срок; автоматического продления нет.</string>
+    <string name="vs_plans_note">Любой тариф можно купить первым. Каждый тариф действует свой срок; автоматического продления нет.</string>
     <string name="vs_pay_now">Оплатить</string>
     <string name="vs_payment_unavailable">Оплата пока недоступна</string>
     <string name="vs_payment_unavailable_body">Платёжные данные ещё согласовываются. Заявка сохранена — оператор напишет вам в Telegram. Деньги в приложении не списываются.</string>
@@ -151,4 +151,12 @@
     <string name="vs_servers_stale">Не удалось обновить — это сохранённый список.</string>
     <string name="vs_servers_load_failed">Не удалось загрузить список серверов.</string>
     <string name="vs_servers_auto_picked">Выбран автоматически: %1$s</string>
+    <string name="vs_plan_year">12 месяцев</string>
+    <string name="vs_plan_year_desc">Целый год на одном устройстве.</string>
+    <string name="vs_price_year">1000 ₽</string>
+    <string name="vs_plan_year_line">12 месяцев — 1000 ₽</string>
+    <string name="vs_plan_best">Лучшая цена</string>
+    <string name="vs_plan_saving">2 месяца бесплатно — выгода 200 ₽</string>
+    <string name="vs_plan_total">Итого %1$s · %2$s</string>
+    <string name="vs_pay_now_amount">Оплатить — %1$s</string>
 </resources>

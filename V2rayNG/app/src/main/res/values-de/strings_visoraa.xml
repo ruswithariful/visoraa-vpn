@@ -41,7 +41,7 @@
     <string name="vs_price_month">100 ₽</string>
     <string name="vs_plan_selected">Ausgewählt</string>
     <string name="vs_plan_select">Auswählen</string>
-    <string name="vs_plans_note">Beide Tarife können als erster Kauf gewählt werden. Ein Tarif läuft für seine eigene Dauer; nichts verlängert sich automatisch.</string>
+    <string name="vs_plans_note">Jeder Tarif kann als erster Kauf gewählt werden. Jeder Tarif läuft für seine eigene Dauer; nichts verlängert sich automatisch.</string>
     <string name="vs_pay_now">Jetzt bezahlen</string>
     <string name="vs_payment_unavailable">Zahlung noch nicht verfügbar</string>
     <string name="vs_payment_unavailable_body">Die Zahlungsabwicklung wird gerade finalisiert. Ihre Bestellung ist reserviert und der Betreiber meldet sich in Telegram — in der App wird kein Geld abgebucht.</string>
@@ -157,4 +157,12 @@
     <string name="vs_servers_stale">Aktualisierung nicht möglich — das ist die gespeicherte Liste.</string>
     <string name="vs_servers_load_failed">Serverliste konnte nicht geladen werden.</string>
     <string name="vs_servers_auto_picked">Automatisch gewählt: %1$s</string>
+    <string name="vs_plan_year">12 Monate</string>
+    <string name="vs_plan_year_desc">Ein ganzes Jahr auf einem Gerät.</string>
+    <string name="vs_price_year">1000 ₽</string>
+    <string name="vs_plan_year_line">12 Monate — 1000 ₽</string>
+    <string name="vs_plan_best">Bestes Angebot</string>
+    <string name="vs_plan_saving">2 Monate gratis — 200 ₽ sparen</string>
+    <string name="vs_plan_total">Gesamt %1$s · %2$s</string>
+    <string name="vs_pay_now_amount">Jetzt bezahlen — %1$s</string>
 </resources>

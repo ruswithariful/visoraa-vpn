@@ -28,12 +28,26 @@ class VsPlansTest {
     }
 
     @Test
-    fun both_plans_are_offered_and_each_is_independent() {
-        assertEquals(2, VsPlans.ALL.size)
+    fun year_plan_is_a_thousand_roubles_for_three_hundred_sixty_five_days() {
+        assertEquals(VsPlans.CODE_YEAR, VsPlans.YEAR.code)
+        assertEquals(1000, VsPlans.YEAR.priceRub)
+        assertEquals(365, VsPlans.YEAR.days)
+        // 12 x 100 RUB is 1200 RUB, so the year plan saves 200 RUB — the two months the screen promises
+        assertEquals(200, VsPlans.yearSavingRub)
+        assertEquals(2, VsPlans.yearFreeMonths)
+        assertEquals(365, VsPlans.daysOf(VsPlans.CODE_YEAR))
+        assertEquals(1000, VsPlans.priceOf(VsPlans.CODE_YEAR))
+    }
+
+    @Test
+    fun all_three_plans_are_offered_and_each_is_independent() {
+        assertEquals(3, VsPlans.ALL.size)
         assertTrue(VsPlans.WEEK.independent)
         assertTrue(VsPlans.MONTH.independent)
+        assertTrue(VsPlans.YEAR.independent)
         assertNotNull(VsPlans.byCode(VsPlans.CODE_WEEK))
         assertNotNull(VsPlans.byCode(VsPlans.CODE_MONTH))
+        assertNotNull(VsPlans.byCode(VsPlans.CODE_YEAR))
         assertEquals(30, VsPlans.daysOf(VsPlans.CODE_MONTH))
         assertEquals(7, VsPlans.priceOf(VsPlans.CODE_WEEK))
     }
