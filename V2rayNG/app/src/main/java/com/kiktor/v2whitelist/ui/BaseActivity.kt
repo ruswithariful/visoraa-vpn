@@ -85,6 +85,12 @@ abstract class BaseActivity : AppCompatActivity() {
     override fun attachBaseContext(newBase: Context?) {
         // The app's own language first, then the stored application locale (VISORAA-UI: the first
         // screen has an EN / RU / DE switcher, and it has to take effect on every screen at once).
+        // Report VV-8: load the remembered language once, off the tap path.
+        try {
+            com.kiktor.v2whitelist.ui.visoraa.VsLocale.warm()
+        } catch (ignored: Throwable) {
+            // a language lookup must never keep a screen from starting
+        }
         super.attachBaseContext(com.kiktor.v2whitelist.ui.visoraa.VsLocale.wrap(
             MyContextWrapper.wrap(newBase ?: return, SettingsManager.getLocale())
         ))

@@ -129,51 +129,73 @@ class MainActivity : HelperBaseActivity() {
             restartV2Ray()
         }
     }
+    /** Report VV-8: ask for the camera before the scanner opens, never let it fail silently. */
+    private val cameraPermissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        if (granted) {
+            scannerLauncher.launch(Intent(this, ScannerActivity::class.java))
+        } else {
+            VsImport.explainNoCamera(this) { requestCameraThenScan() }
+        }
+    }
+
+    private fun requestCameraThenScan() {
+        val granted = androidx.core.content.ContextCompat.checkSelfPermission(
+            this, android.Manifest.permission.CAMERA
+        ) == android.content.pm.PackageManager.PERMISSION_GRANTED
+        if (granted) {
+            scannerLauncher.launch(Intent(this, ScannerActivity::class.java))
+        } else {
+            cameraPermissionLauncher.launch(android.Manifest.permission.CAMERA)
+        }
+    }
+
+    /**
+     * Report VV-8: one import path for a scanned code and for a pasted link, and a message that says what
+     * is actually wrong instead of the single generic "Failed".
+     */
+    fun importTextFromUser(text: String?) {
+        if (VsImport.classify(text) == VsImport.INVALID) {
+            VsImport.explain(this, text) { requestCameraThenScan() }
+            return
+        }
+        val payload = text.orEmpty()
+        // Если это наш диплинк на подписку или пресет
+        if (processDeepLinkString(payload)) return
+
+        val oldServers = MmkvManager.decodeServerList()
+        val (count, _) = com.kiktor.v2whitelist.handler.AngConfigManager.importBatchConfig(payload, "", true)
+        if (count <= 0) {
+            VsImport.explain(this, payload) { requestCameraThenScan() }
+            return
+        }
+        toast(getString(R.string.title_import_config_count, count))
+        mainViewModel.reloadServerList()
+
+        // Авто-подключение после сканирования
+        val newServers = MmkvManager.decodeServerList()
+        val addedGuid = newServers.firstOrNull { !oldServers.contains(it) }
+        if (addedGuid != null) {
+            MmkvManager.setSelectServer(addedGuid)
+            MmkvManager.saveLastConnectedServer(addedGuid)
+            if (mainViewModel.isRunning.value == true) {
+                com.kiktor.v2whitelist.util.MessageUtil.sendMsg2Service(this, AppConfig.MSG_STATE_SWITCH_SERVER, "")
+            } else {
+                startV2Ray()
+            }
+        } else {
+            handleConnectAction()
+        }
+    }
+
     private val scannerLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         if (result.resultCode == RESULT_OK) {
-            val scanResult = result.data?.getStringExtra("SCAN_RESULT") ?: return@registerForActivityResult
-            
-            // Если это наш диплинк на подписку или пресет
-            if (processDeepLinkString(scanResult)) return@registerForActivityResult
-            
-            val oldServers = MmkvManager.decodeServerList()
-            val (count, _) = com.kiktor.v2whitelist.handler.AngConfigManager.importBatchConfig(scanResult, "", true)
-            if (count > 0) {
-                toast(getString(R.string.title_import_config_count, count))
-                mainViewModel.reloadServerList()
-                
-                // Авто-подключение после сканирования
-                val newServers = MmkvManager.decodeServerList()
-                val addedGuid = newServers.firstOrNull { !oldServers.contains(it) }
-
-                if (addedGuid != null) {
-                    MmkvManager.setSelectServer(addedGuid)
-                    MmkvManager.saveLastConnectedServer(addedGuid)
-                    if (mainViewModel.isRunning.value == true) {
-                        com.kiktor.v2whitelist.util.MessageUtil.sendMsg2Service(this, AppConfig.MSG_STATE_SWITCH_SERVER, "")
-                    } else {
-                        startV2Ray()
-                    }
-                } else {
-                    handleConnectAction()
-                }
-                
-                // Умный догруз подписок: если обычных серверов почти нет, обновляем их через новый туннель
-                val regularServers = MmkvManager.decodeServerList().count { guid ->
-                    val profile = MmkvManager.decodeServerConfig(guid)
-                    profile != null && !com.kiktor.v2whitelist.core.model.PersonalServersConfig.isPersonalServer(profile.subscriptionId)
-                }
-                if (regularServers <= count + 1) { // Если были пустыми или только этот сервер
-                    lifecycleScope.launch {
-                        delay(5000) // Ждем 5 сек, пока VPN поднимется
-                        if (mainViewModel.isRunning.value == true) {
-                            com.kiktor.v2whitelist.handler.SubscriptionHelper.updateSubscription(this@MainActivity)
-                            mainViewModel.reloadServerList()
-                        }
-                    }
-                }
+            val scanResult = result.data?.getStringExtra("SCAN_RESULT") ?: ""
+            if (scanResult.isBlank()) {
+                VsImport.explain(this, scanResult) { requestCameraThenScan() }
             } else {
-                toast(R.string.toast_incorrect_protocol)
+                importTextFromUser(scanResult)
             }
         }
     }
@@ -308,13 +330,13 @@ class MainActivity : HelperBaseActivity() {
             startActivity(Intent(this, CustomSubscriptionsActivity::class.java))
         }
 
-        // QR-код текущего подключённого сервера
-        binding.btnShowQr.setOnClickListener { showCurrentServerQr() }
+        // Report VV-8: this used to export the current server as a QR code, which Visoraa disables on
+        // purpose (the entry is bound to this device), so it always ended in the generic "Failed". It now
+        // opens the add-a-server flow: scan a QR code with the camera, or paste the link.
+        binding.btnShowQr.setOnClickListener { VsImport.start(this) { requestCameraThenScan() } }
 
-        // Сканирование QR для добавления сервера (когда отключён)
-        binding.btnScanAdd.setOnClickListener {
-            scannerLauncher.launch(Intent(this, ScannerActivity::class.java))
-        }
+        // Сканирование QR для добавления сервера (когда отключён): камера сначала
+        binding.btnScanAdd.setOnClickListener { requestCameraThenScan() }
         
         // Вставка из буфера обмена (по долгому нажатию на сканер)
         binding.btnScanAdd.setOnLongClickListener {

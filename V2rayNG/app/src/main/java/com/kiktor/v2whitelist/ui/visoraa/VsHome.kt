@@ -78,7 +78,23 @@ object VsHome {
                 view.alpha = if (on) 1f else 0.7f
                 view.setOnClickListener {
                     if (VsLocale.current() == tag) return@setOnClickListener
+                    // Report VV-8: the choice lands in memory (instant — no store, no network) and the
+                    // screen is rebuilt so every string on it comes from the new locale. Nothing is
+                    // re-fetched: the subscription and the server list are already loaded.
                     VsLocale.set(activity, tag)
+                    for ((id, t) in listOf(
+                        R.id.btn_vs_home_lang_en to VsLocale.EN,
+                        R.id.btn_vs_home_lang_ru to VsLocale.RU,
+                        R.id.btn_vs_home_lang_de to VsLocale.DE
+                    )) {
+                        activity.findViewById<TextView>(id)?.let { pill ->
+                            val on = t == tag
+                            pill.setTextColor(ContextCompat.getColor(
+                                activity, if (on) R.color.vs_cyan else R.color.vs_text_dim
+                            ))
+                            pill.alpha = if (on) 1f else 0.7f
+                        }
+                    }
                     activity.recreate()
                 }
             }

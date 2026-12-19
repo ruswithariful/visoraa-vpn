@@ -9,7 +9,7 @@ import java.util.Locale
  * Visoraa VPN — the in-app language.
  *
  * The first screen has to be readable before anything else works, so the choice is stored in the app's
- * own settings store and applied by wrapping the activity context ([BaseActivity] does that for every
+ * own settings store and applied by wrapping the activity context — BaseActivity does that for every
  * screen). Nothing throws: an unknown tag falls back to the system language.
  */
 object VsLocale {
@@ -23,18 +23,54 @@ object VsLocale {
 
     private const val KEY = "vs_locale"
 
-    fun current(): String = try {
+    /**
+     * Report VV-8: the choice is kept in memory. Reading it from the encrypted store on every screen
+     * creation — and, worse, writing it on the UI thread the moment a language is tapped — goes through
+     * the Keystore-derived key and is what made the switch feel slow. Memory answers instantly; the store
+     * is only the copy that survives a restart, written off the UI thread.
+     */
+    @Volatile
+    private var cached: String? = null
+
+    /** Called from every screen's context wrapper, so the first read never has to touch storage. */
+    fun warm() {
+        if (cached != null) return
+        try {
+            cached = readStored()
+        } catch (ignored: Throwable) {
+            // the store may not be ready this early in startup: try again on the first real read
+        }
+    }
+
+    private fun readStored(): String {
         val stored = MmkvManager.decodeSettingsString(KEY).orEmpty()
-        if (SUPPORTED.contains(stored)) stored else ""
-    } catch (ignored: Throwable) {
-        ""
+        return if (SUPPORTED.contains(stored)) stored else ""
+    }
+
+    fun current(): String {
+        cached?.let { return it }
+        return try {
+            readStored().also { cached = it }
+        } catch (ignored: Throwable) {
+            ""
+        }
     }
 
     fun set(context: Context, tag: String) {
+        // 1. memory — the next read, on this screen or any other, is immediate
+        val value = if (SUPPORTED.contains(tag)) tag else ""
+        cached = value
+        // 2. disk — off the UI thread, so the tap never waits for the encrypted store
         try {
-            MmkvManager.encodeSettings(KEY, if (SUPPORTED.contains(tag)) tag else "")
+            Thread {
+                try {
+                    MmkvManager.encodeSettings(KEY, value)
+                } catch (ignored: Throwable) {
+                    // a language switch must never break the screen
+                }
+            }.start()
         } catch (ignored: Throwable) {
-            // a language switch must never break the screen
+            // even the thread could not start: memory still carries the choice for this run
         }
     }
 

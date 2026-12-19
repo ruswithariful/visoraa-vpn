@@ -138,4 +138,13 @@
     <string name="vs_country_PL">Польша</string>
     <string name="vs_country_RU">Россия</string>
     <string name="vs_country_US">США</string>
+    <string name="vs_qr_title">Добавить сервер</string>
+    <string name="vs_qr_note">Отсканируйте QR-код от поставщика или вставьте ссылку. QR-код нашего сервера получить нельзя — он привязан к этому устройству.</string>
+    <string name="vs_qr_scan">Сканировать QR</string>
+    <string name="vs_qr_paste">Вставить ссылку</string>
+    <string name="vs_qr_add">Добавить</string>
+    <string name="vs_qr_pasted_hint">vless://… или ссылка на подписку</string>
+    <string name="vs_qr_empty">Ничего не отсканировано. Попробуйте снова или вставьте ссылку.</string>
+    <string name="vs_qr_invalid">Это не ссылка на VPN. Ожидается vless://, vmess://, trojan://, ss:// или ссылка на подписку.</string>
+    <string name="vs_qr_need_camera">Разрешение на камеру отклонено, сканер не откроется. Разрешите камеру в настройках Android или вставьте ссылку.</string>
 </resources>

@@ -145,4 +145,13 @@
     <string name="vs_country_PL">Poland</string>
     <string name="vs_country_RU">Russia</string>
     <string name="vs_country_US">United States</string>
+    <string name="vs_qr_title">Add a server</string>
+    <string name="vs_qr_note">Scan a QR code from your provider, or paste the link. Your own Visoraa server cannot be exported as a code — it is bound to this device.</string>
+    <string name="vs_qr_scan">Scan QR code</string>
+    <string name="vs_qr_paste">Paste a link</string>
+    <string name="vs_qr_add">Add</string>
+    <string name="vs_qr_pasted_hint">vless://… or a subscription URL</string>
+    <string name="vs_qr_empty">Nothing was scanned. Try again, or paste the link instead.</string>
+    <string name="vs_qr_invalid">This is not a VPN link. Expected vless://, vmess://, trojan://, ss:// or a subscription URL.</string>
+    <string name="vs_qr_need_camera">The camera permission was refused, so the scanner cannot open. Allow the camera in Android settings, or paste the link instead.</string>
 </resources>
