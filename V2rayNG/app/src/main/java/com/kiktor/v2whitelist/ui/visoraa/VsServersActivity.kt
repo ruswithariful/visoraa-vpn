@@ -139,7 +139,9 @@ class VsServersActivity : BaseActivity() {
     private fun choose(node: VsLink.Node, guid: String) {
         MmkvManager.setSelectServer(guid)
         val remarks = MmkvManager.decodeServerConfig(guid)?.remarks.orEmpty()
-        val name = if (remarks.isNotEmpty()) remarks else node.endpoint
+        // name it in the app's language, like the list above does
+        val name = VsProvisioner.placeLabel(this, guid)
+            ?: if (remarks.isNotEmpty()) remarks else node.endpoint
         Toast.makeText(this, getString(R.string.vs_server_selected) + ": " + name, Toast.LENGTH_SHORT).show()
         startActivity(Intent(this, MainActivity::class.java))
         finish()

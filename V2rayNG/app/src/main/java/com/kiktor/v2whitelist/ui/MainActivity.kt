@@ -271,12 +271,9 @@ class MainActivity : HelperBaseActivity() {
                 return@setOnTouchListener true   // consumed: the VPN cannot start unpaid
             }
             if (event.action == android.view.MotionEvent.ACTION_DOWN) {
-                val detail = findViewById<android.widget.TextView>(R.id.tv_status_detail)
-                val steps = arrayOf("5", "4", "3", "2", "1")
-                steps.forEachIndexed { i, s -> binding.root.postDelayed({ detail?.text = s }, (i * 320).toLong()) }
-                binding.root.postDelayed({
-                    detail?.text = getString(R.string.status_starting_smart_connect)
-                }, (steps.size * 320).toLong())
+                // the connect is immediate now, so say so at once instead of counting 5..1
+                findViewById<android.widget.TextView>(R.id.tv_status_detail)
+                    ?.text = getString(R.string.status_starting_smart_connect)
             }
             false
         }
@@ -744,7 +741,18 @@ class MainActivity : HelperBaseActivity() {
             setConnectingState()
             var success = false
             try {
-                success = SmartConnectManager.smartConnect(this@MainActivity)
+                // Visoraa (VV-6): a server is already chosen, so connect straight to it. The host's
+                // smartConnect first waits for its internet probe and then tests the whole server list
+                // before picking — that wait is what made a tap on Connect feel slow. Only fall back to
+                // the scanning path when nothing is selected or the direct attempt did not take.
+                val chosen = com.kiktor.v2whitelist.handler.MmkvManager.getSelectServer()
+                if (!chosen.isNullOrEmpty() && com.kiktor.v2whitelist.handler.MmkvManager
+                        .decodeServerConfig(chosen) != null) {
+                    success = SmartConnectManager.connectDirectlyTo(this@MainActivity, chosen)
+                }
+                if (!success) {
+                    success = SmartConnectManager.smartConnect(this@MainActivity)
+                }
             } catch (e: kotlinx.coroutines.CancellationException) {
                 success = true // Предотвращаем показ красного экрана с ошибкой при отмене
                 throw e
