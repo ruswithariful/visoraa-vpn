@@ -28,7 +28,7 @@ object VsLink {
         val tier: String = "",
         val simOk: Boolean = false
     ) {
-        val usable: Boolean get() = host.isNotEmpty() && port in 1..65535 && uuid.isNotEmpty
+        val usable: Boolean get() = host.isNotEmpty() && port in 1..65535 && uuid.isNotEmpty()
 
         /**
          * What a row shows. The backend groups its list by country (VV-2) and can now send several
