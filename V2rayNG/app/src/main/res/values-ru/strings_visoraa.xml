@@ -147,4 +147,8 @@
     <string name="vs_qr_empty">Ничего не отсканировано. Попробуйте снова или вставьте ссылку.</string>
     <string name="vs_qr_invalid">Это не ссылка на VPN. Ожидается vless://, vmess://, trojan://, ss:// или ссылка на подписку.</string>
     <string name="vs_qr_need_camera">Разрешение на камеру отклонено, сканер не откроется. Разрешите камеру в настройках Android или вставьте ссылку.</string>
+    <string name="vs_servers_cached">Показан сохранённый список — обновляем в фоне.</string>
+    <string name="vs_servers_stale">Не удалось обновить — это сохранённый список.</string>
+    <string name="vs_servers_load_failed">Не удалось загрузить список серверов.</string>
+    <string name="vs_servers_auto_picked">Выбран автоматически: %1$s</string>
 </resources>

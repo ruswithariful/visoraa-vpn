@@ -26,6 +26,9 @@ import com.kiktor.v2whitelist.ui.MainActivity
  */
 class VsServersActivity : BaseActivity() {
 
+    private var refreshing = false
+    private val timeoutHandler = android.os.Handler(android.os.Looper.getMainLooper())
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_vs_servers)
@@ -37,20 +40,84 @@ class VsServersActivity : BaseActivity() {
         findViewById<View>(R.id.btn_vs_go_plans).setOnClickListener {
             startActivity(Intent(this, VsPlansActivity::class.java))
         }
+        // Report VV-10: pick from the list we already have — this has to work with the tunnel up, so it
+        // deliberately does not touch the network.
         findViewById<View>(R.id.btn_vs_auto_server).setOnClickListener {
-            Toast.makeText(this, getString(R.string.vs_servers_hint), Toast.LENGTH_SHORT).show()
-            load()
+            val pick = VsProvisioner.autoSelect()
+            if (pick == null) {
+                Toast.makeText(this, getString(R.string.vs_servers_load_failed), Toast.LENGTH_SHORT).show()
+                load()
+            } else {
+                val name = VsLocale.placeName(this, pick.countryCode, pick.country, pick.city)
+                Toast.makeText(this, getString(R.string.vs_servers_auto_picked, name), Toast.LENGTH_SHORT).show()
+                startActivity(Intent(this, MainActivity::class.java))
+                finish()
+            }
         }
         findViewById<View>(R.id.nav_home)?.setOnClickListener {
             startActivity(Intent(this, MainActivity::class.java))
             finish()
         }
+        findViewById<View>(R.id.btn_vs_servers_retry)?.setOnClickListener { load() }
         findViewById<View>(R.id.nav_account)?.setOnClickListener {
             startActivity(Intent(this, VsAccountActivity::class.java))
             finish()
         }
 
-        load()
+        // Report VV-10: draw whatever we already have before asking the network for anything.
+        if (VsProvisioner.cachedItems().isNotEmpty()) {
+            showCached(first = true)
+            refresh()
+        } else {
+            load()
+        }
+    }
+
+    /** The stored list, instantly — no spinner, no request. */
+    private fun showCached(first: Boolean) {
+        findViewById<ProgressBar>(R.id.pb_vs_servers).visibility = View.GONE
+        findViewById<View>(R.id.btn_vs_servers_retry)?.visibility = View.GONE
+        findViewById<View>(R.id.card_vs_need_sub)?.visibility = View.GONE
+        val status = findViewById<TextView>(R.id.tv_vs_servers_status)
+        status.visibility = View.VISIBLE
+        status.text = getString(if (first) R.string.vs_servers_cached else R.string.vs_servers_stale)
+        val list = findViewById<LinearLayout>(R.id.ll_vs_server_list)
+        list.removeAllViews()
+        render(list, VsProvisioner.cachedItems())
+    }
+
+    /**
+     * A silent background refresh: the list stays on screen and a failure keeps the stored copy — which is the
+     * whole point, because while the tunnel is up this request often does not get through.
+     */
+    private fun refresh() {
+        refreshing = true
+        VsProvisioner.load(this) { result, items ->
+            refreshing = false
+            when (result) {
+                VsProvisioner.OK -> if (items.isNotEmpty()) {
+                    val status = findViewById<TextView>(R.id.tv_vs_servers_status)
+                    status.visibility = View.VISIBLE
+                    status.text = if (items.size > 1) {
+                        getString(R.string.vs_servers_count, items.size)
+                    } else {
+                        getString(R.string.vs_servers_hint)
+                    }
+                    val list = findViewById<LinearLayout>(R.id.ll_vs_server_list)
+                    list.removeAllViews()
+                    render(list, items)
+                }
+                VsProvisioner.NO_SUBSCRIPTION -> {
+                    findViewById<View>(R.id.card_vs_need_sub)?.visibility = View.VISIBLE
+                    findViewById<TextView>(R.id.tv_vs_servers_status)?.visibility = View.GONE
+                }
+                else -> {
+                    val status = findViewById<TextView>(R.id.tv_vs_servers_status)
+                    status.visibility = View.VISIBLE
+                    status.text = getString(R.string.vs_servers_stale)
+                }
+            }
+        }
     }
 
     private fun load() {
@@ -65,32 +132,61 @@ class VsServersActivity : BaseActivity() {
         list.removeAllViews()
         needSub.visibility = View.GONE
 
+        // A spinner that never ends is exactly what the owner saw: give up after 12 s and offer the retry.
+        refreshing = true
+        timeoutHandler.removeCallbacksAndMessages(null)
+        timeoutHandler.postDelayed({
+            if (refreshing) {
+                refreshing = false
+                showFailure(getString(R.string.vs_servers_offline))
+            }
+        }, 12_000L)
+
         VsProvisioner.load(this) { result, items ->
-            progress.visibility = View.GONE
+            refreshing = false
+            timeoutHandler.removeCallbacksAndMessages(null)
             val why = getString(R.string.vs_detail_label, VsProvisioner.lastReport())
             status.setOnClickListener { load() }
             when (result) {
                 VsProvisioner.OK -> if (items.isEmpty()) {
-                    status.text = getString(R.string.vs_servers_empty) + "\n" + why
+                    showFailure(getString(R.string.vs_servers_empty))
                 } else {
                     status.text = if (items.size > 1) {
                         getString(R.string.vs_servers_count, items.size)
                     } else {
                         getString(R.string.vs_servers_hint)
                     }
+                    progress.visibility = View.GONE
+                    list.removeAllViews()
                     render(list, items)
                 }
                 VsProvisioner.NO_SUBSCRIPTION -> {
+                    progress.visibility = View.GONE
                     status.visibility = View.GONE
                     needSub.visibility = View.VISIBLE
                 }
-                VsProvisioner.NO_SERVERS -> status.text = getString(R.string.vs_servers_empty) + "\n" + why
-                else -> status.text = getString(R.string.vs_servers_offline) + "\n" + why
+                else -> showFailure(why)
             }
         }
     }
 
+    /** Nothing cached and the fetch did not land: say so and offer the retry instead of spinning. */
+    private fun showFailure(detail: String) {
+        timeoutHandler.removeCallbacksAndMessages(null)
+        findViewById<ProgressBar>(R.id.pb_vs_servers).visibility = View.GONE
+        val status = findViewById<TextView>(R.id.tv_vs_servers_status)
+        status.visibility = View.VISIBLE
+        status.text = if (detail.isBlank()) {
+            getString(R.string.vs_servers_load_failed)
+        } else {
+            getString(R.string.vs_servers_load_failed) + "\n" + detail
+        }
+        findViewById<View>(R.id.btn_vs_servers_retry)?.visibility = View.VISIBLE
+    }
+
     private fun render(container: LinearLayout, items: List<Pair<VsLink.Node, String>>) {
+        // a previous failure may have left the retry on screen; a drawn list means we are fine
+        findViewById<View>(R.id.btn_vs_servers_retry)?.visibility = View.GONE
         val selected = VsProvisioner.selectedGuid()
         val inflater = LayoutInflater.from(this)
         // The backend sends the list grouped by country; print a header whenever the group changes so

@@ -154,4 +154,8 @@
     <string name="vs_qr_empty">Nothing was scanned. Try again, or paste the link instead.</string>
     <string name="vs_qr_invalid">This is not a VPN link. Expected vless://, vmess://, trojan://, ss:// or a subscription URL.</string>
     <string name="vs_qr_need_camera">The camera permission was refused, so the scanner cannot open. Allow the camera in Android settings, or paste the link instead.</string>
+    <string name="vs_servers_cached">Showing the saved list — updating in the background.</string>
+    <string name="vs_servers_stale">Could not refresh right now — this is the saved list.</string>
+    <string name="vs_servers_load_failed">Could not load the server list.</string>
+    <string name="vs_servers_auto_picked">Chosen automatically: %1$s</string>
 </resources>

@@ -65,6 +65,12 @@ object VsLink {
         return clean.isNotEmpty() && RETIRED_HOSTS.any { it == clean }
     }
 
+    /**
+     * Which endpoint the app should use on its own: one our own checks could carry traffic through, or the
+     * first row. Pure, so the rule is unit-tested.
+     */
+    fun preferred(nodes: List<Node>): Node? = nodes.firstOrNull { it.simOk } ?: nodes.firstOrNull()
+
     fun build(node: Node): String {
         if (!node.usable) return ""
         val label = node.label

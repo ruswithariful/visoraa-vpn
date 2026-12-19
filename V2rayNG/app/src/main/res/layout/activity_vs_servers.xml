@@ -109,6 +109,15 @@
                     android:text="@string/vs_servers_loading" />
             </LinearLayout>
 
+            <Button
+                android:id="@+id/btn_vs_servers_retry"
+                style="@style/VsButton.Primary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/vs_retry"
+                android:visibility="gone" />
+
             <LinearLayout
                 android:id="@+id/ll_vs_server_list"
                 android:layout_width="match_parent"

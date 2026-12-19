@@ -43,6 +43,64 @@ object VsProvisioner {
      */
     private const val REV_KEY = "vs_catalog_revision"
 
+    private const val CACHE_KEY = "vs_servers_cache"
+
+    /**
+     * Report VV-10: the last server answer is kept on the device. The Servers tab used to re-fetch on every
+     * open; with the tunnel up those requests go through the VPN and time out, so the screen hung even though
+     * Home had already fetched the very same list.
+     */
+    fun saveCache(raw: String) {
+        if (raw.isEmpty()) return
+        try {
+            MmkvManager.encodeSettings(CACHE_KEY, raw)
+        } catch (ignored: Throwable) {
+            // the cache is an optimisation: never let it break a screen
+        }
+    }
+
+    private fun cachedRaw(): String = try {
+        MmkvManager.decodeSettingsString(CACHE_KEY).orEmpty()
+    } catch (ignored: Throwable) {
+        ""
+    }
+
+    /** True when a list is already stored, i.e. a screen can be drawn without the network. */
+    fun hasCache(): Boolean = cachedRaw().isNotEmpty()
+
+    /** The stored nodes, with no network call. */
+    fun cachedNodes(): List<VsLink.Node> {
+        val raw = cachedRaw()
+        if (raw.isEmpty()) return emptyList()
+        return try {
+            nodesOf(org.json.JSONArray(raw))
+        } catch (ignored: Throwable) {
+            emptyList()
+        }
+    }
+
+    /** Stored nodes paired with the profile that already carries them — that mapping is local too. */
+    fun cachedItems(): List<Pair<VsLink.Node, String>> {
+        val out = ArrayList<Pair<VsLink.Node, String>>()
+        for (node in cachedNodes()) {
+            val guid = configGuidFor(node)
+            if (guid != null) out.add(node to guid)
+        }
+        return out
+    }
+
+    /**
+     * Report VV-10: "Choose a server automatically" from the stored list — no network, so it works while the
+     * tunnel is up. Returns the endpoint it picked, or null when nothing is cached yet.
+     */
+    fun autoSelect(): VsLink.Node? {
+        val nodes = cachedNodes().ifEmpty { lastNodes }
+        val pick = VsLink.preferred(nodes) ?: return null
+        val guid = configGuidFor(pick) ?: return null
+        MmkvManager.setSelectServer(guid)
+        return pick
+    }
+
     /** The nodes of the last successful fetch, so a screen can name a server in its own language. */
     private var lastNodes: List<VsLink.Node> = emptyList()
 
@@ -146,6 +204,7 @@ object VsProvisioner {
             val nodes = nodesOf(answer.arr())
             fetched = nodes.size
             lastNodes = nodes
+            saveCache(answer.raw)
             if (nodes.isEmpty()) {
                 report = "servers answer had no usable node (body ${answer.raw.length} bytes)"
                 VsApi.ui { onDone(NO_SERVERS, 0, 0) }
@@ -154,8 +213,7 @@ object VsProvisioner {
             val added = importMissing(nodes)
             // Report VV-9: prefer an endpoint our own checks could carry traffic through over simply the
             // first row. Everyone else stays in the list, so the user can still switch by hand.
-            val preferred = nodes.firstOrNull { it.simOk } ?: nodes.firstOrNull()
-            val guid = preferred?.let { configGuidFor(it) }
+            val guid = VsLink.preferred(nodes)?.let { configGuidFor(it) }
             report = "nodes=${nodes.size} imported=$added selected=${if (guid == null) "no" else "yes"}"
             VsApi.ui { onDone(if (guid == null) NO_SERVERS else OK, added, nodes.size) }
         }
@@ -199,6 +257,7 @@ object VsProvisioner {
             val nodes = nodesOf(answer.arr())
             fetched = nodes.size
             lastNodes = nodes
+            saveCache(answer.raw)
             if (nodes.isEmpty()) {
                 report = "servers answer had no usable node (body ${answer.raw.length} bytes)"
                 VsApi.ui { onDone(NO_SERVERS, emptyList()) }
