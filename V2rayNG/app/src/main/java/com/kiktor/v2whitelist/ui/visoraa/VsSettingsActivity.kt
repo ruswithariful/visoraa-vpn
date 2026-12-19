@@ -6,15 +6,14 @@ import android.view.View
 import android.widget.TextView
 import com.kiktor.v2whitelist.R
 import com.kiktor.v2whitelist.ui.BaseActivity
-import com.kiktor.v2whitelist.ui.GeekModeActivity
 import com.kiktor.v2whitelist.ui.MainActivity
-import com.kiktor.v2whitelist.ui.SettingsActivity
 
 /**
  * Visoraa VPN — settings, privacy and support.
  *
- * Reuses the app's existing connection settings and diagnostics screens instead of replacing them;
- * everything else (support, policies, version) is one tap from here.
+ * Report VV-3 (2026-12-19) asked for the "Connection settings" and "Diagnostics" rows to be removed
+ * completely, so this screen now only carries support, the policies and the version — the language
+ * switcher is on the home screen, and the QR/scan route to a self-hosted server stays on home too.
  */
 class VsSettingsActivity : BaseActivity() {
 
@@ -23,12 +22,6 @@ class VsSettingsActivity : BaseActivity() {
         setContentView(R.layout.activity_vs_settings)
         VsUi.bindNav(this, VsUi.TAB_ACCOUNT)
 
-        findViewById<View>(R.id.row_vs_set_connection).setOnClickListener {
-            startActivity(Intent(this, SettingsActivity::class.java))
-        }
-        findViewById<View>(R.id.row_vs_set_diagnostics).setOnClickListener {
-            startActivity(Intent(this, GeekModeActivity::class.java))
-        }
         findViewById<View>(R.id.row_vs_set_support).setOnClickListener { VsSupport.open(this) }
         findViewById<View>(R.id.row_vs_set_telegram).setOnClickListener {
             VsUi.openUrl(this, VsSupport.TELEGRAM_SUPPORT)

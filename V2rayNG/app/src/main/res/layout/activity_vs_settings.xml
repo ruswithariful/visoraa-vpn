@@ -41,73 +41,9 @@
             android:paddingEnd="16dp"
             android:paddingBottom="16dp">
 
-            <LinearLayout
-                android:id="@+id/row_vs_set_connection"
-                style="@style/VsCard"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
+            
 
-                <ImageView
-                    android:layout_width="22dp"
-                    android:layout_height="22dp"
-                    android:src="@drawable/ic_vs_gear"
-                    android:contentDescription="@null" />
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:orientation="vertical">
-
-                    <TextView
-                        style="@style/VsText.Section"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/vs_settings_connection" />
-
-                    <TextView
-                        style="@style/VsText.Caption"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/vs_settings_connection_sub" />
-                </LinearLayout>
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/row_vs_set_diagnostics"
-                style="@style/VsCard"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
-
-                <ImageView
-                    android:layout_width="22dp"
-                    android:layout_height="22dp"
-                    android:src="@drawable/ic_vs_doc"
-                    android:contentDescription="@null" />
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:orientation="vertical">
-
-                    <TextView
-                        style="@style/VsText.Section"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/vs_settings_diagnostics" />
-
-                    <TextView
-                        style="@style/VsText.Caption"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/vs_settings_diagnostics_sub" />
-                </LinearLayout>
-            </LinearLayout>
+            
 
             <LinearLayout
                 android:id="@+id/row_vs_set_support"

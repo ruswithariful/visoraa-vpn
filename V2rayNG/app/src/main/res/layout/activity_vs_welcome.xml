@@ -125,6 +125,16 @@
         </LinearLayout>
 
         <TextView
+            android:id="@+id/tv_vs_welcome_notice"
+            style="@style/VsText.Caption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/vs_input"
+            android:padding="10dp"
+            android:text="@string/vs_ru_notice" />
+
+        <TextView
             android:id="@+id/tv_vs_welcome_status"
             style="@style/VsText.Body"
             android:layout_width="match_parent"
@@ -163,7 +173,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="18dp"
-            android:text="@string/vs_cta_start_week" />
+            android:text="@string/vs_open_app" />
 
         <Button
             android:id="@+id/btn_vs_check"

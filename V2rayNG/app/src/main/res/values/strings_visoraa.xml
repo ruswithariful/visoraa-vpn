@@ -125,4 +125,7 @@
     <string name="vs_tg_retry">Try Telegram again</string>
     <string name="vs_servers_count">%1$d countries available — one is picked automatically.</string>
     <string name="vs_server_shared">free / shared server</string>
+    <string name="vs_open_app">Open the app</string>
+    <string name="vs_ru_notice">If you are in Russia, turn the VPN on first to pay — Telegram does not work on Russian networks. Below you can scan a QR code to add your own server or a custom VPN.</string>
+    <string name="vs_link_code_toast">Code %1$s — send it to the bot: %2$s</string>
 </resources>

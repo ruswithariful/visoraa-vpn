@@ -118,4 +118,7 @@
     <string name="vs_tg_retry">Попробовать Telegram снова</string>
     <string name="vs_servers_count">Доступно стран: %1$d — сервер выбирается автоматически.</string>
     <string name="vs_server_shared">бесплатный общий сервер</string>
+    <string name="vs_open_app">Открыть приложение</string>
+    <string name="vs_ru_notice">Если вы в России, сначала включите VPN, чтобы оплатить — Telegram не работает в российских сетях. Ниже можно отсканировать QR-код, чтобы добавить свой сервер или свой VPN.</string>
+    <string name="vs_link_code_toast">Код %1$s — отправьте его боту: %2$s</string>
 </resources>

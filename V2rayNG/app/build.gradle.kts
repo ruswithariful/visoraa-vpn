@@ -5,6 +5,10 @@ plugins {
 }
 
 fun getVersionName(project: Project): String {
+    // VISORAA: gradle.properties carries the version we ship, so a build never depends on which tag
+    // happens to be nearest to the commit.
+    val own = (project.findProperty("visoraaVersion") as? String)?.removePrefix("v")
+    if (!own.isNullOrEmpty()) return own
     val override = (project.findProperty("VERSION_NAME") as? String)?.removePrefix("v")
         ?: (project.findProperty("versionName") as? String)?.removePrefix("v")
     if (!override.isNullOrEmpty()) return override

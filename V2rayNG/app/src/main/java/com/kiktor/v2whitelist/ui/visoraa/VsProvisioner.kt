@@ -234,6 +234,12 @@ object VsProvisioner {
                 } catch (ignored: Throwable) {
                     // the parsed config is what the connect flow reads
                 }
+                try {
+                    // the host app shows its favourite group as "★ Top servers" — our own servers belong there
+                    MmkvManager.addVipServer(guid)
+                } catch (ignored: Throwable) {
+                    // a bonus section, never a requirement for connecting
+                }
             }
         }
         for (node in nodes) {

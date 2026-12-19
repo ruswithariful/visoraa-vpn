@@ -124,4 +124,7 @@
     <string name="vs_storage_degraded">Hinweis: Der sichere Speicher war nicht verfügbar, es wird eine Ersatzablage genutzt.</string>
     <string name="vs_servers_count">%1$d Länder verfügbar — die Auswahl erfolgt automatisch.</string>
     <string name="vs_server_shared">kostenloser / geteilter Server</string>
+    <string name="vs_open_app">App öffnen</string>
+    <string name="vs_ru_notice">Wenn Sie in Russland sind, schalten Sie zuerst das VPN ein, um zu bezahlen — Telegram funktioniert in russischen Netzen nicht. Unten können Sie einen QR-Code scannen, um einen eigenen Server oder ein eigenes VPN hinzuzufügen.</string>
+    <string name="vs_link_code_toast">Code %1$s — senden Sie ihn an den Bot: %2$s</string>
 </resources>

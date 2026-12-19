@@ -1,6 +1,7 @@
 package com.kiktor.v2whitelist.ui.visoraa
 
 import android.app.Activity
+import android.view.View
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import com.kiktor.v2whitelist.BuildConfig
@@ -43,6 +44,8 @@ object VsHome {
             it.setTextColor(ContextCompat.getColor(activity, if (active) R.color.vs_text else R.color.vs_text_dim))
         }
 
+        bindChrome(activity, active)
+
         val plan = activity.findViewById<TextView>(R.id.tv_vs_home_plan)
         plan?.let {
             val described = VsSubscription.describe(info.plan)
@@ -54,6 +57,36 @@ object VsHome {
                 else -> activity.getString(R.string.vs_subscription_inactive)
             }
         }
+    }
+
+    /**
+     * The home screen's own chrome (report VV-3): the language switcher on top, the payment option
+     * while no subscription is active, and the notice that explains why Telegram has to be reached
+     * through a VPN from a Russian network. The QR/scan buttons of the host screen stay right below it.
+     */
+    private fun bindChrome(activity: Activity, active: Boolean) {
+        for ((viewId, tag) in listOf(
+            R.id.btn_vs_home_lang_en to VsLocale.EN,
+            R.id.btn_vs_home_lang_ru to VsLocale.RU,
+            R.id.btn_vs_home_lang_de to VsLocale.DE
+        )) {
+            activity.findViewById<TextView>(viewId)?.let { view ->
+                val current = VsLocale.current()
+                val on = current == tag || (current.isEmpty() && tag == VsLocale.EN)
+                view.setTextColor(ContextCompat.getColor(activity, if (on) R.color.vs_cyan else R.color.vs_text_dim))
+                view.alpha = if (on) 1f else 0.7f
+                view.setOnClickListener {
+                    if (VsLocale.current() == tag) return@setOnClickListener
+                    VsLocale.set(activity, tag)
+                    activity.recreate()
+                }
+            }
+        }
+        val activate = activity.findViewById<View>(R.id.btn_vs_home_activate)
+        activate?.visibility = if (active) View.GONE else View.VISIBLE
+        activate?.setOnClickListener { VsPurchase.start(activity) }
+        activity.findViewById<View>(R.id.tv_vs_home_notice)?.visibility =
+            if (active) View.GONE else View.VISIBLE
     }
 
     /**
