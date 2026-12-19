@@ -100,4 +100,20 @@
     <string name="vs_still_unpaid">Активной подписки пока нет (статус: %1$s).</string>
     <string name="vs_detail_label">Подробности: %1$s</string>
     <string name="vs_storage_degraded">Внимание: защищённое хранилище недоступно, используется резервное.</string>
+
+    <!-- Первый экран: предложение, одно действие, язык, заблокированная сеть (2026-12-19) -->
+    <string name="vs_offer_title">Два тарифа — одно устройство</string>
+    <string name="vs_plan_week_line">7 дней — 7 ₽</string>
+    <string name="vs_plan_month_line">30 дней — 100 ₽</string>
+    <string name="vs_offer_footnote">Тарифы покупаются отдельно — автопродления нет.</string>
+    <string name="vs_cta_start_week">Начать 7 дней Premium — 7 ₽</string>
+    <string name="vs_already_paid">Я уже оплатил — проверить подписку</string>
+    <string name="vs_retry">Повторить</string>
+    <string name="vs_preparing">Готовим это устройство…</string>
+    <string name="vs_language">Язык</string>
+    <string name="vs_tg_opening">Открываем Telegram…</string>
+    <string name="vs_tg_blocked_title">Telegram заблокирован в этой сети</string>
+    <string name="vs_tg_blocked_body">Telegram недоступен с этого подключения. Смените сеть (мобильный интернет ↔ Wi-Fi), подключитесь через другой VPN или используйте альтернативный способ оплаты ниже.</string>
+    <string name="vs_tg_payment_options">Способы оплаты</string>
+    <string name="vs_tg_retry">Попробовать Telegram снова</string>
 </resources>

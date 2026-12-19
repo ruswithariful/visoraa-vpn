@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Visoraa VPN — welcome / registration (design reference screen 1-2). -->
+<!-- Visoraa VPN — first screen: the offer, the price and one action (design reference screen 1-2). -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -13,108 +13,115 @@
         android:gravity="center_horizontal"
         android:padding="24dp">
 
+        <!-- top bar: the app on the left, the language the user reads on the right -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/app_name"
+                android:textColor="@color/vs_text"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btn_vs_lang_en"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/vs_pill"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp"
+                android:text="EN"
+                android:textColor="@color/vs_text" />
+
+            <TextView
+                android:id="@+id/btn_vs_lang_ru"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/vs_pill"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp"
+                android:text="Рус"
+                android:textColor="@color/vs_text" />
+
+            <TextView
+                android:id="@+id/btn_vs_lang_de"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/vs_pill"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp"
+                android:text="Deutsch"
+                android:textColor="@color/vs_text" />
+        </LinearLayout>
+
         <ImageView
-            android:layout_width="96dp"
-            android:layout_height="96dp"
-            android:layout_marginTop="28dp"
+            android:layout_width="92dp"
+            android:layout_height="92dp"
+            android:layout_marginTop="18dp"
             android:src="@drawable/ic_vs_logo"
             android:contentDescription="@string/app_name" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="@string/app_name"
-            android:textColor="@color/vs_text"
-            android:textSize="26sp"
-            android:textStyle="bold" />
 
         <TextView
             style="@style/VsText.Body"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="6dp"
+            android:gravity="center"
             android:text="@string/vs_tagline" />
 
+        <!-- the offer: both plans are visible, the 7-day one is the action -->
         <LinearLayout
             style="@style/VsCard"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="28dp"
+            android:layout_marginTop="20dp"
             android:orientation="vertical">
 
             <TextView
                 style="@style/VsText.Section"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/vs_welcome_title" />
+                android:text="@string/vs_offer_title" />
 
             <TextView
-                style="@style/VsText.Body"
+                android:id="@+id/tv_vs_plan_week"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="@string/vs_welcome_body" />
+                android:layout_marginTop="12dp"
+                android:text="@string/vs_plan_week_line"
+                android:textColor="@color/vs_primary"
+                android:textSize="18sp"
+                android:textStyle="bold" />
 
-            <LinearLayout
+            <TextView
+                android:id="@+id/tv_vs_plan_month"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:orientation="horizontal">
+                android:layout_marginTop="6dp"
+                android:text="@string/vs_plan_month_line"
+                android:textColor="@color/vs_text"
+                android:textSize="16sp" />
 
-                <ImageView
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
-                    android:src="@drawable/ic_vs_check"
-                    android:contentDescription="@null" />
-
-                <TextView
-                    style="@style/VsText.Body"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="10dp"
-                    android:text="@string/vs_welcome_point_one" />
-            </LinearLayout>
-
-            <LinearLayout
+            <TextView
+                style="@style/VsText.Caption"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:orientation="horizontal">
-
-                <ImageView
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
-                    android:src="@drawable/ic_vs_check"
-                    android:contentDescription="@null" />
-
-                <TextView
-                    style="@style/VsText.Body"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="10dp"
-                    android:text="@string/vs_welcome_point_two" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:orientation="horizontal">
-
-                <ImageView
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
-                    android:src="@drawable/ic_vs_check"
-                    android:contentDescription="@null" />
-
-                <TextView
-                    style="@style/VsText.Body"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="10dp"
-                    android:text="@string/vs_welcome_point_three" />
-            </LinearLayout>
+                android:layout_marginTop="10dp"
+                android:text="@string/vs_offer_footnote" />
         </LinearLayout>
 
         <TextView
@@ -122,7 +129,7 @@
             style="@style/VsText.Body"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="16dp"
             android:gravity="center"
             android:textColor="@color/vs_text_dim" />
 
@@ -131,7 +138,7 @@
             style="@style/VsText.Title"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
+            android:layout_marginTop="10dp"
             android:gravity="center"
             android:letterSpacing="0.22"
             android:textColor="@color/vs_cyan"
@@ -149,30 +156,66 @@
             android:textIsSelectable="true"
             android:visibility="gone" />
 
+        <!-- one action: start the 7-day plan through Telegram -->
+        <Button
+            android:id="@+id/btn_vs_telegram"
+            style="@style/VsButton.Primary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="@string/vs_cta_start_week" />
+
         <Button
             android:id="@+id/btn_vs_check"
             style="@style/VsButton.Ghost"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:visibility="gone"
-            android:text="@string/vs_check_again" />
+            android:text="@string/vs_already_paid" />
 
         <Button
-            android:id="@+id/btn_vs_continue"
-            style="@style/VsButton.Primary"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="@string/vs_continue" />
-
-        <Button
-            android:id="@+id/btn_vs_telegram"
+            android:id="@+id/btn_vs_retry"
             style="@style/VsButton.Ghost"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:text="@string/vs_sign_in_telegram" />
+            android:text="@string/vs_retry"
+            android:visibility="gone" />
+
+        <LinearLayout
+            style="@style/VsCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/VsText.Body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/vs_welcome_body" />
+
+            <TextView
+                style="@style/VsText.Body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/vs_welcome_point_one" />
+
+            <TextView
+                style="@style/VsText.Body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/vs_welcome_point_two" />
+
+            <TextView
+                style="@style/VsText.Body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/vs_welcome_point_three" />
+        </LinearLayout>
 
         <TextView
             style="@style/VsText.Caption"

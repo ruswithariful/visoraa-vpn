@@ -83,7 +83,11 @@ abstract class BaseActivity : AppCompatActivity() {
      * @param newBase the original base context to wrap
      */
     override fun attachBaseContext(newBase: Context?) {
-        super.attachBaseContext(MyContextWrapper.wrap(newBase ?: return, SettingsManager.getLocale()))
+        // The app's own language first, then the stored application locale (VISORAA-UI: the first
+        // screen has an EN / RU / DE switcher, and it has to take effect on every screen at once).
+        super.attachBaseContext(com.kiktor.v2whitelist.ui.visoraa.VsLocale.wrap(
+            MyContextWrapper.wrap(newBase ?: return, SettingsManager.getLocale())
+        ))
     }
 
     /**

@@ -64,9 +64,11 @@ class VsServersActivity : BaseActivity() {
 
         VsProvisioner.load(this) { result, items ->
             progress.visibility = View.GONE
+            val why = getString(R.string.vs_detail_label, VsProvisioner.lastReport())
+            status.setOnClickListener { load() }
             when (result) {
                 VsProvisioner.OK -> if (items.isEmpty()) {
-                    status.text = getString(R.string.vs_servers_empty)
+                    status.text = getString(R.string.vs_servers_empty) + "\n" + why
                 } else {
                     status.text = getString(R.string.vs_servers_hint)
                     render(list, items)
@@ -75,8 +77,8 @@ class VsServersActivity : BaseActivity() {
                     status.visibility = View.GONE
                     needSub.visibility = View.VISIBLE
                 }
-                VsProvisioner.NO_SERVERS -> status.text = getString(R.string.vs_servers_empty)
-                else -> status.text = getString(R.string.vs_servers_offline)
+                VsProvisioner.NO_SERVERS -> status.text = getString(R.string.vs_servers_empty) + "\n" + why
+                else -> status.text = getString(R.string.vs_servers_offline) + "\n" + why
             }
         }
     }

@@ -17,6 +17,9 @@ import com.kiktor.v2whitelist.ui.Entitlement
  */
 object VsHome {
 
+    /** The selection the home screen has already been reloaded for, so the reload happens once. */
+    private var lastSelected = ""
+
     /** Fills the subscription card on the home screen from the cached snapshot. */
     fun fillCards(activity: Activity, entitled: Boolean) {
         val info = VsSession.cached()
@@ -92,7 +95,18 @@ object VsHome {
         VsProvisioner.provision(activity) { result, _, _ ->
             val server = activity.findViewById<TextView>(R.id.tv_server_name)
             when (result) {
-                VsProvisioner.OK -> showCurrentServer(activity)
+                VsProvisioner.OK -> {
+                    showCurrentServer(activity)
+                    // The host home screen loaded its server list before these servers existed. Without
+                    // this reload the Connect button works off the selection but the list looks empty,
+                    // which is what the 2026-12-19 report showed. Reloading once per new selection is
+                    // enough, so this cannot loop.
+                    val guid = VsProvisioner.selectedGuid().orEmpty()
+                    if (guid.isNotEmpty() && guid != lastSelected) {
+                        lastSelected = guid
+                        (activity as? com.kiktor.v2whitelist.ui.MainActivity)?.recreate()
+                    }
+                }
                 VsProvisioner.NO_SUBSCRIPTION ->
                     server?.text = activity.getString(R.string.vs_servers_need_subscription)
                 else -> server?.text = activity.getString(R.string.vs_servers_offline)

@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Visoraa VPN — deutsche Texte. Fehlende Schlüssel nutzen automatisch die englische Fassung. -->
+<resources>
+    <!-- Erster Bildschirm / Registrierung -->
+    <string name="vs_tagline">Sicher. Schnell. Zuverlässig.</string>
+    <string name="vs_welcome_title">Willkommen bei Visoraa VPN</string>
+    <string name="vs_welcome_body">Ein Tippen zum Verbinden, kein Konto-Formular: Dieses Gerät registriert sich selbst und behält sein eigenes Abo.</string>
+    <string name="vs_welcome_point_one">7 Tage — 7 ₽ oder 30 Tage — 100 ₽</string>
+    <string name="vs_welcome_point_two">Funktioniert im Mobilfunknetz und im WLAN</string>
+    <string name="vs_welcome_point_three">Android 8.0 und neuer</string>
+    <string name="vs_continue">Weiter</string>
+    <string name="vs_sign_in_telegram">Mit Telegram anmelden</string>
+    <string name="vs_registering">Dieses Gerät wird registriert…</string>
+    <string name="vs_register_ok">Gerät registriert</string>
+    <string name="vs_signed_in">Angemeldet — Sie können fortfahren</string>
+    <string name="vs_error_offline">Keine Verbindung zum Server. Prüfen Sie das Internet und versuchen Sie es erneut.</string>
+    <string name="vs_error_device">Dieses Gerät konnte nicht registriert werden. Bitte erneut versuchen.</string>
+    <string name="vs_offer_title">Zwei Tarife — ein Gerät</string>
+    <string name="vs_plan_week_line">7 Tage — 7 ₽</string>
+    <string name="vs_plan_month_line">30 Tage — 100 ₽</string>
+    <string name="vs_offer_footnote">Beide Tarife werden einzeln gekauft — keine automatische Verlängerung.</string>
+    <string name="vs_cta_start_week">7 Tage Premium starten — 7 ₽</string>
+    <string name="vs_already_paid">Ich habe schon bezahlt — Abo prüfen</string>
+    <string name="vs_retry">Erneut versuchen</string>
+    <string name="vs_preparing">Dieses Gerät wird vorbereitet…</string>
+    <string name="vs_language">Sprache</string>
+    <string name="vs_tg_opening">Telegram wird geöffnet…</string>
+    <string name="vs_tg_blocked_title">Telegram ist in diesem Netz gesperrt</string>
+    <string name="vs_tg_blocked_body">Telegram ist über diese Verbindung nicht erreichbar. Wechseln Sie das Netz (Mobilfunk ↔ WLAN), verbinden Sie sich über ein anderes VPN oder nutzen Sie die alternative Zahlungsmöglichkeit unten.</string>
+    <string name="vs_tg_payment_options">Zahlungsmöglichkeiten</string>
+    <string name="vs_tg_retry">Telegram erneut versuchen</string>
+
+    <!-- Tarife / Abo -->
+    <string name="vs_plans_title">Tarif wählen</string>
+    <string name="vs_plans_subtitle">Ein Abo — ein aktives Gerät.</string>
+    <string name="vs_plan_week">7 Tage</string>
+    <string name="vs_plan_month">30 Tage</string>
+    <string name="vs_plan_week_desc">Eine Woche Zugang auf einem Gerät.</string>
+    <string name="vs_plan_month_desc">Ein Monat Zugang auf einem Gerät.</string>
+    <string name="vs_price_week">7 ₽</string>
+    <string name="vs_price_month">100 ₽</string>
+    <string name="vs_plan_selected">Ausgewählt</string>
+    <string name="vs_plan_select">Auswählen</string>
+    <string name="vs_plans_note">Beide Tarife können als erster Kauf gewählt werden. Ein Tarif läuft für seine eigene Dauer; nichts verlängert sich automatisch.</string>
+    <string name="vs_pay_now">Jetzt bezahlen</string>
+    <string name="vs_payment_unavailable">Zahlung noch nicht verfügbar</string>
+    <string name="vs_payment_unavailable_body">Die Zahlungsabwicklung wird gerade finalisiert. Ihre Bestellung ist reserviert und der Betreiber meldet sich in Telegram — in der App wird kein Geld abgebucht.</string>
+    <string name="vs_secure_payment">Zahlung und Support laufen über Telegram.</string>
+    <string name="vs_order_created">Bestellung %1$s — %2$s</string>
+    <string name="vs_order_amount">Zu zahlen: %1$s ₽</string>
+    <string name="vs_order_failed">Die Bestellung konnte nicht erstellt werden. Bitte erneut versuchen.</string>
+    <string name="vs_order_sending">Bestellung wird erstellt…</string>
+
+    <!-- Zahlungsstatus -->
+    <string name="vs_payment_status_title">Zahlungsstatus</string>
+    <string name="vs_status_order">Bestellung</string>
+    <string name="vs_status_state">Status</string>
+    <string name="vs_status_pending">Warten auf Bestätigung</string>
+    <string name="vs_status_paid">Bestätigt — Abo aktiv</string>
+    <string name="vs_status_cancelled">Storniert</string>
+    <string name="vs_check_status">Status prüfen</string>
+    <string name="vs_back_to_plans">Zurück zu den Tarifen</string>
+    <string name="vs_open_home">Zur App</string>
+    <string name="vs_no_order">Noch keine Bestellung.</string>
+
+    <!-- Server -->
+    <string name="vs_servers_title">Server</string>
+    <string name="vs_servers_hint">Visoraa wählt selbst einen funktionierenden Server. Sie können auch einen auswählen.</string>
+    <string name="vs_servers_need_subscription">Ein Abo ist erforderlich</string>
+    <string name="vs_servers_need_subscription_body">Server werden nur an Geräte mit aktivem Abo ausgegeben. Wählen Sie einen Tarif, um Liste und Verbindung freizuschalten.</string>
+    <string name="vs_servers_empty">Derzeit ist kein Server verfügbar. Bitte gleich erneut versuchen.</string>
+    <string name="vs_servers_offline">Server nicht erreichbar. Prüfen Sie die Internetverbindung.</string>
+    <string name="vs_servers_loading">Server werden geladen…</string>
+    <string name="vs_servers_auto">Server automatisch wählen</string>
+    <string name="vs_server_selected">Ausgewählt</string>
+    <string name="vs_server_tap">Zum Verwenden tippen</string>
+    <string name="vs_servers_one_device">Ein aktives Gerät pro Abo — die Liste gilt nur für dieses Telefon.</string>
+    <string name="vs_go_to_plans">Tarif wählen</string>
+
+    <!-- Konto -->
+    <string name="vs_account_title">Konto</string>
+    <string name="vs_subscription_active">Abo aktiv</string>
+    <string name="vs_subscription_inactive">Kein aktives Abo</string>
+    <string name="vs_days_left">%1$d Tage übrig</string>
+    <string name="vs_day_left">1 Tag übrig</string>
+    <string name="vs_plan_expires">%1$s • Läuft ab: %2$s</string>
+    <string name="vs_device_id">Gerät</string>
+    <string name="vs_pay_extend">Abo bezahlen / verlängern</string>
+    <string name="vs_support">Support</string>
+    <string name="vs_support_telegram">Telegram-Support</string>
+    <string name="vs_app_version">App-Version %1$s</string>
+    <string name="vs_privacy_policy">Datenschutzerklärung</string>
+    <string name="vs_terms">Nutzungsbedingungen</string>
+    <string name="vs_settings">Einstellungen</string>
+
+    <!-- Einstellungen -->
+    <string name="vs_settings_title">Einstellungen</string>
+    <string name="vs_settings_connection">Verbindungseinstellungen</string>
+    <string name="vs_settings_connection_sub">Routing, DNS, Regeln pro App</string>
+    <string name="vs_settings_diagnostics">Diagnose</string>
+    <string name="vs_settings_diagnostics_sub">Protokolle und Fehlersuche</string>
+    <string name="vs_settings_privacy_sub">Was die App speichert und was nie gesendet wird</string>
+    <string name="vs_settings_terms_sub">Die Regeln des Dienstes</string>
+    <string name="vs_settings_support_sub">Schreiben Sie dem Betreiber — die Antwort kommt hier an</string>
+
+    <!-- Support-Chat -->
+    <string name="vs_support_title">Support</string>
+    <string name="vs_support_hint">Beschreiben Sie das Problem — der Betreiber antwortet hier. Dasselbe Gespräch läuft in Telegram weiter.</string>
+    <string name="vs_support_send">Senden</string>
+    <string name="vs_support_sending">Wird gesendet…</string>
+    <string name="vs_support_failed">Keine Verbindung — bitte Telegram verwenden.</string>
+
+    <!-- Telegram-Verknüpfung + Diagnose auf dem Bildschirm -->
+    <string name="vs_linking">Verknüpfungscode wird beim Server angefragt…</string>
+    <string name="vs_link_code_label">Senden Sie diesen Code im Bot an Telegram:</string>
+    <string name="vs_link_hint">Im Bot: /start %1$s — dann hier „Abo prüfen“ drücken.</string>
+    <string name="vs_link_failed">Die Telegram-Anmeldung konnte nicht gestartet werden</string>
+    <string name="vs_linked">Telegram ist mit diesem Gerät verknüpft</string>
+    <string name="vs_check_again">Abo prüfen</string>
+    <string name="vs_checking">Abo wird geprüft…</string>
+    <string name="vs_paid_found">Abo aktiv — VPN wird geöffnet.</string>
+    <string name="vs_still_unpaid">Noch kein aktives Abo (Status: %1$s).</string>
+    <string name="vs_detail_label">Details: %1$s</string>
+    <string name="vs_storage_degraded">Hinweis: Der sichere Speicher war nicht verfügbar, es wird eine Ersatzablage genutzt.</string>
+</resources>

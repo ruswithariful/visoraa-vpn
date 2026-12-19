@@ -352,6 +352,19 @@
         <activity
             android:name=".ui.PaymentActivity"
             android:exported="false" />
-</application>
+    </application>
+
+    <!-- Telegram (tg://) has to be resolvable so "Sign in with Telegram" can fall back to the
+         browser instead of failing silently on a network where Telegram is blocked. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="tg" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" />
+        </intent>
+    </queries>
 
 </manifest>

@@ -1,5 +1,6 @@
 package com.kiktor.v2whitelist.ui.visoraa
 
+import android.app.AlertDialog
 import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
@@ -14,23 +15,25 @@ import com.kiktor.v2whitelist.ui.MainActivity
 import org.json.JSONObject
 
 /**
- * Visoraa VPN — welcome / registration.
+ * Visoraa VPN — the first screen: the offer, the price and one action.
  *
- * Registration is the device registration our backend already knows: the phone asks for a token, keeps
- * it in the session storage and the subscription state comes back with it. Telegram sign-in binds that
- * device to the owner's Telegram account, which is where a payment may have already happened.
+ * There is no "Continue" button and no account form: the device registers itself the moment the
+ * screen opens, and the single button starts the 7-day plan through the Telegram bot. Report VV-2
+ * (2026-12-19) asked for exactly that — one prominent action, both prices visible, a language
+ * switcher on top, and an honest message instead of a dead button on a network where Telegram is
+ * blocked.
  *
- * Every step is bounded and reports itself: a timeout, a failed call or a storage error ends up as text
- * on this screen (never an endless "Registering…"), and the same text goes to logcat under TAG.
+ * Every step is bounded and reports itself: a timeout, a failed call or a blocked network ends up as
+ * text on this screen (never an endless "Registering…"), and the same text goes to logcat as TAG.
  */
 class VsWelcomeActivity : BaseActivity() {
 
     private lateinit var statusView: TextView
     private lateinit var detailView: TextView
     private lateinit var codeView: TextView
-    private lateinit var continueButton: Button
-    private lateinit var telegramButton: Button
+    private lateinit var ctaButton: Button
     private lateinit var checkButton: Button
+    private lateinit var retryButton: Button
 
     private val main = Handler(Looper.getMainLooper())
     private var busy = false
@@ -45,23 +48,32 @@ class VsWelcomeActivity : BaseActivity() {
         statusView = findViewById(R.id.tv_vs_welcome_status)
         detailView = findViewById(R.id.tv_vs_welcome_detail)
         codeView = findViewById(R.id.tv_vs_welcome_code)
-        continueButton = findViewById(R.id.btn_vs_continue)
-        telegramButton = findViewById(R.id.btn_vs_telegram)
+        ctaButton = findViewById(R.id.btn_vs_telegram)
         checkButton = findViewById(R.id.btn_vs_check)
+        retryButton = findViewById(R.id.btn_vs_retry)
 
         findViewById<TextView>(R.id.tv_vs_welcome_version).text = VsHome.versionLabel(this)
 
-        continueButton.setOnClickListener { register() }
-        telegramButton.setOnClickListener { linkTelegram() }
+        ctaButton.setOnClickListener { startPurchase() }
         checkButton.setOnClickListener { checkStatus(manual = true) }
+        retryButton.setOnClickListener { register() }
 
-        if (VsSession.signedIn()) {
-            setStatus(getString(R.string.vs_signed_in))
-            if (VsSession.linked()) setDetail(getString(R.string.vs_linked))
-        }
+        bindLanguage(R.id.btn_vs_lang_en, VsLocale.EN)
+        bindLanguage(R.id.btn_vs_lang_ru, VsLocale.RU)
+        bindLanguage(R.id.btn_vs_lang_de, VsLocale.DE)
+        paintLanguage()
+
         if (VsSession.storageDegraded()) {
             setDetail(getString(R.string.vs_storage_degraded) + " (" + VsSession.storageError() + ")")
         }
+        // no button for this: the phone states who it is as soon as the screen is up
+        register()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // A payment confirmed in the bot must unlock this screen without a restart.
+        if (!busy && VsSession.signedIn()) checkStatus(manual = false)
     }
 
     override fun onDestroy() {
@@ -69,7 +81,7 @@ class VsWelcomeActivity : BaseActivity() {
         super.onDestroy()
     }
 
-    //region small view helpers
+    //region view helpers
     private fun setStatus(text: String) {
         statusView.text = text
         Log.i(TAG, "status: $text")
@@ -88,18 +100,20 @@ class VsWelcomeActivity : BaseActivity() {
 
     private fun setBusy(value: Boolean) {
         busy = value
-        continueButton.isEnabled = !value
-        telegramButton.isEnabled = !value
-        continueButton.alpha = if (value) 0.65f else 1f
-        telegramButton.alpha = if (value) 0.65f else 1f
+        ctaButton.isEnabled = !value
+        checkButton.isEnabled = !value
+        retryButton.isEnabled = !value
+        val alpha = if (value) 0.65f else 1f
+        ctaButton.alpha = alpha
+        checkButton.alpha = alpha
     }
 
     /** Shows why a step stopped: the exception, or the server's own answer. */
     private fun fail(step: String, thrown: Throwable?, code: Int, raw: String) {
         setStatus(getString(R.string.vs_error_device))
         setDetail(getString(R.string.vs_detail_label, VsFailure.line(step, code, raw, thrown)))
+        retryButton.visibility = View.VISIBLE
     }
-    //endregion
 
     private fun deviceIdOrFail(): String {
         val deviceId = VsSession.deviceId(this)
@@ -108,19 +122,48 @@ class VsWelcomeActivity : BaseActivity() {
         }
         return deviceId
     }
+    //endregion
 
-    /** Plain registration: token in, then straight to Home or to the plans screen. */
+    //region language
+    private fun bindLanguage(viewId: Int, tag: String) {
+        findViewById<TextView>(viewId).setOnClickListener {
+            if (VsLocale.current() == tag) return@setOnClickListener
+            VsLocale.set(this, tag)
+            recreate()
+        }
+    }
+
+    /** The active language is bright, the others stay dimmed. */
+    private fun paintLanguage() {
+        val current = VsLocale.current()
+        for ((viewId, tag) in listOf(
+            R.id.btn_vs_lang_en to VsLocale.EN,
+            R.id.btn_vs_lang_ru to VsLocale.RU,
+            R.id.btn_vs_lang_de to VsLocale.DE
+        )) {
+            val view = findViewById<TextView>(viewId)
+            val active = current == tag || (current.isEmpty() && tag == VsLocale.EN)
+            view.setTextColor(
+                getColor(if (active) R.color.vs_cyan else R.color.vs_text_dim)
+            )
+            view.alpha = if (active) 1f else 0.7f
+        }
+    }
+    //endregion
+
+    /** Device registration: the screen's own first step, and the retry behind the error text. */
     private fun register() {
         if (busy) return
         val deviceId = deviceIdOrFail()
         if (deviceId.isEmpty()) {
             setStatus(getString(R.string.vs_error_device))
+            retryButton.visibility = View.VISIBLE
             return
         }
         setBusy(true)
-        setCode("")
-        setStatus(getString(R.string.vs_registering))
+        setStatus(getString(R.string.vs_preparing))
         setDetail("")
+        retryButton.visibility = View.GONE
 
         VsApi.background {
             var token = ""
@@ -129,7 +172,7 @@ class VsWelcomeActivity : BaseActivity() {
             var thrown: Throwable? = null
             var status = ""
             var paidUntil = ""
-            var linked = false
+            var plan = ""
             try {
                 val answer = VsApi.register(deviceId, android.os.Build.MODEL)
                 code = answer.code
@@ -138,7 +181,7 @@ class VsWelcomeActivity : BaseActivity() {
                 token = json?.optString("token").orEmpty()
                 status = json?.optString("status").orEmpty()
                 paidUntil = json?.optString("paid_until").orEmpty()
-                linked = json?.optBoolean("linked") ?: json?.optBoolean("telegram_linked") ?: false
+                plan = json?.optString("plan").orEmpty()
             } catch (t: Throwable) {
                 thrown = t
             }
@@ -148,25 +191,28 @@ class VsWelcomeActivity : BaseActivity() {
                     fail("register", thrown, code, raw)
                     return@ui
                 }
-                VsSession.save(token, status, paidUntil)
-                VsSession.saveStatus(status, paidUntil, linked = linked)
-                setStatus(getString(R.string.vs_register_ok))
-                setDetail(VsFailure.line("register", code, raw, null))
+                VsSession.save(token, status, paidUntil, plan)
                 if (VsSubscription.info(status, paidUntil).active) {
+                    setStatus(getString(R.string.vs_paid_found))
                     openHome()
                 } else {
-                    startActivity(Intent(this, VsPlansActivity::class.java))
+                    setStatus(getString(R.string.vs_register_ok))
                 }
             }
         }
     }
 
-    /** Telegram sign-in: ask the server for a binding code, hand it to the bot, then watch for payment. */
-    private fun linkTelegram() {
+    /**
+     * The single action: bind this phone to the Telegram account and open the bot so the plan can be
+     * paid. On a network where Telegram is unreachable the user gets the blocked-network dialog with
+     * the alternative payment path instead of a button that appears to do nothing.
+     */
+    private fun startPurchase() {
         if (busy) return
         val deviceId = deviceIdOrFail()
         if (deviceId.isEmpty()) {
             setStatus(getString(R.string.vs_error_device))
+            retryButton.visibility = View.VISIBLE
             return
         }
         setBusy(true)
@@ -183,6 +229,8 @@ class VsWelcomeActivity : BaseActivity() {
             var linkedAlready = false
             var status = ""
             var paidUntil = ""
+            var plan = ""
+            var telegramUp = false
             try {
                 val registered = VsApi.register(deviceId, android.os.Build.MODEL)
                 code = registered.code
@@ -191,6 +239,7 @@ class VsWelcomeActivity : BaseActivity() {
                 token = regJson?.optString("token").orEmpty()
                 status = regJson?.optString("status").orEmpty()
                 paidUntil = regJson?.optString("paid_until").orEmpty()
+                plan = regJson?.optString("plan").orEmpty()
                 if (token.isEmpty()) {
                     throw IllegalStateException(VsFailure.summary(code, raw))
                 }
@@ -204,38 +253,61 @@ class VsWelcomeActivity : BaseActivity() {
                 linkedAlready = json.optBoolean("linked")
                 val fresh = json.optString("code").orEmpty()
                 url = json.optString("url").orEmpty()
-                if (!linkedAlready && (fresh.isEmpty() || url.isEmpty())) {
+                if (!linkedAlready && fresh.isEmpty()) {
                     throw IllegalStateException("no link code: " + VsFailure.summary(code, raw))
                 }
                 pendingCode = fresh
+                // the probe decides between "open the bot" and "explain the blocked network"
+                telegramUp = VsTelegram.reachable()
             } catch (t: Throwable) {
                 thrown = t
             }
             VsApi.ui {
                 setBusy(false)
-                if (token.isEmpty()) {
-                    fail("link", thrown, code, raw)
-                    return@ui
-                }
-                VsSession.save(token, status, paidUntil)
+                if (token.isNotEmpty()) VsSession.save(token, status, paidUntil, plan)
                 if (thrown != null) {
                     setStatus(getString(R.string.vs_link_failed))
                     setDetail(getString(R.string.vs_detail_label, VsFailure.line("link", code, raw, thrown)))
+                    retryButton.visibility = View.VISIBLE
                     return@ui
                 }
                 if (linkedAlready) {
                     setStatus(getString(R.string.vs_linked))
                     checkStatus(manual = false)
+                }
+                if (pendingCode.isNotEmpty()) {
+                    setStatus(getString(R.string.vs_link_code_label))
+                    setCode(pendingCode)
+                    setDetail(getString(R.string.vs_link_hint, pendingCode) + "\n" + VsSupport.TELEGRAM_BOT)
+                }
+                if (!telegramUp) {
+                    showTelegramBlocked()
+                    startPolling()
                     return@ui
                 }
-                setStatus(getString(R.string.vs_link_code_label))
-                setCode(pendingCode)
-                setDetail(getString(R.string.vs_link_hint, pendingCode) + "\n" + VsSupport.TELEGRAM_BOT)
-                checkButton.visibility = View.VISIBLE
-                VsUi.openUrl(this, url)
+                val opened = VsTelegram.open(this, pendingCode)
+                if (opened == "none") {
+                    showTelegramBlocked()
+                } else {
+                    setStatus(getString(R.string.vs_tg_opening))
+                }
                 startPolling()
             }
         }
+    }
+
+    /** The alternative route when Telegram cannot be reached from this network. */
+    private fun showTelegramBlocked() {
+        Log.i(TAG, "telegram unreachable — showing the blocked-network dialog")
+        AlertDialog.Builder(this)
+            .setTitle(getString(R.string.vs_tg_blocked_title))
+            .setMessage(getString(R.string.vs_tg_blocked_body))
+            .setPositiveButton(getString(R.string.vs_tg_payment_options)) { _, _ ->
+                VsUi.openPlans(this, VsSession.status())
+            }
+            .setNeutralButton(getString(R.string.vs_tg_retry)) { _, _ -> startPurchase() }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
     }
 
     /** Asks the backend whether this device is paid now; the server is the only source of truth. */

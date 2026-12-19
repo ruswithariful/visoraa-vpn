@@ -1,8 +1,12 @@
 package com.kiktor.v2whitelist.ui.visoraa
 
 import android.content.Context
+import com.kiktor.v2whitelist.AppConfig
+import com.kiktor.v2whitelist.dto.ProfileItem
+import com.kiktor.v2whitelist.enums.EConfigType
 import com.kiktor.v2whitelist.handler.AngConfigManager
 import com.kiktor.v2whitelist.handler.MmkvManager
+import com.kiktor.v2whitelist.util.Utils
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -13,6 +17,13 @@ import org.json.JSONObject
  * turns them into configurations and puts them into the app's own server list, selecting one. The
  * user never pastes a link and the APK never carries a credential: whatever is imported here only
  * exists after the backend answered for an entitled device.
+ *
+ * Two facts about the host app shape everything below:
+ *  - a profile is identified by the *parsed* configuration ([MmkvManager.decodeServerConfig]), not by
+ *    the raw link text — importing a batch config writes the parsed config only, so any comparison on
+ *    the raw text silently finds nothing and the app looks like it has no servers;
+ *  - the home screen purges every subscription whose id does not match "visoraa-own-<n>", so [SUB_ID]
+ *    has to match that shape or the imported server disappears on the next start.
  */
 object VsProvisioner {
 
@@ -22,7 +33,16 @@ object VsProvisioner {
     const val OFFLINE = "offline"
     const val NO_SERVERS = "no_servers"
 
-    private const val SUB_ID = "visoraa"
+    /** Must match the home screen's keep-pattern (VISORAA-PURGE in MainActivity). */
+    const val SUB_ID = "visoraa-own-1"
+
+    /** A one-line summary of the last provisioning run, for the server screen and logcat. */
+    private var report = ""
+    private var fetched = 0
+
+    fun lastReport(): String = report
+
+    fun lastFetched(): Int = fetched
 
     fun nodesOf(array: JSONArray?): List<VsLink.Node> {
         val out = ArrayList<VsLink.Node>()
@@ -67,28 +87,38 @@ object VsProvisioner {
             val reg = register.obj()
             val token = reg?.optString("token").orEmpty()
             if (token.isNotEmpty()) {
-                VsSession.save(token, reg?.optString("status").orEmpty(), reg?.optString("paid_until").orEmpty())
+                VsSession.save(
+                    token, reg?.optString("status").orEmpty(), reg?.optString("paid_until").orEmpty(),
+                    reg?.optString("plan").orEmpty()
+                )
             }
             if (token.isEmpty()) {
+                report = "register failed (code=${register.code})"
                 VsApi.ui { onDone(OFFLINE, 0, 0) }
                 return@background
             }
             val answer = VsApi.servers(token)
             if (answer.subscriptionRequired) {
+                report = "subscription required (402)"
                 VsApi.ui { onDone(NO_SUBSCRIPTION, 0, 0) }
                 return@background
             }
             if (answer.offline || !answer.ok) {
+                report = "servers request failed (code=${answer.code}, ${answer.raw.length} bytes)"
                 VsApi.ui { onDone(OFFLINE, 0, 0) }
                 return@background
             }
             val nodes = nodesOf(answer.arr())
+            fetched = nodes.size
             if (nodes.isEmpty()) {
+                report = "servers answer had no usable node (body ${answer.raw.length} bytes)"
                 VsApi.ui { onDone(NO_SERVERS, 0, 0) }
                 return@background
             }
             val added = importMissing(nodes)
-            VsApi.ui { onDone(OK, added, nodes.size) }
+            val guid = nodes.firstNotNullOfOrNull { configGuidFor(it) }
+            report = "nodes=${nodes.size} imported=$added selected=${if (guid == null) "no" else "yes"}"
+            VsApi.ui { onDone(if (guid == null) NO_SERVERS else OK, added, nodes.size) }
         }
     }
 
@@ -106,67 +136,142 @@ object VsProvisioner {
             val reg = register.obj()
             val token = reg?.optString("token").orEmpty()
             if (token.isNotEmpty()) {
-                VsSession.save(token, reg?.optString("status").orEmpty(), reg?.optString("paid_until").orEmpty())
+                VsSession.save(
+                    token, reg?.optString("status").orEmpty(), reg?.optString("paid_until").orEmpty(),
+                    reg?.optString("plan").orEmpty()
+                )
             }
             if (token.isEmpty()) {
+                report = "register failed (code=${register.code})"
                 VsApi.ui { onDone(OFFLINE, emptyList()) }
                 return@background
             }
             val answer = VsApi.servers(token)
             if (answer.subscriptionRequired) {
+                report = "subscription required (402)"
                 VsApi.ui { onDone(NO_SUBSCRIPTION, emptyList()) }
                 return@background
             }
             if (answer.offline || !answer.ok) {
+                report = "servers request failed (code=${answer.code}, ${answer.raw.length} bytes)"
                 VsApi.ui { onDone(OFFLINE, emptyList()) }
                 return@background
             }
             val nodes = nodesOf(answer.arr())
+            fetched = nodes.size
             if (nodes.isEmpty()) {
+                report = "servers answer had no usable node (body ${answer.raw.length} bytes)"
                 VsApi.ui { onDone(NO_SERVERS, emptyList()) }
                 return@background
             }
-            importMissing(nodes)
+            val added = importMissing(nodes)
             val rows = ArrayList<Pair<VsLink.Node, String>>()
             for (node in nodes) {
-                val guid = guidFor(node)
+                val guid = configGuidFor(node)
                 if (guid != null) rows.add(node to guid)
             }
-            VsApi.ui { onDone(OK, rows) }
+            report = "nodes=${nodes.size} imported=$added listed=${rows.size}"
+            VsApi.ui { onDone(if (rows.isEmpty()) NO_SERVERS else OK, rows) }
         }
     }
 
     /** The guid of the profile that carries [node], or null when it is not in the app yet. */
-    fun guidFor(node: VsLink.Node): String? =
-        importedProfiles().firstOrNull { VsLink.matches(it.second, node) }?.first
+    fun guidFor(node: VsLink.Node): String? = configGuidFor(node)
 
     /** The profile the app is currently pointed at. */
     fun selectedGuid(): String? = MmkvManager.getSelectServer()
 
+    /**
+     * The guid whose stored configuration meets [node]. Compared on the parsed fields, because a
+     * batch import stores the parsed configuration and leaves the raw link text empty.
+     */
+    fun configGuidFor(node: VsLink.Node): String? {
+        try {
+            for (guid in MmkvManager.decodeServerList()) {
+                val profile = MmkvManager.decodeServerConfig(guid) ?: continue
+                if (sameEndpoint(profile, node)) return guid
+            }
+        } catch (ignored: Throwable) {
+            // an unreadable store is an empty store
+        }
+        return null
+    }
+
+    private fun sameEndpoint(profile: ProfileItem, node: VsLink.Node): Boolean {
+        if (profile.server.orEmpty() != node.host) return false
+        val port = profile.serverPort.orEmpty()
+        if (port.isNotEmpty() && port != node.port.toString()) return false
+        val user = profile.password.orEmpty()
+        return user.isEmpty() || user == node.uuid
+    }
+
     /** Imports every node that is not in the app yet and selects the first available one. */
     private fun importMissing(nodes: List<VsLink.Node>): Int {
         var added = 0
-        var existing = importedProfiles()
         for (node in nodes) {
-            if (existing.any { VsLink.matches(it.second, node) }) continue
             val link = VsLink.build(node)
             if (link.isEmpty()) continue
-            try {
-                val imported = AngConfigManager.importBatchConfig(link, SUB_ID, true)
-                if (imported.first > 0) added++
-            } catch (ignored: Exception) {
-                // a broken import must never break the connect flow
+            var guid = configGuidFor(node)
+            if (guid == null) {
+                try {
+                    val imported = AngConfigManager.importBatchConfig(link, SUB_ID, true)
+                    if (imported.first > 0) added++
+                } catch (ignored: Throwable) {
+                    // a broken import must never break the connect flow
+                }
+                guid = configGuidFor(node)
             }
-            existing = importedProfiles()
+            if (guid == null) {
+                guid = saveDirectly(node)
+                if (guid != null) added++
+            }
+            if (guid != null) {
+                try {
+                    MmkvManager.encodeServerRaw(guid, link)
+                } catch (ignored: Throwable) {
+                    // the parsed config is what the connect flow reads
+                }
+            }
         }
         for (node in nodes) {
-            val hit = existing.firstOrNull { VsLink.matches(it.second, node) }
-            if (hit != null) {
-                MmkvManager.setSelectServer(hit.first)
-                break
+            val guid = configGuidFor(node) ?: continue
+            try {
+                MmkvManager.setSelectServer(guid)
+                MmkvManager.saveLastConnectedServer(guid)
+            } catch (ignored: Throwable) {
+                // selection is re-applied on the next run
             }
+            break
         }
         return added
+    }
+
+    /**
+     * Writes the node straight into the app's configuration store. This is the same path the app's own
+     * editors use, so it is the safe fallback when the batch importer refuses a link.
+     */
+    private fun saveDirectly(node: VsLink.Node): String? = try {
+        val profile = ProfileItem.create(EConfigType.VLESS)
+        profile.remarks = if (node.name.isEmpty()) node.endpoint else node.name
+        profile.server = node.host
+        profile.serverPort = node.port.toString()
+        profile.password = node.uuid
+        profile.method = "none"
+        profile.network = node.network.ifEmpty { "tcp" }
+        profile.headerType = "none"
+        profile.security = AppConfig.REALITY
+        profile.sni = node.sni
+        profile.fingerPrint = node.fp.ifEmpty { "chrome" }
+        profile.publicKey = node.pbk
+        profile.shortId = node.sid
+        profile.flow = node.flow.ifEmpty { "xtls-rprx-vision" }
+        profile.subscriptionId = SUB_ID
+        profile.description = AngConfigManager.generateDescription(profile)
+        val guid = Utils.getUuid()
+        MmkvManager.encodeServerConfig(guid, profile)
+        guid
+    } catch (t: Throwable) {
+        null
     }
 
     /** (guid, raw configuration) for every profile currently in the app. */
@@ -176,7 +281,7 @@ object VsProvisioner {
             for (guid in MmkvManager.decodeServerList()) {
                 out.add(guid to (MmkvManager.decodeServerRaw(guid) ?: ""))
             }
-        } catch (ignored: Exception) {
+        } catch (ignored: Throwable) {
             // an empty list is a valid answer
         }
         return out

@@ -107,4 +107,20 @@
     <string name="vs_still_unpaid">No active subscription yet (status: %1$s).</string>
     <string name="vs_detail_label">Details: %1$s</string>
     <string name="vs_storage_degraded">Note: the secure storage was unavailable, a fallback is in use.</string>
+
+    <!-- First screen: the offer, one action, language, blocked network (bug report 2026-12-19) -->
+    <string name="vs_offer_title">Two plans, one device</string>
+    <string name="vs_plan_week_line">7 days — 7 ₽</string>
+    <string name="vs_plan_month_line">30 days — 100 ₽</string>
+    <string name="vs_offer_footnote">Both plans are bought on their own — nothing renews automatically.</string>
+    <string name="vs_cta_start_week">Start 7-day Premium — 7 ₽</string>
+    <string name="vs_already_paid">I already paid — check subscription</string>
+    <string name="vs_retry">Try again</string>
+    <string name="vs_preparing">Preparing this device…</string>
+    <string name="vs_language">Language</string>
+    <string name="vs_tg_opening">Opening Telegram…</string>
+    <string name="vs_tg_blocked_title">Telegram is blocked on this network</string>
+    <string name="vs_tg_blocked_body">Telegram cannot be reached from this connection. Switch network (mobile data ↔ Wi-Fi), connect through another VPN, or use the alternative payment option below.</string>
+    <string name="vs_tg_payment_options">Payment options</string>
+    <string name="vs_tg_retry">Try Telegram again</string>
 </resources>
