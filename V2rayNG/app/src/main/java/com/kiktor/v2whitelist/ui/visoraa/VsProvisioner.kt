@@ -71,7 +71,10 @@ object VsProvisioner {
             sid = o.optString("sid"),
             fp = o.optString("fp").ifEmpty { "chrome" },
             flow = o.optString("flow").ifEmpty { "xtls-rprx-vision" },
-            network = o.optString("network").ifEmpty { "tcp" }
+            network = o.optString("network").ifEmpty { "tcp" },
+            country = o.optString("country"),
+            countryCode = o.optString("country_code"),
+            tier = o.optString("tier")
         )
         return if (node.usable) node else null
     }
@@ -252,7 +255,7 @@ object VsProvisioner {
      */
     private fun saveDirectly(node: VsLink.Node): String? = try {
         val profile = ProfileItem.create(EConfigType.VLESS)
-        profile.remarks = if (node.name.isEmpty()) node.endpoint else node.name
+        profile.remarks = node.label
         profile.server = node.host
         profile.serverPort = node.port.toString()
         profile.password = node.uuid

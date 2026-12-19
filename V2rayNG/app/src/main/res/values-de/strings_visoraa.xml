@@ -122,4 +122,6 @@
     <string name="vs_still_unpaid">Noch kein aktives Abo (Status: %1$s).</string>
     <string name="vs_detail_label">Details: %1$s</string>
     <string name="vs_storage_degraded">Hinweis: Der sichere Speicher war nicht verfügbar, es wird eine Ersatzablage genutzt.</string>
+    <string name="vs_servers_count">%1$d Länder verfügbar — die Auswahl erfolgt automatisch.</string>
+    <string name="vs_server_shared">kostenloser / geteilter Server</string>
 </resources>

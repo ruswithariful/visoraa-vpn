@@ -21,9 +21,23 @@ object VsLink {
         val sid: String = "",
         val fp: String = "chrome",
         val flow: String = "xtls-rprx-vision",
-        val network: String = "tcp"
+        val network: String = "tcp",
+        val country: String = "",
+        val countryCode: String = "",
+        val tier: String = ""
     ) {
         val usable: Boolean get() = host.isNotEmpty() && port in 1..65535 && uuid.isNotEmpty()
+
+        /** What a row shows: the country when the backend grouped the server by country (report VV-2). */
+        val label: String
+            get() = when {
+                country.isNotEmpty() -> country
+                name.isNotEmpty() -> name
+                else -> endpoint
+            }
+
+        /** True for a shared third-party node, which the screens label instead of hiding. */
+        val shared: Boolean get() = tier.isNotEmpty() && tier != "own"
 
         /** Stable identity of the endpoint, used to spot a node that is already in the app. */
         val endpoint: String get() = "$host:$port"
@@ -31,7 +45,7 @@ object VsLink {
 
     fun build(node: Node): String {
         if (!node.usable) return ""
-        val label = if (node.name.isEmpty()) node.endpoint else node.name
+        val label = node.label
         val sb = StringBuilder()
         sb.append("vless://").append(node.uuid).append("@").append(node.host).append(":").append(node.port)
         sb.append("?encryption=none")

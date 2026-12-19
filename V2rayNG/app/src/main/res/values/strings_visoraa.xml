@@ -123,4 +123,6 @@
     <string name="vs_tg_blocked_body">Telegram cannot be reached from this connection. Switch network (mobile data ↔ Wi-Fi), connect through another VPN, or use the alternative payment option below.</string>
     <string name="vs_tg_payment_options">Payment options</string>
     <string name="vs_tg_retry">Try Telegram again</string>
+    <string name="vs_servers_count">%1$d countries available — one is picked automatically.</string>
+    <string name="vs_server_shared">free / shared server</string>
 </resources>

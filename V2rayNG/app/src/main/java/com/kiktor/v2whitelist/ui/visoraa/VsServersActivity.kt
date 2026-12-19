@@ -70,7 +70,11 @@ class VsServersActivity : BaseActivity() {
                 VsProvisioner.OK -> if (items.isEmpty()) {
                     status.text = getString(R.string.vs_servers_empty) + "\n" + why
                 } else {
-                    status.text = getString(R.string.vs_servers_hint)
+                    status.text = if (items.size > 1) {
+                        getString(R.string.vs_servers_count, items.size)
+                    } else {
+                        getString(R.string.vs_servers_hint)
+                    }
                     render(list, items)
                 }
                 VsProvisioner.NO_SUBSCRIPTION -> {
@@ -89,9 +93,11 @@ class VsServersActivity : BaseActivity() {
         for ((node, guid) in items) {
             val row = inflater.inflate(R.layout.item_vs_server, container, false)
             val isCurrent = guid == selected
-            row.findViewById<TextView>(R.id.tv_vs_server_name).text =
-                if (node.name.isNotEmpty()) node.name else node.endpoint
-            row.findViewById<TextView>(R.id.tv_vs_server_host).text = node.endpoint
+            // one row per country: the country is the title, the endpoint the detail
+            row.findViewById<TextView>(R.id.tv_vs_server_name).text = node.label
+            row.findViewById<TextView>(R.id.tv_vs_server_host).text =
+                if (node.shared) node.endpoint + " • " + getString(R.string.vs_server_shared)
+                else node.endpoint
             val state = row.findViewById<TextView>(R.id.tv_vs_server_state)
             state.setText(if (isCurrent) R.string.vs_server_selected else R.string.vs_server_tap)
             VsUi.pillStyle(state, isCurrent)
