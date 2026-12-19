@@ -54,6 +54,44 @@ object VsLocale {
         }
     }
 
+    /** The language in force: the chosen one, or what the phone is set to. */
+    fun language(): String {
+        val chosen = current()
+        if (chosen.isNotEmpty()) return chosen
+        return try {
+            val system = java.util.Locale.getDefault().language
+            if (SUPPORTED.contains(system)) system else EN
+        } catch (ignored: Throwable) {
+            EN
+        }
+    }
+
+    /**
+     * Localised country name. Falls back to whatever the backend sent, so a country we have no
+     * translation for still shows a name instead of a code.
+     */
+    fun countryName(context: Context, countryCode: String, fallback: String): String {
+        val key = VsPlace.countryResource(countryCode)
+        if (key.isEmpty()) return fallback
+        return try {
+            val id = context.resources.getIdentifier(key, "string", context.packageName)
+            if (id != 0) context.getString(id) else fallback
+        } catch (ignored: Throwable) {
+            fallback
+        }
+    }
+
+    /** "Germany · Berlin" / "Германия · Берлин" / "Deutschland · Berlin". */
+    fun placeName(context: Context, countryCode: String, country: String, city: String): String {
+        val name = countryName(context, countryCode, country.ifEmpty { countryCode })
+        val place = VsPlace.city(language(), city)
+        return when {
+            name.isNotEmpty() && place.isNotEmpty() -> "$name · $place"
+            name.isNotEmpty() -> name
+            else -> place
+        }
+    }
+
     /** "EN / Русский / Deutsch" label for a language tag. */
     fun label(tag: String): String = when (tag) {
         RU -> "Рус"

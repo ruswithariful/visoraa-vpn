@@ -132,4 +132,16 @@
         <item quantity="one">%d Server</item>
         <item quantity="other">%d Server</item>
     </plurals>
+    <string name="vs_buy_subscription">Abo kaufen</string>
+    <string name="vs_sub_active_until">Abo aktiv bis %1$s</string>
+    <string name="vs_country_DE">Deutschland</string>
+    <string name="vs_country_EE">Estland</string>
+    <string name="vs_country_FI">Finnland</string>
+    <string name="vs_country_FR">Frankreich</string>
+    <string name="vs_country_GB">Vereinigtes Königreich</string>
+    <string name="vs_country_IE">Irland</string>
+    <string name="vs_country_NL">Niederlande</string>
+    <string name="vs_country_PL">Polen</string>
+    <string name="vs_country_RU">Russland</string>
+    <string name="vs_country_US">Vereinigte Staaten</string>
 </resources>

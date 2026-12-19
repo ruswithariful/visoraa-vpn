@@ -97,14 +97,16 @@ class VsServersActivity : BaseActivity() {
         // a country with 2-4 servers reads as one block instead of a flat wall of rows.
         var lastGroup = ""
         for ((node, guid) in items) {
-            if (node.group != lastGroup) {
-                lastGroup = node.group
-                addGroupHeader(container, node.group, items.count { it.first.group == node.group })
+            val group = VsLocale.countryName(this, node.countryCode, node.group)
+            if (group != lastGroup) {
+                lastGroup = group
+                addGroupHeader(container, group, items.count { it.first.group == node.group })
             }
             val row = inflater.inflate(R.layout.item_vs_server, container, false)
             val isCurrent = guid == selected
             // one row per country: the country is the title, the endpoint the detail
-            row.findViewById<TextView>(R.id.tv_vs_server_name).text = node.label
+            row.findViewById<TextView>(R.id.tv_vs_server_name).text =
+                VsLocale.placeName(this, node.countryCode, node.country, node.city)
             row.findViewById<TextView>(R.id.tv_vs_server_host).text =
                 if (node.shared) node.endpoint + " • " + getString(R.string.vs_server_shared)
                 else node.endpoint

@@ -242,8 +242,10 @@ class MainActivity : HelperBaseActivity() {
                 // subscription is in: fetch this device's own servers and select one
                 VsHome.provision(this)
             } else {
-                binding.btnBigConnect.isEnabled = false
-                VsUi.openPlans(this, label)
+                // No payment gate on launch (report VV-5): the home screen stays fully usable, the
+                // subscription card offers the plan, and an unpaid tap on Connect opens the payment
+                // flow instead of the tunnel (the touch listener below).
+                binding.btnBigConnect.isEnabled = true
             }
         }
 
@@ -292,7 +294,11 @@ class MainActivity : HelperBaseActivity() {
         binding.btnUpdateSubQuick.setOnClickListener { handleUpdateSubscription() }
         binding.btnFilterQuick.setOnClickListener { startActivity(Intent(this, LocationFilterActivity::class.java)) }
         binding.btnShareQuick.setOnClickListener { handleShareApp() }
-        binding.btnOpenServerList.setOnClickListener { startActivity(Intent(this, ServerListActivity::class.java)) }
+        // The host app's own light server list is not reachable any more: the bottom-nav Servers tab
+        // is the only server screen (report VV-5), so this entry opens that one too.
+        binding.btnOpenServerList.setOnClickListener {
+            startActivity(Intent(this, com.kiktor.v2whitelist.ui.visoraa.VsServersActivity::class.java))
+        }
         findViewById<View>(R.id.layout_last_update)?.setOnClickListener {
             startActivity(Intent(this, CustomSubscriptionsActivity::class.java))
         }

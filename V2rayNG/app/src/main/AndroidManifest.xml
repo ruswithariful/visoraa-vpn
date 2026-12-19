@@ -59,6 +59,7 @@
             android:launchMode="singleTask">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
             <intent-filter>
@@ -319,16 +320,9 @@
             android:name=".ui.AccountActivity"
             android:exported="false" />
 
-            <!-- Visoraa VPN: the redesigned screens -->
-            <activity
-                android:name=".ui.visoraa.VsWelcomeActivity"
-                android:exported="true"
-                android:theme="@style/Theme.Visoraa">
-                <intent-filter>
-                    <action android:name="android.intent.action.MAIN" />
-                    <category android:name="android.intent.category.LAUNCHER" />
-                </intent-filter>
-            </activity>
+            <!-- Visoraa VPN: the redesigned screens.
+                 There is no onboarding screen any more (report VV-5): the app opens on Home and the
+                 payment lives on the subscription card and in Account. -->
             <activity
                 android:name=".ui.visoraa.VsPlansActivity"
                 android:exported="false"

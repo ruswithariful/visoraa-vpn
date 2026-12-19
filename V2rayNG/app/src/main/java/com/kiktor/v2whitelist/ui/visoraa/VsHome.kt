@@ -29,7 +29,7 @@ object VsHome {
         val state = activity.findViewById<TextView>(R.id.tv_vs_home_state)
         state?.let {
             it.text = activity.getString(
-                if (active) R.string.vs_subscription_active else R.string.vs_subscription_inactive
+                if (active) R.string.vs_subscription_active else R.string.vs_servers_need_subscription
             )
             VsUi.pillStyle(it, active)
         }
@@ -37,7 +37,8 @@ object VsHome {
         val days = activity.findViewById<TextView>(R.id.tv_vs_home_days)
         days?.let {
             it.text = when {
-                !active -> activity.getString(R.string.vs_servers_need_subscription)
+                // "Subscription required / Choose a plan" on the card while nothing is paid (report VV-5)
+                !active -> activity.getString(R.string.vs_go_to_plans)
                 info.daysLeft <= 1 -> activity.getString(R.string.vs_day_left)
                 else -> activity.getString(R.string.vs_days_left, info.daysLeft)
             }
@@ -153,7 +154,10 @@ object VsHome {
         val tv = activity.findViewById<TextView>(R.id.tv_server_name) ?: return
         val guid = VsProvisioner.selectedGuid() ?: return
         val profile = MmkvManager.decodeServerConfig(guid) ?: return
-        val name = if (profile.remarks.isNotEmpty()) profile.remarks else profile.server.orEmpty()
+        // the stored profile name is the English one it was imported with; show it in the app's
+        // language while we still know which node it is
+        val name = VsProvisioner.placeLabel(activity, guid)
+            ?: if (profile.remarks.isNotEmpty()) profile.remarks else profile.server.orEmpty()
         if (name.isNotEmpty()) tv.text = name
     }
 

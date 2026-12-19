@@ -366,7 +366,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:text="@string/vs_cta_start_week"
+                    android:text="@string/vs_buy_subscription"
                     android:visibility="gone" />
 
                 <TextView

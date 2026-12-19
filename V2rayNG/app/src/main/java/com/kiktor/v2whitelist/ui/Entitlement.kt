@@ -4,6 +4,8 @@ import android.content.Context
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
+import com.kiktor.v2whitelist.R
+import com.kiktor.v2whitelist.ui.visoraa.VsSession
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
@@ -50,10 +52,23 @@ object Entitlement {
                 val trialDays = json.optInt("trial_days", 0)
                 val paidUntil = json.optString("paid_until", "")
                 active = status == "paid" || trialDays > 0
+                // Home is the first screen now, so this call is also the sign-in: keep the session it
+                // returns, otherwise nobody stores a token until the plans screen is opened.
+                try {
+                    VsSession.attach(context)
+                    val freshToken = json.optString("token")
+                    if (freshToken.isNotEmpty()) {
+                        VsSession.save(freshToken, status, paidUntil, json.optString("plan"))
+                    } else {
+                        VsSession.saveStatus(status, paidUntil, json.optString("plan"), false)
+                    }
+                } catch (ignored: Throwable) {
+                    // a storage hiccup must not block the screen
+                }
                 label = when {
-                    active && status == "paid" -> "Subscription active until $paidUntil"
-                    active -> "Access active — $trialDays days left"
-                    else -> "Subscription needed to use the VPN"
+                    active && status == "paid" -> context.getString(R.string.vs_sub_active_until, paidUntil)
+                    active -> context.getString(R.string.vs_days_left, trialDays)
+                    else -> context.getString(R.string.vs_servers_need_subscription)
                 }
             } catch (e: Exception) {
                 // offline: do not lock the user out on a network error

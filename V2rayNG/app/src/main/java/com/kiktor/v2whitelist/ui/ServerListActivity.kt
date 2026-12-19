@@ -111,6 +111,11 @@ class ServerListActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Report VV-5: the Visoraa server screen (grouped by country, dark) replaces this one. Every
+        // entry point — including any left in the host UI — lands there instead of a second, light list.
+        startActivity(Intent(this, com.kiktor.v2whitelist.ui.visoraa.VsServersActivity::class.java))
+        finish()
+        if (System.currentTimeMillis() > 0L) return
         setContentViewWithToolbar(
             R.layout.activity_server_list,
             showHomeAsUp = true,

@@ -126,4 +126,16 @@
         <item quantity="one">%d сервер</item>
         <item quantity="other">%d серверов</item>
     </plurals>
+    <string name="vs_buy_subscription">Купить подписку</string>
+    <string name="vs_sub_active_until">Подписка активна до %1$s</string>
+    <string name="vs_country_DE">Германия</string>
+    <string name="vs_country_EE">Эстония</string>
+    <string name="vs_country_FI">Финляндия</string>
+    <string name="vs_country_FR">Франция</string>
+    <string name="vs_country_GB">Великобритания</string>
+    <string name="vs_country_IE">Ирландия</string>
+    <string name="vs_country_NL">Нидерланды</string>
+    <string name="vs_country_PL">Польша</string>
+    <string name="vs_country_RU">Россия</string>
+    <string name="vs_country_US">США</string>
 </resources>

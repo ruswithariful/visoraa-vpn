@@ -43,6 +43,26 @@ object VsProvisioner {
      */
     private const val REV_KEY = "vs_catalog_revision"
 
+    /** The nodes of the last successful fetch, so a screen can name a server in its own language. */
+    private var lastNodes: List<VsLink.Node> = emptyList()
+
+    fun lastNodes(): List<VsLink.Node> = lastNodes
+
+    /**
+     * The localised "Country · City" of an imported node, or null when the node is not one of ours
+     * (the host app's own servers stay untouched).
+     */
+    fun placeLabel(context: Context, guid: String): String? {
+        val profile = try {
+            MmkvManager.decodeServerConfig(guid)
+        } catch (ignored: Throwable) {
+            null
+        } ?: return null
+        val endpoint = profile.server.orEmpty() + ":" + profile.serverPort.orEmpty()
+        val node = lastNodes.firstOrNull { it.endpoint == endpoint } ?: return null
+        return VsLocale.placeName(context, node.countryCode, node.country, node.city)
+    }
+
     /** A one-line summary of the last provisioning run, for the server screen and logcat. */
     private var report = ""
     private var fetched = 0
@@ -121,6 +141,7 @@ object VsProvisioner {
             }
             val nodes = nodesOf(answer.arr())
             fetched = nodes.size
+            lastNodes = nodes
             if (nodes.isEmpty()) {
                 report = "servers answer had no usable node (body ${answer.raw.length} bytes)"
                 VsApi.ui { onDone(NO_SERVERS, 0, 0) }
@@ -170,6 +191,7 @@ object VsProvisioner {
             }
             val nodes = nodesOf(answer.arr())
             fetched = nodes.size
+            lastNodes = nodes
             if (nodes.isEmpty()) {
                 report = "servers answer had no usable node (body ${answer.raw.length} bytes)"
                 VsApi.ui { onDone(NO_SERVERS, emptyList()) }

@@ -133,4 +133,16 @@
     <string name="vs_open_app">Open the app</string>
     <string name="vs_ru_notice">If you are in Russia, turn the VPN on first to pay — Telegram does not work on Russian networks. Below you can scan a QR code to add your own server or a custom VPN.</string>
     <string name="vs_link_code_toast">Code %1$s — send it to the bot: %2$s</string>
+    <string name="vs_buy_subscription">Buy subscription</string>
+    <string name="vs_sub_active_until">Subscription active until %1$s</string>
+    <string name="vs_country_DE">Germany</string>
+    <string name="vs_country_EE">Estonia</string>
+    <string name="vs_country_FI">Finland</string>
+    <string name="vs_country_FR">France</string>
+    <string name="vs_country_GB">United Kingdom</string>
+    <string name="vs_country_IE">Ireland</string>
+    <string name="vs_country_NL">Netherlands</string>
+    <string name="vs_country_PL">Poland</string>
+    <string name="vs_country_RU">Russia</string>
+    <string name="vs_country_US">United States</string>
 </resources>
