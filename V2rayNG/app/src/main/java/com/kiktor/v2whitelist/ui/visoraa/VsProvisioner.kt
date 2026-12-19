@@ -36,6 +36,13 @@ object VsProvisioner {
     /** Must match the home screen's keep-pattern (VISORAA-PURGE in MainActivity). */
     const val SUB_ID = "visoraa-own-1"
 
+    /**
+     * Where the fingerprint of the last imported catalogue is kept. When the served list changes the
+     * provisioner drops its own profiles and imports the new list, so a replaced server can never keep
+     * an old SNI or key.
+     */
+    private const val REV_KEY = "vs_catalog_revision"
+
     /** A one-line summary of the last provisioning run, for the server screen and logcat. */
     private var report = ""
     private var fetched = 0
