@@ -246,8 +246,22 @@ jobs:
         path: V2rayNG/app/build/reports/lint-results-fdroidDebug.html
 
     - name: Build Debug APK
-      run: ./gradlew assembleDebug
       working-directory: V2rayNG
+      run: |
+        chmod +x gradlew
+        set +e
+        OUT=$(./gradlew assembleDebug 2>&1)
+        RC=$?
+        set -e
+        echo "$OUT" | tail -30
+        if [ $RC -ne 0 ]; then
+          # a Kotlin compile error is invisible in the public log (it needs a token), so publish it
+          # as annotations, which ARE readable unauthenticated
+          echo "$OUT" | grep -E '^(e: |w: .*\.kt|FAILURE:|\* What went wrong|Caused by:|> Task .*FAILED|Execution failed)' | head -25 | while IFS= read -r line; do
+            echo "::error title=GRADLE::${line}"
+          done
+        fi
+        exit $RC
 
     # The multiplatform workflow publishes unsigned APKs; this one is signed with the debug keystore,
     # so it can actually be installed for testing on a phone.

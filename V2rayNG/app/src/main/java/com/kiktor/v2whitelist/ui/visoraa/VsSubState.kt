@@ -48,7 +48,7 @@ object VsSubState {
             snapshot = cached
             fromServer = false
         }
-        notifyAll()
+        repaintAll()
         return current()
     }
 
@@ -71,7 +71,7 @@ object VsSubState {
             snapshot = VsSubscription.info(status, paidUntil, carried)
             fromServer = true
         }
-        notifyAll()
+        repaintAll()
         return current()
     }
 
@@ -84,7 +84,7 @@ object VsSubState {
         listeners.remove(owner)
     }
 
-    private fun notifyAll() {
+    private fun repaintAll() {
         val now = current()
         for (listener in ArrayList(listeners.values)) listener(now)
     }
