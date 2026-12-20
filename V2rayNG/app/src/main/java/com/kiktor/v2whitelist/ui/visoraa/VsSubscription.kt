@@ -12,6 +12,12 @@ import java.util.TimeZone
 object VsSubscription {
 
     const val STATE_PAID = "paid"
+    /**
+     * Nothing is known yet: the stored snapshot has not been read and no answer has arrived
+     * (report VV-12b). This is NOT "no subscription" — the screens must not print the unpaid
+     * line for it, or a paying device sees the unpaid state on every cold start.
+     */
+    const val STATE_LOADING = "loading"
     const val STATE_NONE = "none"
     const val STATE_EXPIRED = "expired"
     const val STATE_OFFLINE = "offline"
@@ -24,6 +30,9 @@ object VsSubscription {
         val online: Boolean = true
     ) {
         val active: Boolean get() = state == STATE_PAID
+
+        /** True while the shared state has not settled yet (see [VsSubState]). */
+        val loading: Boolean get() = state == STATE_LOADING
     }
 
     private val PATTERNS = listOf(

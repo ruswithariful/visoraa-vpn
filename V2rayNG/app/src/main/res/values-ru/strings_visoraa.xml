@@ -62,6 +62,7 @@
     <string name="vs_account_title">Аккаунт</string>
     <string name="vs_subscription_active">Подписка активна</string>
     <string name="vs_subscription_inactive">Подписки нет</string>
+    <string name="vs_subscription_checking">Проверяем подписку…</string>
     <string name="vs_days_left">Осталось %1$d дн.</string>
     <string name="vs_day_left">Остался 1 день</string>
     <string name="vs_plan_expires">%1$s • Действует до: %2$s</string>

@@ -67,6 +67,7 @@
     <string name="vs_account_title">Account</string>
     <string name="vs_subscription_active">Subscription active</string>
     <string name="vs_subscription_inactive">No active subscription</string>
+    <string name="vs_subscription_checking">Checking subscription…</string>
     <string name="vs_days_left">%1$d days left</string>
     <string name="vs_day_left">1 day left</string>
     <string name="vs_plan_expires">%1$s • Expires: %2$s</string>

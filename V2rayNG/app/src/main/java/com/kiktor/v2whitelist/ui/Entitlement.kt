@@ -6,6 +6,7 @@ import android.os.Looper
 import android.provider.Settings
 import com.kiktor.v2whitelist.R
 import com.kiktor.v2whitelist.ui.visoraa.VsSession
+import com.kiktor.v2whitelist.ui.visoraa.VsSubState
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
@@ -54,7 +55,8 @@ object Entitlement {
     }
 
     /** Active by any source — in memory or the stored snapshot. Screens gate on this, never on one flag. */
-    fun active(context: Context): Boolean = entitled || cachedActive(context)
+    fun active(context: Context): Boolean =
+        entitled || VsSubState.active() || cachedActive(context)
 
     private const val API_BASE = "https://vpn.visoraa.com"
 
@@ -65,6 +67,11 @@ object Entitlement {
         Thread {
             var active = false
             var label = ""
+            // the raw answer of THIS call, folded into the one shared state below (report VV-12b)
+            var code = 0
+            var status = ""
+            var paidUntil = ""
+            var plan = ""
             try {
                 val conn = (URL("$API_BASE/api/v1/register").openConnection() as HttpURLConnection).apply {
                     requestMethod = "POST"
@@ -76,7 +83,7 @@ object Entitlement {
                 val body = JSONObject().put("device_id", deviceId).put("platform", "android")
                     .put("model", android.os.Build.MODEL).toString()
                 conn.outputStream.use { it.write(body.toByteArray()) }
-                val code = conn.responseCode
+                code = conn.responseCode
                 val raw = (if (code in 200..299) conn.inputStream else conn.errorStream)
                     ?.bufferedReader()?.use { it.readText() } ?: ""
                 val json = try {
@@ -84,9 +91,9 @@ object Entitlement {
                 } catch (ignored: Exception) {
                     null
                 }
-                val status = json?.optString("status").orEmpty()
+                status = json?.optString("status").orEmpty()
                 val trialDays = json?.optInt("trial_days", 0) ?: 0
-                val paidUntil = json?.optString("paid_until").orEmpty()
+                paidUntil = json?.optString("paid_until").orEmpty()
                 active = decide(code, status, trialDays, entitled || cachedActive(context))
                 // Home is the first screen now, so this call is also the sign-in: keep the session it
                 // returns, otherwise nobody stores a token until the plans screen is opened. Only a real
@@ -96,7 +103,7 @@ object Entitlement {
                     try {
                         VsSession.attach(context)
                         val freshToken = json?.optString("token").orEmpty()
-                        val plan = json?.optString("plan").orEmpty()
+                        plan = json?.optString("plan").orEmpty()
                         if (freshToken.isNotEmpty()) {
                             VsSession.save(freshToken, status, paidUntil, plan)
                         } else {
@@ -122,7 +129,12 @@ object Entitlement {
             }
             entitled = active
             statusLabel = label
-            main.post { onResult(active, label) }
+            main.post {
+                // Report VV-12b: Home, Account and the banner paint from this one state. Only a
+                // decisive answer changes it — a timeout or an error body keeps what we already had.
+                VsSubState.foldServer(code, status, paidUntil, plan)
+                onResult(active, label)
+            }
         }.start()
     }
 }

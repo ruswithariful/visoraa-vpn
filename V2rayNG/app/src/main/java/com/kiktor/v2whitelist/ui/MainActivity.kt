@@ -270,6 +270,13 @@ class MainActivity : HelperBaseActivity() {
         // Visoraa: the bottom bar — Home, Servers, Account (plain ids, no view binding on the include).
         Heartbeat.ping(this)   // connection accounting: the panel sees a live device
 
+        // Report VV-12b: paint the subscription card from the snapshot stored on this device FIRST —
+        // synchronously, with no network call. This is the entry point and the card's layout default is
+        // the unpaid text, so without this a paying device read "No active subscription" on every cold
+        // start until the check below answered, while the Account tab (which painted the stored
+        // snapshot in onCreate) was already right.
+        VsHome.hydrate(this)
+
         // Report VV-7: start from the snapshot stored on this device. The network check below takes its
         // time (up to 15 s through a fresh tunnel), and the gate used to read a flag that is false until
         // that check returns — so an active user tapping Stop in that window was sent to the payment page.
@@ -1638,6 +1645,7 @@ class MainActivity : HelperBaseActivity() {
 
     override fun onDestroy() {
         customEndpointCheckJob?.cancel()
+        VsHome.release()
         super.onDestroy()
     }
 

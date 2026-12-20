@@ -6,6 +6,7 @@ import android.view.View
 import android.widget.TextView
 import com.kiktor.v2whitelist.R
 import com.kiktor.v2whitelist.ui.BaseActivity
+import com.kiktor.v2whitelist.ui.Entitlement
 import com.kiktor.v2whitelist.ui.MainActivity
 
 /**
@@ -13,8 +14,17 @@ import com.kiktor.v2whitelist.ui.MainActivity
  *
  * Shows the subscription state the backend gave us (plan, days left, expiry) plus the ways to pay,
  * get support and read the policies. The device is identified by a masked id only.
+ *
+ * Report VV-12b: this screen and Home paint from the same shared state ([VsSubState]) and this screen
+ * reads the stored snapshot before its network call — which is why it was already right when Home was
+ * not. Home now does the same, and neither can drift from the other because there is one state.
  */
 class VsAccountActivity : BaseActivity() {
+
+    private companion object {
+        /** This screen's registration on the shared subscription state. */
+        const val OWNER = "vs_account"
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -50,8 +60,15 @@ class VsAccountActivity : BaseActivity() {
             finish()
         }
 
-        show(VsSession.cached())
+        VsSubState.observe(OWNER) { show(it) }
+        VsSubState.foldCached(VsSession.hydrate(this))
+        show(VsSubState.current())
         refresh()
+    }
+
+    override fun onDestroy() {
+        VsSubState.release(OWNER)
+        super.onDestroy()
     }
 
     private fun maskedDevice(): String {
@@ -62,11 +79,19 @@ class VsAccountActivity : BaseActivity() {
 
     private fun show(info: VsSubscription.Info) {
         val pill = findViewById<TextView>(R.id.tv_vs_acc_pill)
-        pill.setText(if (info.active) R.string.vs_subscription_active else R.string.vs_subscription_inactive)
+        pill.setText(
+            when {
+                // an unknown state is not a missing one: say nothing rather than "no subscription"
+                info.loading -> R.string.vs_subscription_checking
+                info.active -> R.string.vs_subscription_active
+                else -> R.string.vs_subscription_inactive
+            }
+        )
         VsUi.pillStyle(pill, info.active)
 
         val days = findViewById<TextView>(R.id.tv_vs_acc_days)
         days.text = when {
+            info.loading -> ""
             !info.active -> getString(R.string.vs_servers_need_subscription)
             info.daysLeft <= 1 -> getString(R.string.vs_day_left)
             else -> getString(R.string.vs_days_left, info.daysLeft)
@@ -76,6 +101,7 @@ class VsAccountActivity : BaseActivity() {
         val expiry = VsSubscription.formatExpiry(info.paidUntil)
         val planLine = findViewById<TextView>(R.id.tv_vs_acc_plan)
         planLine.text = when {
+            info.loading -> ""
             described.isNotEmpty() && expiry.isNotEmpty() ->
                 getString(R.string.vs_plan_expires, described, expiry)
             expiry.isNotEmpty() -> getString(R.string.vs_plan_expires, "", expiry)
@@ -83,18 +109,11 @@ class VsAccountActivity : BaseActivity() {
         }
     }
 
-    /** Re-reads the state from the backend so the card is never stale after a payment. */
+    /**
+     * Re-reads the state through the same gate Home uses: it stores the fresh snapshot and folds it
+     * into the shared state, which repaints this screen through the observer above.
+     */
     private fun refresh() {
-        val deviceId = VsSession.deviceId(this)
-        VsApi.background {
-            val reg = VsApi.register(deviceId, android.os.Build.MODEL).obj()
-            val token = reg?.optString("token").orEmpty()
-            if (token.isEmpty()) return@background
-            val status = reg?.optString("status").orEmpty()
-            val paidUntil = reg?.optString("paid_until").orEmpty()
-            VsSession.save(token, status, paidUntil)
-            val info = VsSubscription.info(status, paidUntil, VsSession.plan())
-            VsApi.ui { show(info) }
-        }
+        Entitlement.check(this) { _, _ -> }
     }
 }

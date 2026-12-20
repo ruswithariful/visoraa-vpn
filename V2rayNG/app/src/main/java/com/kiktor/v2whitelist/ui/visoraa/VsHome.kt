@@ -21,15 +21,44 @@ object VsHome {
     /** The selection the home screen has already been reloaded for, so the reload happens once. */
     private var lastSelected = ""
 
-    /** Fills the subscription card on the home screen from the cached snapshot. */
+    /** Who owns the home screen's registration on the shared subscription state. */
+    private const val OWNER = "vs_home"
+
+    /**
+     * Report VV-12b — the first paint, and the reason the card used to be wrong on every restart.
+     *
+     * The card's layout default is the unpaid text and the only thing that corrected it was the
+     * asynchronous answer from [Entitlement], so a paying device showed "No active subscription" until
+     * the network call returned (up to the 15 s timeout) and then flipped on its own. This reads the
+     * snapshot stored on the device synchronously, with no network call, and paints it straight away.
+     */
+    fun hydrate(activity: Activity) {
+        VsSubState.foldCached(VsSession.hydrate(activity))
+        fillCards(activity, Entitlement.entitled)
+    }
+
+    /** Stops repainting a home screen that is going away. */
+    fun release() = VsSubState.release(OWNER)
+
+    /**
+     * Fills the subscription card from the one shared state ([VsSubState]) — the same source the
+     * Account tab paints from, so the two screens cannot disagree — and keeps repainting it whenever
+     * that state changes.
+     */
     fun fillCards(activity: Activity, entitled: Boolean) {
-        val info = VsSession.cached()
+        VsSubState.observe(OWNER) { fillCards(activity, Entitlement.entitled) }
+        val info = VsSubState.current()
         val active = info.active || entitled
 
         val state = activity.findViewById<TextView>(R.id.tv_vs_home_state)
         state?.let {
             it.text = activity.getString(
-                if (active) R.string.vs_subscription_active else R.string.vs_servers_need_subscription
+                when {
+                    // never the unpaid line while the state is still unknown (report VV-12b)
+                    info.loading -> R.string.vs_subscription_checking
+                    active -> R.string.vs_subscription_active
+                    else -> R.string.vs_servers_need_subscription
+                }
             )
             VsUi.pillStyle(it, active)
         }
@@ -37,6 +66,8 @@ object VsHome {
         val days = activity.findViewById<TextView>(R.id.tv_vs_home_days)
         days?.let {
             it.text = when {
+                // an unknown state says nothing at all: it must not claim the subscription is missing
+                info.loading -> ""
                 // "Subscription required / Choose a plan" on the card while nothing is paid (report VV-5)
                 !active -> activity.getString(R.string.vs_go_to_plans)
                 info.daysLeft <= 1 -> activity.getString(R.string.vs_day_left)
@@ -52,6 +83,7 @@ object VsHome {
             val described = VsSubscription.describe(info.plan)
             val expiry = VsSubscription.formatExpiry(info.paidUntil)
             it.text = when {
+                info.loading -> ""
                 described.isNotEmpty() && expiry.isNotEmpty() ->
                     activity.getString(R.string.vs_plan_expires, described, expiry)
                 expiry.isNotEmpty() -> activity.getString(R.string.vs_plan_expires, "", expiry)
@@ -111,6 +143,9 @@ object VsHome {
      * home screen without a restart, so this re-runs the same gate the screen starts with.
      */
     fun refresh(activity: Activity, onUnlocked: () -> Unit = {}) {
+        // report VV-12b: whatever this device already knows is painted before the answer arrives
+        VsSubState.foldCached(VsSession.hydrate(activity))
+        fillCards(activity, Entitlement.entitled)
         Entitlement.check(activity) { active, _ ->
             fillCards(activity, active)
             if (!active) return@check
@@ -130,6 +165,10 @@ object VsHome {
                         VsSession.saveStatus(
                             json.optString("status"), json.optString("paid_until"), json.optString("plan"),
                             json.optBoolean("linked") || json.optBoolean("telegram_linked")
+                        )
+                        VsSubState.foldServer(
+                            200, json.optString("status"), json.optString("paid_until"),
+                            json.optString("plan")
                         )
                         fillCards(activity, active)
                     }

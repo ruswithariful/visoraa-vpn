@@ -81,6 +81,7 @@
     <string name="vs_account_title">Konto</string>
     <string name="vs_subscription_active">Abo aktiv</string>
     <string name="vs_subscription_inactive">Kein aktives Abo</string>
+    <string name="vs_subscription_checking">Abo wird geprüft…</string>
     <string name="vs_days_left">%1$d Tage übrig</string>
     <string name="vs_day_left">1 Tag übrig</string>
     <string name="vs_plan_expires">%1$s • Läuft ab: %2$s</string>

@@ -135,6 +135,16 @@ object VsSession {
     /** The snapshot the UI may show before the network answers. */
     fun cached(): VsSubscription.Info = VsSubscription.info(status(), paidUntil(), plan())
 
+    /**
+     * Reads that snapshot synchronously, on the calling thread, with no network call (report VV-12b).
+     * Screens call this before their first paint, so a device with an active subscription shows the
+     * active state immediately after a restart; it is also what attaches the storage fallback.
+     */
+    fun hydrate(context: Context): VsSubscription.Info {
+        attach(context)
+        return cached()
+    }
+
     fun clear() {
         for (key in listOf(K_TOKEN, K_STATUS, K_PAID_UNTIL, K_PLAN, K_LINKED)) write(key, "")
         write(K_CHECKED_AT, "0")
