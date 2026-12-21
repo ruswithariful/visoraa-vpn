@@ -132,7 +132,9 @@ object VsSession {
         if (linked != null) write(K_LINKED, if (linked) "1" else "0")
         // the source and a trial's own end date are part of the snapshot: without them a cold start
         // could not tell "free trial, 4 days left" from "no subscription" (owner's rules 2026-12-20)
-        if (kind != null) write(K_KIND, kind)
+        // Only a real source overwrites the memory: "none" from the server means "nothing is running
+        // now", which is exactly when the last source still matters (owner's rule 3 upsell).
+        if (kind != null && kind.isNotEmpty() && kind != VsSubscription.KIND_NO_PERIOD) write(K_KIND, kind)
         if (trialUntil != null) write(K_TRIAL_UNTIL, trialUntil)
         write(K_CHECKED_AT, System.currentTimeMillis().toString())
     }

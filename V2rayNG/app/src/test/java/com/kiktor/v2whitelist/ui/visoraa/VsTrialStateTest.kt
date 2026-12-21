@@ -97,6 +97,19 @@ class VsTrialStateTest {
     }
 
     @Test
+    fun the_server_reporting_no_period_does_not_erase_the_trial_it_just_ended() {
+        VsSubState.foldServer(200, "trial", "", null, VsSubscription.KIND_TRIAL, in7Days)
+        // this is the answer that arrives the moment the free week is over: status expired, no source —
+        // and the upsell line depends on the trial still being remembered here
+        val info = VsSubState.foldServer(
+            200, "expired", "", null, VsSubscription.KIND_NO_PERIOD, in7Days
+        )
+        assertEquals(VsSubscription.STATE_EXPIRED, info.state)
+        assertFalse(info.active)
+        assertTrue(info.trial)
+    }
+
+    @Test
     fun a_failed_call_never_takes_the_trial_away() {
         VsSubState.foldServer(200, "trial", "", null, VsSubscription.KIND_TRIAL, in7Days)
         val info = VsSubState.foldServer(500, "", "", null, null, null)

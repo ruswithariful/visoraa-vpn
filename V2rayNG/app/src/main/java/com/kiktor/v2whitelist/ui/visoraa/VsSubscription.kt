@@ -32,6 +32,13 @@ object VsSubscription {
     const val KIND_PAID = "paid"
     const val KIND_NONE = ""
 
+    /**
+     * The backend's word for "no period is running". It is NOT a source: once a trial has run out the
+     * server keeps reporting this, and a card that forgot the trial with it could never say "Trial ended"
+     * — it would fall back to a neutral line on a device that clearly had a free week.
+     */
+    const val KIND_NO_PERIOD = "none"
+
     data class Info(
         val state: String,
         val paidUntil: String = "",
