@@ -79,6 +79,13 @@ object VsApi {
 
     fun me(token: String): Answer = post("/api/v1/me", JSONObject().put("token", token))
 
+    /**
+     * Redeems a friend code. The code is normalised before it is sent, so the server never has to guess
+     * the case; the answer always carries ok/error (a wrong or spent code is not an HTTP error).
+     */
+    fun promo(token: String, code: String): Answer =
+        post("/api/v1/promo", JSONObject().put("token", token).put("code", VsPromo.normalize(code)))
+
     /** The authorized server list of the signed-in device; 402 while no subscription is active. */
     fun servers(token: String): Answer = post("/api/v1/servers", JSONObject().put("token", token))
 

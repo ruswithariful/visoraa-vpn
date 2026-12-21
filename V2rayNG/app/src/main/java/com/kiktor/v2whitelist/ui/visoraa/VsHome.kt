@@ -56,6 +56,8 @@ object VsHome {
                 when {
                     // never the unpaid line while the state is still unknown (report VV-12b)
                     info.loading -> R.string.vs_subscription_checking
+                    active && info.trial -> R.string.vs_state_free_trial
+                    active && info.promo -> R.string.vs_state_promo
                     active -> R.string.vs_subscription_active
                     else -> R.string.vs_servers_need_subscription
                 }
@@ -84,10 +86,17 @@ object VsHome {
             val expiry = VsSubscription.formatExpiry(info.paidUntil)
             it.text = when {
                 info.loading -> ""
+                // The value the following branches print is the same date an expired period carries, so
+                // the upsell has to be asked for FIRST or nothing would ever reach it. Only the trial's
+                // own end gets the "Trial ended" wording — the source survives in the snapshot after the
+                // period runs out — while an expired paid plan keeps the neutral line (owner's rule 3).
+                !active && info.state == VsSubscription.STATE_EXPIRED && info.kind == VsSubscription.KIND_TRIAL ->
+                    activity.getString(R.string.vs_upsell_trial_ended)
+                !active -> activity.getString(R.string.vs_upsell_continue)
                 described.isNotEmpty() && expiry.isNotEmpty() ->
                     activity.getString(R.string.vs_plan_expires, described, expiry)
                 expiry.isNotEmpty() -> activity.getString(R.string.vs_plan_expires, "", expiry)
-                else -> activity.getString(R.string.vs_subscription_inactive)
+                else -> activity.getString(R.string.vs_upsell_continue)
             }
         }
     }

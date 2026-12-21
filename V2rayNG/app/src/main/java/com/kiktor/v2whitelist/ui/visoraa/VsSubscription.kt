@@ -22,14 +22,32 @@ object VsSubscription {
     const val STATE_EXPIRED = "expired"
     const val STATE_OFFLINE = "offline"
 
+    /**
+     * Where an active period comes from (owner's rules 2026-12-20): the 7-day free trial, the KUBAN
+     * friend code, or a real payment. The screens label the card with it, so a trial is never presented
+     * as something the customer bought.
+     */
+    const val KIND_TRIAL = "trial"
+    const val KIND_PROMO = "promo"
+    const val KIND_PAID = "paid"
+    const val KIND_NONE = ""
+
     data class Info(
         val state: String,
         val paidUntil: String = "",
         val daysLeft: Int = 0,
         val plan: String = "",
-        val online: Boolean = true
+        val online: Boolean = true,
+        /** [KIND_TRIAL], [KIND_PROMO] or [KIND_PAID]; empty when nothing is known. */
+        val kind: String = KIND_NONE
     ) {
         val active: Boolean get() = state == STATE_PAID
+
+        /** The 7-day free trial is running. */
+        val trial: Boolean get() = kind == KIND_TRIAL
+
+        /** The KUBAN friend code is running. */
+        val promo: Boolean get() = kind == KIND_PROMO
 
         /** True while the shared state has not settled yet (see [VsSubState]). */
         val loading: Boolean get() = state == STATE_LOADING
@@ -81,9 +99,30 @@ object VsSubscription {
         }
     }
 
-    fun info(backendStatus: String?, paidUntil: String?, plan: String = "", online: Boolean = true): Info {
-        val state = stateOf(backendStatus, paidUntil, online)
-        return Info(state, paidUntil.orEmpty(), daysLeft(paidUntil), plan, online)
+    /**
+     * The state the UI paints.
+     *
+     * A free trial has no paid_until of its own — the backend keeps its end date in trial_ends_at — so
+     * the trial's date has to be read as the period that runs, or a trial device would be told it has
+     * no subscription while its week is still running.
+     */
+    fun info(
+        backendStatus: String?,
+        paidUntil: String?,
+        plan: String = "",
+        online: Boolean = true,
+        kind: String = KIND_NONE,
+        trialEndsAt: String? = null
+    ): Info {
+        val runsTo = paidUntil?.takeIf { it.isNotBlank() } ?: trialEndsAt.orEmpty()
+        val state = stateOf(backendStatus, runsTo, online)
+        val source = when {
+            kind.isNotEmpty() -> kind
+            backendStatus == KIND_TRIAL -> KIND_TRIAL
+            state == STATE_PAID -> KIND_PAID
+            else -> KIND_NONE
+        }
+        return Info(state, runsTo, daysLeft(runsTo), plan, online, source)
     }
 
     /** "07 Jan 2027" — the format the design reference uses on the account card (UTC, deterministic). */

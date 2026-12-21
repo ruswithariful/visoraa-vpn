@@ -67,9 +67,41 @@ object VsLink {
 
     /**
      * Which endpoint the app should use on its own: one our own checks could carry traffic through, or the
-     * first row. Pure, so the rule is unit-tested.
+     * first row. Pure, so the rule is unit-tested. Kept for callers that have no device identity.
      */
     fun preferred(nodes: List<Node>): Node? = nodes.firstOrNull { it.simOk } ?: nodes.firstOrNull()
+
+    /** Version of the hashed spread, so the assignment can be re-shuffled later without a new id. */
+    private const val SPREAD_SALT = "visoraa-v1"
+
+    /**
+     * Owner's rule 4: a device's default endpoint is derived from its own id, so two devices do not land
+     * on the same server. The order is a stable hash of (device id, endpoint), which spreads devices over
+     * the list evenly while staying deterministic: the same phone always gets the same server, and a
+     * reinstall does not move it. Retired hosts and unusable rows are dropped first.
+     */
+    fun orderFor(deviceId: String, nodes: List<Node>): List<Node> {
+        val eligible = nodes.filter { it.usable && !isRetired(it.host) }
+        if (deviceId.isBlank()) return eligible
+        return eligible.sortedBy { spreadKey(deviceId, it.endpoint) }
+    }
+
+    /** The endpoint this device should use by default, or null when nothing can be used. */
+    fun preferred(deviceId: String, nodes: List<Node>): Node? = orderFor(deviceId, nodes).firstOrNull()
+
+    /**
+     * FNV-1a (64 bit) over the device id and the endpoint. A plain arithmetic hash, so the assignment is
+     * identical on every device and every Android version — no crypto provider, no locale.
+     */
+    private fun spreadKey(deviceId: String, endpoint: String): Long {
+        var hash = -0x340d631b7bdddcdbL // 14695981039346656037 as a signed Long
+        val text = SPREAD_SALT + "|" + deviceId + "|" + endpoint
+        for (ch in text.toByteArray(Charsets.UTF_8)) {
+            hash = hash xor (ch.toLong() and 0xff)
+            hash *= 0x100000001b3L
+        }
+        return hash
+    }
 
     fun build(node: Node): String {
         if (!node.usable) return ""

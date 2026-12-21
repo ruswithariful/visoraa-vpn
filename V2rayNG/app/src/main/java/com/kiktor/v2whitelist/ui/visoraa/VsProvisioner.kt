@@ -93,9 +93,9 @@ object VsProvisioner {
      * Report VV-10: "Choose a server automatically" from the stored list — no network, so it works while the
      * tunnel is up. Returns the endpoint it picked, or null when nothing is cached yet.
      */
-    fun autoSelect(): VsLink.Node? {
+    fun autoSelect(context: android.content.Context): VsLink.Node? {
         val nodes = cachedNodes().ifEmpty { lastNodes }
-        val pick = VsLink.preferred(nodes) ?: return null
+        val pick = VsLink.preferred(VsSession.deviceId(context), nodes) ?: return null
         val guid = configGuidFor(pick) ?: return null
         MmkvManager.setSelectServer(guid)
         return pick
@@ -211,9 +211,10 @@ object VsProvisioner {
                 return@background
             }
             val added = importMissing(nodes)
-            // Report VV-9: prefer an endpoint our own checks could carry traffic through over simply the
-            // first row. Everyone else stays in the list, so the user can still switch by hand.
-            val guid = VsLink.preferred(nodes)?.let { configGuidFor(it) }
+            // Owner's rule 4: this device's default endpoint comes from its own id, so two phones do not
+            // share one server. Retired hosts are dropped inside VsLink; every other row stays in the list,
+            // so the user can still switch by hand.
+            val guid = VsLink.preferred(deviceId, nodes)?.let { configGuidFor(it) }
             report = "nodes=${nodes.size} imported=$added selected=${if (guid == null) "no" else "yes"}"
             VsApi.ui { onDone(if (guid == null) NO_SERVERS else OK, added, nodes.size) }
         }

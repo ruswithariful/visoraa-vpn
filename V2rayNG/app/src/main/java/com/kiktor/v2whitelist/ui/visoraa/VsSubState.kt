@@ -63,12 +63,17 @@ object VsSubState {
         httpCode: Int,
         status: String?,
         paidUntil: String?,
-        plan: String? = null
+        plan: String? = null,
+        kind: String? = null,
+        trialEndsAt: String? = null
     ): VsSubscription.Info {
         val decisive = httpCode in 200..299 && !status.isNullOrEmpty()
         if (decisive) {
             val carried = plan?.takeIf { it.isNotEmpty() } ?: current().plan
-            snapshot = VsSubscription.info(status, paidUntil, carried)
+            val carriedKind = kind?.takeIf { it.isNotEmpty() } ?: current().kind
+            snapshot = VsSubscription.info(
+                status, paidUntil, carried, kind = carriedKind, trialEndsAt = trialEndsAt
+            )
             fromServer = true
         }
         repaintAll()

@@ -3,6 +3,7 @@ package com.kiktor.v2whitelist.ui.visoraa
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.widget.EditText
 import android.widget.TextView
 import com.kiktor.v2whitelist.R
 import com.kiktor.v2whitelist.ui.BaseActivity
@@ -60,6 +61,15 @@ class VsAccountActivity : BaseActivity() {
             finish()
         }
 
+        val promoInput = findViewById<EditText>(R.id.et_vs_promo)
+        val promoResult = findViewById<TextView>(R.id.tv_vs_promo_result)
+        val redeemInput = {
+            redeem(promoInput.text?.toString().orEmpty(), promoResult)
+            true
+        }
+        findViewById<View>(R.id.btn_vs_promo).setOnClickListener { redeemInput() }
+        promoInput.setOnEditorActionListener { _, _, _ -> redeemInput() }
+
         VsSubState.observe(OWNER) { show(it) }
         VsSubState.foldCached(VsSession.hydrate(this))
         show(VsSubState.current())
@@ -83,6 +93,8 @@ class VsAccountActivity : BaseActivity() {
             when {
                 // an unknown state is not a missing one: say nothing rather than "no subscription"
                 info.loading -> R.string.vs_subscription_checking
+                info.active && info.trial -> R.string.vs_state_free_trial
+                info.active && info.promo -> R.string.vs_state_promo
                 info.active -> R.string.vs_subscription_active
                 else -> R.string.vs_subscription_inactive
             }
@@ -106,6 +118,61 @@ class VsAccountActivity : BaseActivity() {
                 getString(R.string.vs_plan_expires, described, expiry)
             expiry.isNotEmpty() -> getString(R.string.vs_plan_expires, "", expiry)
             else -> getString(R.string.vs_subscription_inactive)
+        }
+    }
+
+    /**
+     * Redeems a friend code (owner's rule 2).
+     *
+     * The code is normalised here, on the device — trimmed and lower-cased — so "kuban", "KUBAN" and
+     * "kUbAn" are the same code, and an obviously wrong one costs no request. The server is still the
+     * authority on "once per device" and on the global limit, and its answer is folded straight into
+     * the shared state, so Home shows the new 30 days without another round trip.
+     */
+    private fun redeem(raw: String, result: TextView): Boolean {
+        val code = VsPromo.normalize(raw)
+        if (!VsPromo.isKuban(code)) {
+            showPromo(VsPromo.Result.INVALID, result, "")
+            return true
+        }
+        val token = VsSession.token()
+        if (token.isEmpty()) {
+            showPromo(VsPromo.Result.ERROR, result, "")
+            return true
+        }
+        val button = findViewById<View>(R.id.btn_vs_promo)
+        button.isEnabled = false
+        result.text = ""
+        VsApi.background {
+            val answer = VsApi.promo(token, code)
+            val obj = answer.obj()
+            val outcome = VsPromo.classify(
+                answer.code,
+                obj?.optBoolean("ok") == true,
+                obj?.optString("error").orEmpty()
+            )
+            val status = obj?.optString("status").orEmpty()
+            val paidUntil = obj?.optString("paid_until").orEmpty()
+            val kind = obj?.optString("kind").orEmpty()
+            val trialUntil = obj?.optString("trial_ends_at").orEmpty()
+            VsApi.ui {
+                button.isEnabled = true
+                if (outcome == VsPromo.Result.OK && status.isNotEmpty()) {
+                    VsSession.saveStatus(status, paidUntil, VsSession.plan(), null, kind, trialUntil)
+                    VsSubState.foldServer(answer.code, status, paidUntil, VsSession.plan(), kind, trialUntil)
+                }
+                showPromo(outcome, result, VsSubscription.formatExpiry(paidUntil))
+            }
+        }
+        return true
+    }
+
+    private fun showPromo(outcome: VsPromo.Result, view: TextView, until: String) {
+        // one mapping, in VsPromo, so the screen and the tested rules cannot drift apart
+        view.text = if (outcome == VsPromo.Result.OK) {
+            getString(VsPromo.messageRes(outcome), until)
+        } else {
+            getString(VsPromo.messageRes(outcome))
         }
     }
 

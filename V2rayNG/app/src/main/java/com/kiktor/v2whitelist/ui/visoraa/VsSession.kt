@@ -25,6 +25,8 @@ object VsSession {
     private const val K_CHECKED_AT = "checked_at"
     private const val K_LINKED = "linked"
     private const val K_DEVICE = "device_id"
+    private const val K_KIND = "kind"
+    private const val K_TRIAL_UNTIL = "trial_until"
     private const val PREFS = "vs_session"
 
     private var prefs: SharedPreferences? = null
@@ -116,11 +118,22 @@ object VsSession {
     }
 
     /** Stores only the subscription part of a later answer (the token stays as it is). */
-    fun saveStatus(status: String, paidUntil: String, plan: String = "", linked: Boolean? = null) {
+    fun saveStatus(
+        status: String,
+        paidUntil: String,
+        plan: String = "",
+        linked: Boolean? = null,
+        kind: String? = null,
+        trialUntil: String? = null
+    ) {
         if (status.isNotEmpty()) write(K_STATUS, status)
         if (paidUntil.isNotEmpty()) write(K_PAID_UNTIL, paidUntil)
         if (plan.isNotEmpty()) write(K_PLAN, plan)
         if (linked != null) write(K_LINKED, if (linked) "1" else "0")
+        // the source and a trial's own end date are part of the snapshot: without them a cold start
+        // could not tell "free trial, 4 days left" from "no subscription" (owner's rules 2026-12-20)
+        if (kind != null) write(K_KIND, kind)
+        if (trialUntil != null) write(K_TRIAL_UNTIL, trialUntil)
         write(K_CHECKED_AT, System.currentTimeMillis().toString())
     }
 
@@ -130,10 +143,17 @@ object VsSession {
 
     fun plan(): String = read(K_PLAN)
 
+    /** What the current period comes from: the free trial, the friend code, or a payment. */
+    fun kind(): String = read(K_KIND)
+
+    /** The end of the free trial, when one was granted to this device. */
+    fun trialUntil(): String = read(K_TRIAL_UNTIL)
+
     fun checkedAt(): Long = read(K_CHECKED_AT).toLongOrNull() ?: 0L
 
     /** The snapshot the UI may show before the network answers. */
-    fun cached(): VsSubscription.Info = VsSubscription.info(status(), paidUntil(), plan())
+    fun cached(): VsSubscription.Info =
+        VsSubscription.info(status(), paidUntil(), plan(), kind = kind(), trialEndsAt = trialUntil())
 
     /**
      * Reads that snapshot synchronously, on the calling thread, with no network call (report VV-12b).
@@ -146,7 +166,9 @@ object VsSession {
     }
 
     fun clear() {
-        for (key in listOf(K_TOKEN, K_STATUS, K_PAID_UNTIL, K_PLAN, K_LINKED)) write(key, "")
+        for (key in listOf(K_TOKEN, K_STATUS, K_PAID_UNTIL, K_PLAN, K_LINKED, K_KIND, K_TRIAL_UNTIL)) {
+            write(key, "")
+        }
         write(K_CHECKED_AT, "0")
     }
 }

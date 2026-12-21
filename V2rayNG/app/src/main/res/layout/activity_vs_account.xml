@@ -85,6 +85,55 @@
             </LinearLayout>
 
             <LinearLayout
+                android:id="@+id/card_vs_promo"
+                style="@style/VsCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/VsText.Section"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/vs_promo_title" />
+
+                <EditText
+                    android:id="@+id/et_vs_promo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/vs_input"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:paddingTop="12dp"
+                    android:paddingBottom="12dp"
+                    android:hint="@string/vs_promo_hint"
+                    android:textColor="@color/vs_text"
+                    android:textColorHint="@color/vs_text_muted"
+                    android:textSize="16sp"
+                    android:inputType="text"
+                    android:singleLine="true"
+                    android:imeOptions="actionDone"
+                    android:importantForAutofill="no" />
+
+                <Button
+                    android:id="@+id/btn_vs_promo"
+                    style="@style/VsButton.Primary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/vs_promo_button" />
+
+                <TextView
+                    android:id="@+id/tv_vs_promo_result"
+                    style="@style/VsText.Caption"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/vs_promo_note" />
+            </LinearLayout>
+
+            <LinearLayout
                 android:id="@+id/row_vs_pay"
                 style="@style/VsCard"
                 android:layout_width="match_parent"

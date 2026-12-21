@@ -43,7 +43,8 @@ class VsServersActivity : BaseActivity() {
         // Report VV-10: pick from the list we already have — this has to work with the tunnel up, so it
         // deliberately does not touch the network.
         findViewById<View>(R.id.btn_vs_auto_server).setOnClickListener {
-            val pick = VsProvisioner.autoSelect()
+            // this device's own default endpoint, derived from its id (owner's rule 4)
+            val pick = VsProvisioner.autoSelect(this)
             if (pick == null) {
                 Toast.makeText(this, getString(R.string.vs_servers_load_failed), Toast.LENGTH_SHORT).show()
                 load()

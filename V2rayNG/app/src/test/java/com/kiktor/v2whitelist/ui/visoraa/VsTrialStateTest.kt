@@ -1,0 +1,106 @@
+package com.kiktor.v2whitelist.ui.visoraa
+
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/**
+ * The free trial and the friend code are real subscription states (owner's rules 2026-12-20).
+ *
+ * The trap this pins: a trial has no paid_until — the backend keeps its end date in trial_ends_at — so
+ * a build that read only paid_until reported a device in the middle of its free week as having no
+ * subscription.
+ */
+class VsTrialStateTest {
+
+    private val in7Days = "2199-01-08T00:00:00Z"
+    private val in30Days = "2199-01-31T00:00:00Z"
+    private val longPast = "2020-01-01T00:00:00Z"
+
+    @After fun tearDown() = VsSubState.reset()
+
+    @Test
+    fun a_running_trial_is_active_from_its_own_end_date() {
+        val info = VsSubscription.info(
+            "trial", "", kind = VsSubscription.KIND_TRIAL, trialEndsAt = in7Days
+        )
+        assertTrue(info.active)
+        assertTrue(info.trial)
+        assertFalse(info.promo)
+        assertEquals(7, info.daysLeft)
+        // the card prints an expiry date for a trial too
+        assertTrue(VsSubscription.formatExpiry(info.paidUntil).isNotEmpty())
+    }
+
+    @Test
+    fun a_trial_without_an_end_date_is_not_active() {
+        val info = VsSubscription.info("trial", "", kind = VsSubscription.KIND_TRIAL, trialEndsAt = "")
+        assertFalse(info.active)
+    }
+
+    @Test
+    fun an_expired_trial_is_expired_and_keeps_its_source_for_the_upsell() {
+        val info = VsSubscription.info(
+            "expired", "", kind = VsSubscription.KIND_TRIAL, trialEndsAt = longPast
+        )
+        assertEquals(VsSubscription.STATE_EXPIRED, info.state)
+        assertFalse(info.active)
+        assertTrue(info.trial)
+    }
+
+    @Test
+    fun the_friend_code_reports_as_promo_not_as_a_paid_plan() {
+        val info = VsSubscription.info("paid", in30Days, kind = VsSubscription.KIND_PROMO)
+        assertTrue(info.active)
+        assertTrue(info.promo)
+        assertFalse(info.trial)
+        assertEquals(VsSubscription.KIND_PROMO, info.kind)
+    }
+
+    @Test
+    fun a_paid_plan_is_reported_as_paid() {
+        val info = VsSubscription.info("paid", in30Days, VsPlans.CODE_YEAR, kind = VsSubscription.KIND_PAID)
+        assertTrue(info.active)
+        assertEquals(VsSubscription.KIND_PAID, info.kind)
+        assertFalse(info.trial)
+        assertFalse(info.promo)
+    }
+
+    @Test
+    fun the_source_survives_a_cold_start() {
+        // what VsSession.cached() rebuilds from the stored snapshot
+        val cached = VsSubscription.info(
+            "trial", "", plan = "", kind = VsSubscription.KIND_TRIAL, trialEndsAt = in7Days
+        )
+        val painted = VsSubState.foldCached(cached)
+        assertTrue(painted.active)
+        assertTrue(painted.trial)
+        assertEquals(7, painted.daysLeft)
+    }
+
+    @Test
+    fun a_server_answer_carries_the_source_into_the_shared_state() {
+        val info = VsSubState.foldServer(200, "trial", "", null, VsSubscription.KIND_TRIAL, in7Days)
+        assertTrue(info.active)
+        assertTrue(info.trial)
+        assertTrue(VsSubState.active())
+    }
+
+    @Test
+    fun an_answer_without_a_source_keeps_the_one_already_known() {
+        VsSubState.foldServer(200, "trial", "", null, VsSubscription.KIND_TRIAL, in7Days)
+        // an older server that does not send "kind" must not turn a trial into a purchase
+        val info = VsSubState.foldServer(200, "paid", in30Days, null, "", null)
+        assertEquals(VsSubscription.KIND_TRIAL, info.kind)
+    }
+
+    @Test
+    fun a_failed_call_never_takes_the_trial_away() {
+        VsSubState.foldServer(200, "trial", "", null, VsSubscription.KIND_TRIAL, in7Days)
+        val info = VsSubState.foldServer(500, "", "", null, null, null)
+        assertTrue(info.active)
+        assertTrue(info.trial)
+    }
+}
