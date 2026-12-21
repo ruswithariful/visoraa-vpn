@@ -7,6 +7,7 @@ import android.provider.Settings
 import com.kiktor.v2whitelist.R
 import com.kiktor.v2whitelist.ui.visoraa.VsSession
 import com.kiktor.v2whitelist.ui.visoraa.VsSubState
+import com.kiktor.v2whitelist.ui.visoraa.VsSubscription
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
