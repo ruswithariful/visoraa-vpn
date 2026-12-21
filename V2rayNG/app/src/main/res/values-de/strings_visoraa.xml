@@ -5,7 +5,7 @@
     <string name="vs_tagline">Sicher. Schnell. Zuverlässig.</string>
     <string name="vs_welcome_title">Willkommen bei Visoraa VPN</string>
     <string name="vs_welcome_body">Ein Tippen zum Verbinden, kein Konto-Formular: Dieses Gerät registriert sich selbst und behält sein eigenes Abo.</string>
-    <string name="vs_welcome_point_one">7 Tage — 7 ₽ oder 30 Tage — 100 ₽</string>
+    <string name="vs_welcome_point_one">Die ersten 7 Tage gratis — danach 30 Tage für 100 ₽ oder 12 Monate für 1000 ₽</string>
     <string name="vs_welcome_point_two">Funktioniert im Mobilfunknetz und im WLAN</string>
     <string name="vs_welcome_point_three">Android 8.0 und neuer</string>
     <string name="vs_continue">Weiter</string>
@@ -16,10 +16,8 @@
     <string name="vs_error_offline">Keine Verbindung zum Server. Prüfen Sie das Internet und versuchen Sie es erneut.</string>
     <string name="vs_error_device">Dieses Gerät konnte nicht registriert werden. Bitte erneut versuchen.</string>
     <string name="vs_offer_title">Zwei Tarife — ein Gerät</string>
-    <string name="vs_plan_week_line">7 Tage — 7 ₽</string>
     <string name="vs_plan_month_line">30 Tage — 100 ₽</string>
     <string name="vs_offer_footnote">Beide Tarife werden einzeln gekauft — keine automatische Verlängerung.</string>
-    <string name="vs_cta_start_week">7 Tage Premium starten — 7 ₽</string>
     <string name="vs_already_paid">Ich habe schon bezahlt — Abo prüfen</string>
     <string name="vs_retry">Erneut versuchen</string>
     <string name="vs_preparing">Dieses Gerät wird vorbereitet…</string>
@@ -33,11 +31,8 @@
     <!-- Tarife / Abo -->
     <string name="vs_plans_title">Tarif wählen</string>
     <string name="vs_plans_subtitle">Ein Abo — ein aktives Gerät.</string>
-    <string name="vs_plan_week">7 Tage</string>
     <string name="vs_plan_month">30 Tage</string>
-    <string name="vs_plan_week_desc">Eine Woche Zugang auf einem Gerät.</string>
     <string name="vs_plan_month_desc">Ein Monat Zugang auf einem Gerät.</string>
-    <string name="vs_price_week">7 ₽</string>
     <string name="vs_price_month">100 ₽</string>
     <string name="vs_plan_selected">Ausgewählt</string>
     <string name="vs_plan_select">Auswählen</string>

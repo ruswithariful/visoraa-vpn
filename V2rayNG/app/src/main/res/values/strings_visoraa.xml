@@ -5,7 +5,7 @@
     <string name="vs_tagline">Secure. Fast. Reliable.</string>
     <string name="vs_welcome_title">Welcome to Visoraa VPN</string>
     <string name="vs_welcome_body">One tap to connect, no account forms: this device registers itself and keeps its own subscription.</string>
-    <string name="vs_welcome_point_one">7 days — 7 ₽, or 30 days — 100 ₽</string>
+    <string name="vs_welcome_point_one">The first 7 days are free — then 30 days for 100 ₽ or 12 months for 1000 ₽</string>
     <string name="vs_welcome_point_two">Works on mobile data and on Wi-Fi</string>
     <string name="vs_welcome_point_three">Android 8.0 and newer</string>
     <string name="vs_continue">Continue</string>
@@ -19,11 +19,8 @@
     <!-- Plans / subscription -->
     <string name="vs_plans_title">Choose a plan</string>
     <string name="vs_plans_subtitle">One subscription — one active device.</string>
-    <string name="vs_plan_week">7 days</string>
     <string name="vs_plan_month">30 days</string>
-    <string name="vs_plan_week_desc">A week of access on one device.</string>
     <string name="vs_plan_month_desc">A month of access on one device.</string>
-    <string name="vs_price_week">7 ₽</string>
     <string name="vs_price_month">100 ₽</string>
     <string name="vs_plan_selected">Selected</string>
     <string name="vs_plan_select">Select</string>
@@ -125,10 +122,8 @@
 
     <!-- First screen: the offer, one action, language, blocked network (bug report 2026-12-19) -->
     <string name="vs_offer_title">Two plans, one device</string>
-    <string name="vs_plan_week_line">7 days — 7 ₽</string>
     <string name="vs_plan_month_line">30 days — 100 ₽</string>
     <string name="vs_offer_footnote">Both plans are bought on their own — nothing renews automatically.</string>
-    <string name="vs_cta_start_week">Start 7-day Premium — 7 ₽</string>
     <string name="vs_already_paid">I already paid — check subscription</string>
     <string name="vs_retry">Try again</string>
     <string name="vs_preparing">Preparing this device…</string>

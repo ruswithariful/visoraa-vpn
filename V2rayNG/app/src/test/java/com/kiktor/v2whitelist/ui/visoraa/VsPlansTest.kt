@@ -8,13 +8,13 @@ import org.junit.Test
 import java.io.File
 
 /**
- * The approved plan model: two independent plans, both buyable first, no automatic renewal wording,
- * and payments still switched off.
+ * The approved plan model: two plans on sale, each buyable first, the free-week rule honoured (no plan is
+ * sold for the first 7 days), no automatic renewal wording, and payments still switched off.
  */
 class VsPlansTest {
 
     @Test
-    fun week_plan_is_seven_rubles_for_seven_days() {
+    fun the_week_is_legacy_only_and_is_never_offered() {
         assertEquals(VsPlans.CODE_WEEK, VsPlans.WEEK.code)
         assertEquals(7, VsPlans.WEEK.priceRub)
         assertEquals(7, VsPlans.WEEK.days)
@@ -40,12 +40,12 @@ class VsPlansTest {
     }
 
     @Test
-    fun all_three_plans_are_offered_and_each_is_independent() {
-        assertEquals(3, VsPlans.ALL.size)
-        assertTrue(VsPlans.WEEK.independent)
+    fun two_plans_are_offered_and_each_is_independent() {
+        assertEquals(2, VsPlans.ALL.size)
+        assertFalse("the free week must not be sold", VsPlans.ALL.any { it.code == VsPlans.CODE_WEEK })
         assertTrue(VsPlans.MONTH.independent)
         assertTrue(VsPlans.YEAR.independent)
-        assertNotNull(VsPlans.byCode(VsPlans.CODE_WEEK))
+        assertNotNull("earlier week orders must still resolve", VsPlans.byCode(VsPlans.CODE_WEEK))
         assertNotNull(VsPlans.byCode(VsPlans.CODE_MONTH))
         assertNotNull(VsPlans.byCode(VsPlans.CODE_YEAR))
         assertEquals(30, VsPlans.daysOf(VsPlans.CODE_MONTH))

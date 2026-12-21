@@ -4,7 +4,7 @@
     <string name="vs_tagline">Надёжно. Быстро. Стабильно.</string>
     <string name="vs_welcome_title">Добро пожаловать в Visoraa VPN</string>
     <string name="vs_welcome_body">Подключение одним нажатием, без форм регистрации: устройство регистрируется само и хранит свою подписку.</string>
-    <string name="vs_welcome_point_one">7 дней — 7 ₽ или 30 дней — 100 ₽</string>
+    <string name="vs_welcome_point_one">Первые 7 дней бесплатно — дальше 30 дней за 100 ₽ или 12 месяцев за 1000 ₽</string>
     <string name="vs_welcome_point_two">Работает в мобильной сети и в Wi-Fi</string>
     <string name="vs_welcome_point_three">Android 8.0 и новее</string>
     <string name="vs_continue">Продолжить</string>
@@ -17,11 +17,8 @@
 
     <string name="vs_plans_title">Выберите тариф</string>
     <string name="vs_plans_subtitle">Одна подписка — одно активное устройство.</string>
-    <string name="vs_plan_week">7 дней</string>
     <string name="vs_plan_month">30 дней</string>
-    <string name="vs_plan_week_desc">Неделя доступа на одном устройстве.</string>
     <string name="vs_plan_month_desc">Месяц доступа на одном устройстве.</string>
-    <string name="vs_price_week">7 ₽</string>
     <string name="vs_price_month">100 ₽</string>
     <string name="vs_plan_selected">Выбрано</string>
     <string name="vs_plan_select">Выбрать</string>
@@ -118,10 +115,8 @@
 
     <!-- Первый экран: предложение, одно действие, язык, заблокированная сеть (2026-12-19) -->
     <string name="vs_offer_title">Два тарифа — одно устройство</string>
-    <string name="vs_plan_week_line">7 дней — 7 ₽</string>
     <string name="vs_plan_month_line">30 дней — 100 ₽</string>
     <string name="vs_offer_footnote">Тарифы покупаются отдельно — автопродления нет.</string>
-    <string name="vs_cta_start_week">Начать 7 дней Premium — 7 ₽</string>
     <string name="vs_already_paid">Я уже оплатил — проверить подписку</string>
     <string name="vs_retry">Повторить</string>
     <string name="vs_preparing">Готовим это устройство…</string>

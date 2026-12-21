@@ -11,10 +11,11 @@ import com.kiktor.v2whitelist.ui.BaseActivity
 /**
  * Visoraa VPN — subscription & pricing.
  *
- * The three approved plans, each buyable as a first purchase: week and month side by side, the
- * 12-month plan full width underneath with its saving marked. Nothing here renews automatically and
- * no plan is described as following another one. Payments are not enabled yet, so the screen reserves
- * the order with the operator and says so instead of asking for money.
+ * The two plans on sale, each buyable as a first purchase: 30 days for 100 ₽, with the 12-month plan
+ * full width underneath and its saving marked. The first 7 days are free and are not sold, so no card
+ * offers them. Nothing here renews automatically and no plan is described as following another one.
+ * Payments are not enabled yet, so the screen reserves the order with the operator and says so instead
+ * of asking for money.
  */
 class VsPlansActivity : BaseActivity() {
 
@@ -23,11 +24,10 @@ class VsPlansActivity : BaseActivity() {
         const val EXTRA_STATUS = "vs_status"
     }
 
-    private var selected: String = VsPlans.CODE_WEEK
+    private var selected: String = VsPlans.CODE_MONTH
 
     /** card id, its Selected/Select pill, and the plan it stands for. */
     private val cards = listOf(
-        Triple(R.id.card_vs_plan_week, R.id.tv_vs_week_badge, VsPlans.CODE_WEEK),
         Triple(R.id.card_vs_plan_month, R.id.tv_vs_month_badge, VsPlans.CODE_MONTH),
         Triple(R.id.card_vs_plan_year, R.id.tv_vs_year_badge, VsPlans.CODE_YEAR),
     )
@@ -82,17 +82,15 @@ class VsPlansActivity : BaseActivity() {
 
     private fun priceString(code: String?): String = getString(
         when (code) {
-            VsPlans.CODE_MONTH -> R.string.vs_price_month
             VsPlans.CODE_YEAR -> R.string.vs_price_year
-            else -> R.string.vs_price_week
+            else -> R.string.vs_price_month
         }
     )
 
     private fun durationString(code: String?): String = getString(
         when (code) {
-            VsPlans.CODE_MONTH -> R.string.vs_plan_month
             VsPlans.CODE_YEAR -> R.string.vs_plan_year
-            else -> R.string.vs_plan_week
+            else -> R.string.vs_plan_month
         }
     )
 

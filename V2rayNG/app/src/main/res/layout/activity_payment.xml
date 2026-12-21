@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Visoraa VPN — payment: 50 ₽ per device per month, settled through our Telegram bot. -->
+<!-- Visoraa VPN — plans: the first 7 days are free, then 30 days for 100 ₽ or 12 months for 1000 ₽,
+     settled with the operator through our Telegram bot. -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
@@ -32,16 +33,16 @@
             android:paddingBottom="22dp" />
 
         <Button
-            android:id="@+id/btn_plan_7"
+            android:id="@+id/btn_plan_month"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/plan_7" />
+            android:text="@string/plan_month" />
 
         <Button
-            android:id="@+id/btn_plan_100"
+            android:id="@+id/btn_plan_year"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/plan_100" />
+            android:text="@string/plan_year" />
 
         <Button
             android:id="@+id/btn_pay_telegram"

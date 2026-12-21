@@ -62,43 +62,6 @@
                 android:orientation="horizontal">
 
                 <LinearLayout
-                    android:id="@+id/card_vs_plan_week"
-                    style="@style/VsCard.Accent"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:layout_marginEnd="6dp"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:id="@+id/tv_vs_week_badge"
-                        style="@style/VsPill.Success"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/vs_plan_selected" />
-
-                    <TextView
-                        style="@style/VsText.Price"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
-                        android:text="@string/vs_price_week" />
-
-                    <TextView
-                        style="@style/VsText.Section"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/vs_plan_week" />
-
-                    <TextView
-                        style="@style/VsText.Caption"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:text="@string/vs_plan_week_desc" />
-                </LinearLayout>
-
-                <LinearLayout
                     android:id="@+id/card_vs_plan_month"
                     style="@style/VsCard"
                     android:layout_width="0dp"
