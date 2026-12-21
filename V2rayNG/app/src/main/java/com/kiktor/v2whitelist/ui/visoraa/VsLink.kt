@@ -100,7 +100,9 @@ object VsLink {
             hash = hash xor (ch.toLong() and 0xff)
             hash *= 0x100000001b3L
         }
-        return hash
+        // masked to a non-negative value: sortedBy() compares Long as SIGNED, which would otherwise
+        // order the keys the opposite way to the arithmetic the expectations were written from
+        return hash and Long.MAX_VALUE
     }
 
     fun build(node: Node): String {

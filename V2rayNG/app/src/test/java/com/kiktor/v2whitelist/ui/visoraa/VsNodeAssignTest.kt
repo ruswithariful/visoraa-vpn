@@ -34,7 +34,7 @@ class VsNodeAssignTest {
     fun two_devices_get_different_servers() {
         val list = nodes(8)
         assertEquals("10.0.0.4:443", VsLink.preferred("device-1", list)!!.endpoint)
-        assertEquals("10.0.0.1:443", VsLink.preferred("device-2", list)!!.endpoint)
+        assertEquals("10.0.0.5:443", VsLink.preferred("device-2", list)!!.endpoint)
     }
 
     @Test

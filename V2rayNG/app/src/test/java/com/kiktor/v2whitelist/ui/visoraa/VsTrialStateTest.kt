@@ -15,9 +15,21 @@ import org.junit.Test
  */
 class VsTrialStateTest {
 
-    private val in7Days = "2199-01-08T00:00:00Z"
-    private val in30Days = "2199-01-31T00:00:00Z"
     private val longPast = "2020-01-01T00:00:00Z"
+
+    /**
+     * An ISO stamp [daysAhead] days from now (plus an hour, so whole-day flooring cannot land a day
+     * short). A fixed far-future date would make "7 days left" an assertion about the year 2199.
+     */
+    private fun iso(daysAhead: Int): String {
+        val fmt = java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", java.util.Locale.US)
+        fmt.timeZone = java.util.TimeZone.getTimeZone("UTC")
+        val at = System.currentTimeMillis() + daysAhead * 86_400_000L + 3_600_000L
+        return fmt.format(java.util.Date(at))
+    }
+
+    private val in7Days: String get() = iso(7)
+    private val in30Days: String get() = iso(30)
 
     @After fun tearDown() = VsSubState.reset()
 
