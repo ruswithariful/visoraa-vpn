@@ -6,9 +6,8 @@ import android.os.Looper
 import android.widget.Toast
 import com.kiktor.v2whitelist.R
 import com.kiktor.v2whitelist.handler.MmkvManager
-import com.kiktor.v2whitelist.handler.SmartConnectManager
+import com.kiktor.v2whitelist.handler.NetworkManager
 import com.kiktor.v2whitelist.handler.V2RayServiceManager
-import kotlinx.coroutines.runBlocking
 
 /**
  * Using the server the user picked — privileged in exactly one place.
@@ -23,8 +22,19 @@ import kotlinx.coroutines.runBlocking
  * The restart is deliberate rather than an in-place swap: it is the shape the owner asked for
  * (disconnect → load the new profile → reconnect), and it is what makes the state observers see the
  * connection drop and come back, which resets the home screen's uptime counter.
+ *
+ * v0.2.6 — the switch must not go through SmartConnect. That path chooses "send a switch message" or
+ * "start the service" from `isRunning()`, and this call runs seconds after a stop: a still-true
+ * `isRunning()` sent the switch message into a service that was already going away, so the tapped server
+ * never came up and the screen said "Could not switch to … — tap Start to connect" (report 2026-12-22).
+ * Start on the tapped guid explicitly, and require the old tunnel to be down first.
  */
 object VsSelect {
+
+    /** How long the old tunnel is given to go down, and how long the new one is given to come up. */
+    private const val DOWN_MS = 6_000L
+    private const val UP_MS = 12_000L
+    private const val UP_RETRY_MS = 15_000L
 
     fun useNow(context: Context, guid: String, name: String, onDone: (Boolean) -> Unit = {}) {
         val app = context.applicationContext
@@ -53,11 +63,20 @@ object VsSelect {
             var up = false
             try {
                 V2RayServiceManager.stopVService(app)
-                settled(4_000) { !V2RayServiceManager.isRunning() }
-                // with the tunnel down this starts the service on the guid it is given, so the engine
-                // cannot fall back to the previous profile
-                val started = runBlocking { SmartConnectManager.connectDirectlyTo(app, guid) }
-                if (started) up = settled(20_000) { V2RayServiceManager.isRunning() }
+                // Really down before starting the new one — otherwise the start lands on a service that
+                // is still tearing down and nothing comes up.
+                settled(DOWN_MS) { !V2RayServiceManager.isRunning() }
+                if (NetworkManager.hasTunInterface()) {
+                    // the same cleanup the Start button does, or a leftover tun device can swallow the
+                    // new connection
+                    V2RayServiceManager.forceCleanupZombieVpn(app)
+                }
+                start(app, guid)
+                up = settled(UP_MS) { V2RayServiceManager.isRunning() }
+                if (!up) {
+                    start(app, guid)
+                    up = settled(UP_RETRY_MS) { V2RayServiceManager.isRunning() }
+                }
             } catch (t: Throwable) {
                 up = false
             }
@@ -66,6 +85,17 @@ object VsSelect {
             ))
             onDone(up)
         }.start()
+    }
+
+    /** `startVService` touches service/binding state and must run on the main thread. */
+    private fun start(context: Context, guid: String) {
+        Handler(Looper.getMainLooper()).post {
+            try {
+                V2RayServiceManager.startVService(context, guid)
+            } catch (t: Throwable) {
+                // the outcome is read back through isRunning() below; a throw here must not kill the switch
+            }
+        }
     }
 
     /** Polls [cond] until it holds or [ms] runs out — a started service takes a moment to report. */
