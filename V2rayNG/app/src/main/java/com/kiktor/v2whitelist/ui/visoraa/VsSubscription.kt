@@ -98,15 +98,17 @@ object VsSubscription {
     fun laterOf(paidUntil: String?, trialEndsAt: String?): String {
         val paid = paidUntil?.takeIf { it.isNotBlank() }
         val trial = trialEndsAt?.takeIf { it.isNotBlank() }
-        if (paid == null) return trial.orEmpty()
-        if (trial == null) return paid
+        // Decide on the PARSED dates only: a field can hold a non-blank string that is no date at all
+        // (org.json hands a JSON null over as the word "null"), and returning such a string here made the
+        // caller read a period that does not exist.
         val p = parse(paid)
         val t = parse(trial)
         return when {
-            p == null -> trial
-            t == null -> paid
-            t.after(p) -> trial
-            else -> paid
+            p == null && t == null -> ""
+            p == null -> trial.orEmpty()
+            t == null -> paid.orEmpty()
+            t.after(p) -> trial.orEmpty()
+            else -> paid.orEmpty()
         }
     }
 
