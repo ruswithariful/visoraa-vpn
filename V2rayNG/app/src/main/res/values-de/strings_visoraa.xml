@@ -68,6 +68,9 @@
     <string name="vs_servers_loading">Server werden geladen…</string>
     <string name="vs_servers_auto">Server automatisch wählen</string>
     <string name="vs_server_selected">Ausgewählt</string>
+    <string name="vs_server_switching">Wechsle zu %1$s…</string>
+    <string name="vs_server_connected_now">Verbunden: %1$s</string>
+    <string name="vs_server_switch_failed">Wechsel zu %1$s fehlgeschlagen — Start antippen</string>
     <string name="vs_server_tap">Zum Verwenden tippen</string>
     <string name="vs_servers_one_device">Ein aktives Gerät pro Abo — die Liste gilt nur für dieses Telefon.</string>
     <string name="vs_go_to_plans">Tarif wählen</string>

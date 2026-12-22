@@ -56,6 +56,9 @@
     <string name="vs_servers_loading">Fetching your servers…</string>
     <string name="vs_servers_auto">Choose a server automatically</string>
     <string name="vs_server_selected">Selected</string>
+    <string name="vs_server_switching">Switching to %1$s…</string>
+    <string name="vs_server_connected_now">Connected: %1$s</string>
+    <string name="vs_server_switch_failed">Could not switch to %1$s — tap Start to connect</string>
     <string name="vs_server_tap">Tap to use</string>
     <string name="vs_servers_one_device">One active device per subscription — the list is issued for this phone only.</string>
     <string name="vs_go_to_plans">Choose a plan</string>

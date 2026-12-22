@@ -874,6 +874,11 @@ class MainActivity : HelperBaseActivity() {
         findViewById<android.widget.TextView>(R.id.tv_connected_time)?.visibility = android.view.View.GONE
     }
 
+    /**
+     * "Next Profile" (report v0.2.5): walks the list the backend served, in order, and applies the pick
+     * through the same helper the Servers tab uses. The upstream variant rotated by its own rule and used
+     * a different code path, so the button and a manual tap could disagree about which server was in use.
+     */
     private fun handleSwitchServer() {
         if (FullScanManager.state.value.isScanning) {
             toast(R.string.status_full_scan_running)
@@ -884,46 +889,21 @@ class MainActivity : HelperBaseActivity() {
             return
         }
         cancelWatchdog()
-        activeJob = lifecycleScope.launch {
-            setConnectingState()
-            var success = false
-            try {
-                success = SmartConnectManager.switchServer(this@MainActivity)
-            } catch (e: kotlinx.coroutines.CancellationException) {
-                success = true
-                throw e
-            } finally {
-                withContext(NonCancellable) {
-                    if (!success) {
-                        isTaskRunning = false
-                        isShowingError = true
-                        delay(2500)
-                        isShowingError = false
-                        if (!SmartConnectManager.isScanning.get()) {
-                            updateUIState(mainViewModel.isRunning.value == true)
-                        }
-                    } else {
-                        if (mainViewModel.isRunning.value == true) {
-                            isTaskRunning = false
-                            updateUIState(true)
-                        } else {
-                            cancelWatchdog()
-                            watchdogJob = lifecycleScope.launch {
-                                var waited = 0
-                                while (waited < 7000 && !V2RayServiceManager.isRunning() && isTaskRunning && activeJob == null) {
-                                    delay(250)
-                                    waited += 250
-                                }
-                                if (isTaskRunning && activeJob == null && !SmartConnectManager.isScanning.get()) {
-                                    isTaskRunning = false
-                                    updateUIState(V2RayServiceManager.isRunning())
-                                }
-                            }
-                        }
-                    }
-                    activeJob = null
-                }
-            }
+        val items = com.kiktor.v2whitelist.ui.visoraa.VsProvisioner.cachedItems()
+        val next = com.kiktor.v2whitelist.ui.visoraa.VsPick
+            .next(com.kiktor.v2whitelist.handler.MmkvManager.getSelectServer(), items)
+        if (next == null) {
+            toast(R.string.vs_servers_load_failed)
+            return
+        }
+        val node = items.firstOrNull { it.second == next }?.first
+        val name = if (node != null) {
+            com.kiktor.v2whitelist.ui.visoraa.VsLocale.placeName(this, node.countryCode, node.country, node.city)
+        } else {
+            com.kiktor.v2whitelist.ui.visoraa.VsProvisioner.placeLabel(this, next).orEmpty()
+        }
+        com.kiktor.v2whitelist.ui.visoraa.VsSelect.useNow(this, next, name) {
+            runOnUiThread { com.kiktor.v2whitelist.ui.visoraa.VsHome.showCurrentServer(this) }
         }
     }
 

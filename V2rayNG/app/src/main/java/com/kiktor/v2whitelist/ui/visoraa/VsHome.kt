@@ -80,6 +80,11 @@ object VsHome {
 
         bindChrome(activity, active)
 
+        // The card names the server in use, so every repaint of the card refreshes that name too: it used
+        // to be written only while provisioning, which left the previous server's name on screen after a
+        // switch (report v0.2.4).
+        showCurrentServer(activity)
+
         val plan = activity.findViewById<TextView>(R.id.tv_vs_home_plan)
         plan?.let {
             val described = VsSubscription.describe(info.plan)

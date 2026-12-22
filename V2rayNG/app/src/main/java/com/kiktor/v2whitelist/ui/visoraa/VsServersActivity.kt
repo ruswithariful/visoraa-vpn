@@ -233,13 +233,14 @@ class VsServersActivity : BaseActivity() {
     private fun dp(value: Int): Int =
         (value * resources.displayMetrics.density + 0.5f).toInt()
 
+    /**
+     * A tap means "use this server now" — not "remember it and hope". With a tunnel up, VsSelect takes it
+     * down and brings it back on the new configuration; with the tunnel down it only stores the target.
+     * The row's own label is the name the user just read, so the status lines match what they tapped.
+     */
     private fun choose(node: VsLink.Node, guid: String) {
-        MmkvManager.setSelectServer(guid)
-        val remarks = MmkvManager.decodeServerConfig(guid)?.remarks.orEmpty()
-        // name it in the app's language, like the list above does
-        val name = VsProvisioner.placeLabel(this, guid)
-            ?: if (remarks.isNotEmpty()) remarks else node.endpoint
-        Toast.makeText(this, getString(R.string.vs_server_selected) + ": " + name, Toast.LENGTH_SHORT).show()
+        val name = VsLocale.placeName(this, node.countryCode, node.country, node.city)
+        VsSelect.useNow(this, guid, name)
         startActivity(Intent(this, MainActivity::class.java))
         finish()
     }

@@ -52,6 +52,9 @@
     <string name="vs_servers_loading">Получаем ваши серверы…</string>
     <string name="vs_servers_auto">Выбрать сервер автоматически</string>
     <string name="vs_server_selected">Выбран</string>
+    <string name="vs_server_switching">Переключаюсь на %1$s…</string>
+    <string name="vs_server_connected_now">Подключено: %1$s</string>
+    <string name="vs_server_switch_failed">Не удалось переключиться на %1$s — нажмите «Старт»</string>
     <string name="vs_server_tap">Нажмите, чтобы выбрать</string>
     <string name="vs_servers_one_device">Одна подписка — одно активное устройство: список выдан только для этого телефона.</string>
     <string name="vs_go_to_plans">Выбрать тариф</string>
