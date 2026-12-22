@@ -72,6 +72,9 @@ object VsSubscription {
     fun parse(value: String?): Date? {
         if (value.isNullOrBlank()) return null
         val cleaned = value.trim().replace("+00:00", "Z")
+        // org.json's optString() hands a JSON null over as the literal word "null" — a value that reads
+        // as a date in no pattern below and used to make a running trial look like no subscription.
+        if (cleaned.equals("null", ignoreCase = true) || cleaned.equals("nil", ignoreCase = true)) return null
         for (p in PATTERNS) {
             try {
                 val fmt = SimpleDateFormat(p, Locale.US)
@@ -82,6 +85,29 @@ object VsSubscription {
             }
         }
         return null
+    }
+
+    /**
+     * The date the running period actually ends: whichever of the backend's two dates is later.
+     *
+     * A trial reports its end in `trial_ends_at` and leaves `paid_until` null, while a paid plan is the
+     * other way round, and a device can carry both (KUBAN code on top of a payment). The later date is
+     * the one the user's access runs to, and it is returned exactly as the backend wrote it so the UI
+     * can print it without reformatting.
+     */
+    fun laterOf(paidUntil: String?, trialEndsAt: String?): String {
+        val paid = paidUntil?.takeIf { it.isNotBlank() }
+        val trial = trialEndsAt?.takeIf { it.isNotBlank() }
+        if (paid == null) return trial.orEmpty()
+        if (trial == null) return paid
+        val p = parse(paid)
+        val t = parse(trial)
+        return when {
+            p == null -> trial
+            t == null -> paid
+            t.after(p) -> trial
+            else -> paid
+        }
     }
 
     /** Whole days between now and paid_until, floored at 0. */
@@ -121,7 +147,7 @@ object VsSubscription {
         kind: String = KIND_NONE,
         trialEndsAt: String? = null
     ): Info {
-        val runsTo = paidUntil?.takeIf { it.isNotBlank() } ?: trialEndsAt.orEmpty()
+        val runsTo = laterOf(paidUntil, trialEndsAt)
         val state = stateOf(backendStatus, runsTo, online)
         val source = when {
             kind.isNotEmpty() -> kind

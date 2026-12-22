@@ -78,6 +78,8 @@
     <string name="vs_promo_limit">У этого кода закончился лимит</string>
     <string name="vs_promo_error">Не удалось проверить код — попробуйте ещё раз</string>
     <string name="vs_device_id">Устройство</string>
+    <string name="vs_device_copy">Копировать</string>
+    <string name="vs_device_copied">ID устройства скопирован</string>
     <string name="vs_pay_extend">Оплатить / продлить подписку</string>
     <string name="vs_support">Поддержка</string>
     <string name="vs_support_telegram">Поддержка в Telegram</string>

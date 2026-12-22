@@ -178,11 +178,17 @@ object VsProvisioner {
         VsApi.background {
             val register = VsApi.register(deviceId, android.os.Build.MODEL)
             val reg = register.obj()
-            val token = reg?.optString("token").orEmpty()
+            val token = VsJson.str(reg, "token")
             if (token.isNotEmpty()) {
                 VsSession.save(
-                    token, reg?.optString("status").orEmpty(), reg?.optString("paid_until").orEmpty(),
-                    reg?.optString("plan").orEmpty()
+                    token, VsJson.str(reg, "status"), VsJson.str(reg, "paid_until"),
+                    VsJson.str(reg, "plan")
+                )
+                // the snapshot needs the source and a trial's own end date too, or a cold start cannot
+                // tell "free trial, 4 days left" from "no subscription"
+                VsSession.saveStatus(
+                    VsJson.str(reg, "status"), VsJson.str(reg, "paid_until"), VsJson.str(reg, "plan"),
+                    null, VsJson.str(reg, "kind"), VsJson.str(reg, "trial_ends_at")
                 )
             }
             if (token.isEmpty()) {
@@ -232,11 +238,17 @@ object VsProvisioner {
         VsApi.background {
             val register = VsApi.register(deviceId, android.os.Build.MODEL)
             val reg = register.obj()
-            val token = reg?.optString("token").orEmpty()
+            val token = VsJson.str(reg, "token")
             if (token.isNotEmpty()) {
                 VsSession.save(
-                    token, reg?.optString("status").orEmpty(), reg?.optString("paid_until").orEmpty(),
-                    reg?.optString("plan").orEmpty()
+                    token, VsJson.str(reg, "status"), VsJson.str(reg, "paid_until"),
+                    VsJson.str(reg, "plan")
+                )
+                // the snapshot needs the source and a trial's own end date too, or a cold start cannot
+                // tell "free trial, 4 days left" from "no subscription"
+                VsSession.saveStatus(
+                    VsJson.str(reg, "status"), VsJson.str(reg, "paid_until"), VsJson.str(reg, "plan"),
+                    null, VsJson.str(reg, "kind"), VsJson.str(reg, "trial_ends_at")
                 )
             }
             if (token.isEmpty()) {

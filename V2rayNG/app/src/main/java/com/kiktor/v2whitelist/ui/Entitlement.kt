@@ -4,7 +4,9 @@ import android.content.Context
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
+import com.kiktor.v2whitelist.BuildConfig
 import com.kiktor.v2whitelist.R
+import com.kiktor.v2whitelist.ui.visoraa.VsJson
 import com.kiktor.v2whitelist.ui.visoraa.VsSession
 import com.kiktor.v2whitelist.ui.visoraa.VsSubState
 import com.kiktor.v2whitelist.ui.visoraa.VsSubscription
@@ -63,47 +65,90 @@ object Entitlement {
 
     private const val API_BASE = "https://vpn.visoraa.com"
 
-    /** Calls back on the main thread with active = true only for a paid subscription. */
+    /**
+     * One register round trip: the HTTP code and the parsed body (null when it could not be read).
+     *
+     * Never throws — a dead network comes back as code 0, which [decide] treats as "no information".
+     */
+    private fun attempt(deviceId: String): Pair<Int, JSONObject?> {
+        var code = 0
+        var json: JSONObject? = null
+        try {
+            val conn = (URL("$API_BASE/api/v1/register").openConnection() as HttpURLConnection).apply {
+                requestMethod = "POST"
+                doOutput = true
+                connectTimeout = 15000
+                readTimeout = 15000
+                setRequestProperty("Content-Type", "application/json")
+            }
+            val body = JSONObject().put("device_id", deviceId).put("platform", "android")
+                .put("model", android.os.Build.MODEL)
+                .put("app_version", BuildConfig.VERSION_NAME)
+                .toString()
+            conn.outputStream.use { it.write(body.toByteArray()) }
+            code = conn.responseCode
+            val raw = (if (code in 200..299) conn.inputStream else conn.errorStream)
+                ?.bufferedReader()?.use { it.readText() } ?: ""
+            json = try {
+                JSONObject(raw)
+            } catch (ignored: Exception) {
+                null
+            }
+        } catch (ignored: Exception) {
+            code = 0
+            json = null
+        }
+        return code to json
+    }
+
+    /**
+     * Calls back on the main thread with active = true when the backend states a running period —
+     * a paid plan, the 7-day free trial or the KUBAN friend code — and retries twice on a dead network
+     * so a fresh install cannot be left looking unpaid.
+     */
     fun check(context: Context, onResult: (active: Boolean, label: String) -> Unit) {
         val deviceId = Settings.Secure.getString(context.contentResolver, Settings.Secure.ANDROID_ID) ?: ""
         val main = Handler(Looper.getMainLooper())
         Thread {
             var active = false
             var label = ""
+            // what this device already knew before this call — a failed request must never overrule it
+            val known = entitled || cachedActive(context)
             // the raw answer of THIS call, folded into the one shared state below (report VV-12b)
             var code = 0
+            var json: JSONObject? = null
             var status = ""
             var paidUntil = ""
             var plan = ""
             var kind = ""
             var trialUntil = ""
+            // First launch used to be one single attempt: a timeout on a phone that has just installed the
+            // app left it looking unpaid for ever, with no retry anywhere (trial brief, item 5).
+            for (waitMs in longArrayOf(0L, 1500L, 4000L)) {
+                if (waitMs > 0L) {
+                    try {
+                        Thread.sleep(waitMs)
+                    } catch (ignored: InterruptedException) {
+                        break
+                    }
+                }
+                val (attemptCode, attemptJson) = attempt(deviceId)
+                code = attemptCode
+                json = attemptJson
+                if (attemptCode in 200..299 && attemptJson != null) break
+            }
             try {
-                val conn = (URL("$API_BASE/api/v1/register").openConnection() as HttpURLConnection).apply {
-                    requestMethod = "POST"
-                    doOutput = true
-                    connectTimeout = 15000
-                    readTimeout = 15000
-                    setRequestProperty("Content-Type", "application/json")
-                }
-                val body = JSONObject().put("device_id", deviceId).put("platform", "android")
-                    .put("model", android.os.Build.MODEL).toString()
-                conn.outputStream.use { it.write(body.toByteArray()) }
-                code = conn.responseCode
-                val raw = (if (code in 200..299) conn.inputStream else conn.errorStream)
-                    ?.bufferedReader()?.use { it.readText() } ?: ""
-                val json = try {
-                    JSONObject(raw)
-                } catch (ignored: Exception) {
-                    null
-                }
-                status = json?.optString("status").orEmpty()
-                kind = json?.optString("kind").orEmpty()
-                paidUntil = json?.optString("paid_until").orEmpty()
-                trialUntil = json?.optString("trial_ends_at").orEmpty()
-                // a trial carries its end date in trial_ends_at, a paid plan in paid_until
-                val runsTo = paidUntil.ifEmpty { trialUntil }
+                status = VsJson.str(json, "status")
+                kind = VsJson.str(json, "kind")
+                paidUntil = VsJson.str(json, "paid_until")
+                trialUntil = VsJson.str(json, "trial_ends_at")
+                plan = VsJson.str(json, "plan")
+                // A trial keeps its end date in trial_ends_at and leaves paid_until as JSON null, so the
+                // period that actually runs is whichever of the two dates is later. Reading "null" as a
+                // date (the 2026-12-22 bug) made daysLeft 0 and showed a running trial as "required".
+                val runsTo = VsSubscription.laterOf(paidUntil, trialUntil)
                 val daysLeft = VsSubscription.daysLeft(runsTo)
-                active = decide(code, status, daysLeft, entitled || cachedActive(context))
+                active = decide(code, status, daysLeft, known)
                 // Home is the first screen now, so this call is also the sign-in: keep the session it
                 // returns, otherwise nobody stores a token until the plans screen is opened. Only a real
                 // answer is stored — an error body must not overwrite a good snapshot (report VV-7).
@@ -111,14 +156,9 @@ object Entitlement {
                 if (decisive) {
                     try {
                         VsSession.attach(context)
-                        val freshToken = json?.optString("token").orEmpty()
-                        plan = json?.optString("plan").orEmpty()
-                        if (freshToken.isNotEmpty()) {
-                            VsSession.save(freshToken, status, paidUntil, plan)
-                            VsSession.saveStatus(status, paidUntil, plan, null, kind, trialUntil)
-                        } else {
-                            VsSession.saveStatus(status, paidUntil, plan, null, kind, trialUntil)
-                        }
+                        val freshToken = VsJson.str(json, "token")
+                        if (freshToken.isNotEmpty()) VsSession.save(freshToken, status, paidUntil, plan)
+                        VsSession.saveStatus(status, paidUntil, plan, null, kind, trialUntil)
                     } catch (ignored: Throwable) {
                         // a storage hiccup must not block the screen
                     }
@@ -134,7 +174,7 @@ object Entitlement {
             } catch (e: Exception) {
                 // offline (or the request went through a tunnel that is not up yet): never lock a paying
                 // user out on a network error — keep what we already knew (report VV-7)
-                active = entitled || cachedActive(context)
+                active = known
                 label = ""
             }
             entitled = active

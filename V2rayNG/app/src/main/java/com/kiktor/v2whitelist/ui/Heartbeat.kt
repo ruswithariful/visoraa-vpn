@@ -5,6 +5,7 @@ import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.provider.Settings
 import com.kiktor.v2whitelist.BuildConfig
+import com.kiktor.v2whitelist.ui.visoraa.VsSession
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
@@ -23,6 +24,7 @@ object Heartbeat {
     fun ping(context: Context) {
         val deviceId = Settings.Secure.getString(context.contentResolver, Settings.Secure.ANDROID_ID) ?: return
         val network = networkType(context)
+        VsSession.attach(context)
         Thread {
             try {
                 val conn = (URL("$API_BASE/api/v1/event").openConnection() as HttpURLConnection).apply {
@@ -38,6 +40,9 @@ object Heartbeat {
                     .put("platform", "android")
                     .put("app_version", BuildConfig.VERSION_NAME)
                     .put("network", network)
+                    // the backend keys events on the device token: without it every ping came back 401 and
+                    // the panel never saw a device alive (fixed with the trial brief, 2026-12-22)
+                    .put("token", VsSession.token())
                     .toString()
                 conn.outputStream.use { it.write(body.toByteArray()) }
                 conn.responseCode

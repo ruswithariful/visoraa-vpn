@@ -3,6 +3,7 @@ package com.kiktor.v2whitelist.ui.visoraa
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -127,5 +128,47 @@ class VsTrialStateTest {
         val info = VsSubState.foldServer(500, "", "", null, null, null)
         assertTrue(info.active)
         assertTrue(info.trial)
+    }
+
+    /**
+     * The bug of 2026-12-22, pinned twice.
+     *
+     * The backend answers a device whose only period is the trial with `"paid_until": null`, and
+     * org.json's optString() hands that over as the literal word "null". Read as a date it made
+     * daysLeft 0 and every fresh install was told "A subscription is required" while its free week
+     * was running. [VsJson] blanks the word at the call sites; [VsSubscription] refuses it as a date
+     * as well, so no path can resurrect the bug.
+     */
+    @Test
+    fun the_json_word_null_is_not_a_date() {
+        assertNull(VsSubscription.parse("null"))
+        assertNull(VsSubscription.parse("NULL"))
+        assertNull(VsSubscription.parse("nil"))
+        assertNull(VsSubscription.parse(""))
+    }
+
+    @Test
+    fun a_trial_reported_with_a_null_paid_until_is_active() {
+        val info = VsSubscription.info(
+            "trial", "null", kind = VsSubscription.KIND_TRIAL, trialEndsAt = in7Days
+        )
+        assertTrue(info.active)
+        assertTrue(info.trial)
+        assertEquals(7, info.daysLeft)
+    }
+
+    @Test
+    fun the_later_of_the_two_dates_is_the_period_that_runs() {
+        // a KUBAN code on top of a payment: the customer keeps the later end
+        assertEquals(in30Days, VsSubscription.laterOf(in7Days, in30Days))
+        assertEquals(in30Days, VsSubscription.laterOf(in30Days, in7Days))
+        // a trial on its own: paid_until absent, trial_ends_at carries the period
+        assertEquals(in7Days, VsSubscription.laterOf("", in7Days))
+        assertEquals(in7Days, VsSubscription.laterOf("null", in7Days))
+        assertEquals(in7Days, VsSubscription.laterOf(null, in7Days))
+        assertEquals(in30Days, VsSubscription.laterOf(in30Days, "null"))
+        // nothing at all
+        assertEquals("", VsSubscription.laterOf("", ""))
+        assertEquals("", VsSubscription.laterOf("null", "null"))
     }
 }

@@ -83,6 +83,8 @@
     <string name="vs_promo_limit">This code has reached its limit</string>
     <string name="vs_promo_error">Could not check the code — please try again</string>
     <string name="vs_device_id">Device</string>
+    <string name="vs_device_copy">Copy</string>
+    <string name="vs_device_copied">Device ID copied</string>
     <string name="vs_pay_extend">Pay / Extend subscription</string>
     <string name="vs_support">Support</string>
     <string name="vs_support_telegram">Telegram support</string>

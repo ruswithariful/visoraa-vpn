@@ -1,10 +1,13 @@
 package com.kiktor.v2whitelist.ui.visoraa
 
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.EditText
 import android.widget.TextView
+import android.widget.Toast
 import com.kiktor.v2whitelist.R
 import com.kiktor.v2whitelist.ui.BaseActivity
 import com.kiktor.v2whitelist.ui.Entitlement
@@ -49,8 +52,11 @@ class VsAccountActivity : BaseActivity() {
             VsUi.openUrl(this, VsApi.BASE + "/terms/")
         }
         findViewById<TextView>(R.id.tv_vs_acc_version).text = VsHome.versionLabel(this)
+        // The FULL id, never truncated, plus a copy button: support and the admin panel find a device by
+        // this exact value, and reading it off a masked label used to be impossible (trial brief, item B5).
         findViewById<TextView>(R.id.tv_vs_acc_device).text =
-            getString(R.string.vs_device_id) + ": " + maskedDevice()
+            getString(R.string.vs_device_id) + ": " + VsSession.deviceId(this).ifEmpty { "—" }
+        findViewById<View>(R.id.btn_vs_acc_copy).setOnClickListener { copyDeviceId() }
 
         findViewById<View>(R.id.nav_home)?.setOnClickListener {
             startActivity(Intent(this, MainActivity::class.java))
@@ -81,10 +87,13 @@ class VsAccountActivity : BaseActivity() {
         super.onDestroy()
     }
 
-    private fun maskedDevice(): String {
+    /** Copies the FULL device id to the clipboard and says so. */
+    private fun copyDeviceId() {
         val id = VsSession.deviceId(this)
-        if (id.length <= 8) return "—"
-        return id.substring(0, 4) + "…" + id.substring(id.length - 4)
+        if (id.isEmpty()) return
+        val clipboard = getSystemService(CLIPBOARD_SERVICE) as ClipboardManager
+        clipboard.setPrimaryClip(ClipData.newPlainText("device_id", id))
+        Toast.makeText(this, getString(R.string.vs_device_copied), Toast.LENGTH_SHORT).show()
     }
 
     private fun show(info: VsSubscription.Info) {
@@ -151,10 +160,10 @@ class VsAccountActivity : BaseActivity() {
                 obj?.optBoolean("ok") == true,
                 obj?.optString("error").orEmpty()
             )
-            val status = obj?.optString("status").orEmpty()
-            val paidUntil = obj?.optString("paid_until").orEmpty()
-            val kind = obj?.optString("kind").orEmpty()
-            val trialUntil = obj?.optString("trial_ends_at").orEmpty()
+            val status = VsJson.str(obj, "status")
+            val paidUntil = VsJson.str(obj, "paid_until")
+            val kind = VsJson.str(obj, "kind")
+            val trialUntil = VsJson.str(obj, "trial_ends_at")
             VsApi.ui {
                 button.isEnabled = true
                 if (outcome == VsPromo.Result.OK && status.isNotEmpty()) {

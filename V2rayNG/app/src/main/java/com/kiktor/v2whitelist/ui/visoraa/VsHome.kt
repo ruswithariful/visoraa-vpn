@@ -171,14 +171,18 @@ object VsHome {
                 val fresh = answer.ok && json != null
                 VsApi.ui {
                     if (fresh && json != null) {
+                        // VsJson: a JSON null comes back from optString() as the literal "null", which
+                        // used to be read as a date and hid a running trial (bug of 2026-12-22).
+                        val status = VsJson.str(json, "status")
+                        val paidUntil = VsJson.str(json, "paid_until")
+                        val trialUntil = VsJson.str(json, "trial_ends_at")
+                        val kind = VsJson.str(json, "kind")
+                        val plan = VsJson.str(json, "plan")
                         VsSession.saveStatus(
-                            json.optString("status"), json.optString("paid_until"), json.optString("plan"),
-                            json.optBoolean("linked") || json.optBoolean("telegram_linked")
+                            status, paidUntil, plan,
+                            json.optBoolean("linked") || json.optBoolean("telegram_linked"), kind, trialUntil
                         )
-                        VsSubState.foldServer(
-                            200, json.optString("status"), json.optString("paid_until"),
-                            json.optString("plan")
-                        )
+                        VsSubState.foldServer(200, status, paidUntil, plan, kind, trialUntil)
                         fillCards(activity, active)
                     }
                     provision(activity)

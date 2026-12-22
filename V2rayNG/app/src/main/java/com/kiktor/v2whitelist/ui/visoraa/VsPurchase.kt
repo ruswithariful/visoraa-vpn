@@ -53,10 +53,10 @@ object VsPurchase {
                 code = registered.code
                 raw = registered.raw
                 val regJson = registered.obj()
-                token = regJson?.optString("token").orEmpty()
-                status = regJson?.optString("status").orEmpty()
-                paidUntil = regJson?.optString("paid_until").orEmpty()
-                plan = regJson?.optString("plan").orEmpty()
+                token = VsJson.str(regJson, "token")
+                status = VsJson.str(regJson, "status")
+                paidUntil = VsJson.str(regJson, "paid_until")
+                plan = VsJson.str(regJson, "plan")
                 if (token.isEmpty()) throw IllegalStateException(VsFailure.summary(code, raw))
                 val answer = VsApi.linkCode(token)
                 code = answer.code

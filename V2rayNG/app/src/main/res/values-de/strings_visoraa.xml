@@ -95,6 +95,8 @@
     <string name="vs_promo_limit">Dieser Code hat sein Limit erreicht</string>
     <string name="vs_promo_error">Code konnte nicht geprüft werden — bitte erneut versuchen</string>
     <string name="vs_device_id">Gerät</string>
+    <string name="vs_device_copy">Kopieren</string>
+    <string name="vs_device_copied">Geräte-ID kopiert</string>
     <string name="vs_pay_extend">Abo bezahlen / verlängern</string>
     <string name="vs_support">Support</string>
     <string name="vs_support_telegram">Telegram-Support</string>
