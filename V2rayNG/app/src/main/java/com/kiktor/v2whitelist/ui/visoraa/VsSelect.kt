@@ -12,16 +12,17 @@ import com.kiktor.v2whitelist.handler.V2RayServiceManager
 /**
  * Using the server the user picked — privileged in exactly one place.
  *
- * A tap used to mean "remember this and go back to Home", which left a running tunnel on the previous
- * endpoint: the app printed the new name while every packet still left through the old server. Picking a
- * server now means one thing everywhere in the app:
+ * A tap means "use this server now", and it means it in every state:
  *
- *  * no tunnel up — the choice is stored and the next Start uses it (nothing connects on its own);
- *  * tunnel up — that tunnel is stopped, the new configuration is loaded and the service is started on it.
+ *  * tunnel down — the choice is stored and the tunnel is brought up on it immediately, with no second
+ *    tap on Start (owner's rule, 2026-12-22). The selection is never rolled back to the previous server:
+ *    if the start fails the new server stays selected and the screen says to tap Start;
+ *  * tunnel up — that tunnel is stopped, a leftover tun device is cleared, and the service is started on
+ *    the new configuration.
  *
  * The restart is deliberate rather than an in-place swap: it is the shape the owner asked for
- * (disconnect → load the new profile → reconnect), and it is what makes the state observers see the
- * connection drop and come back, which resets the home screen's uptime counter.
+ * (disconnect → load the new profile → reconnect), and it makes the state observers see the drop and
+ * the come-back, which resets the home screen's uptime counter.
  *
  * v0.2.6 — the switch must not go through SmartConnect. That path chooses "send a switch message" or
  * "start the service" from `isRunning()`, and this call runs seconds after a stop: a still-true
@@ -49,42 +50,45 @@ object VsSelect {
             return
         }
 
-        // The state moves on the tap, not when the network answers.
+        // The state moves on the tap, not when the network answers — the badge and the Home header must
+        // already name this server while the tunnel is still coming up.
         MmkvManager.setSelectServer(guid)
-
-        if (!V2RayServiceManager.isRunning()) {
-            toast(app, app.getString(R.string.vs_server_selected) + ": " + name)
-            onDone(true)
-            return
-        }
-
+        val wasUp = V2RayServiceManager.isRunning()
         toast(app, app.getString(R.string.vs_server_switching, name))
         Thread {
             var up = false
             try {
-                V2RayServiceManager.stopVService(app)
-                // Really down before starting the new one — otherwise the start lands on a service that
-                // is still tearing down and nothing comes up.
-                settled(DOWN_MS) { !V2RayServiceManager.isRunning() }
+                if (wasUp) {
+                    V2RayServiceManager.stopVService(app)
+                    // Really down before starting the new one — otherwise the start lands on a service
+                    // that is still tearing down and nothing comes up.
+                    settled(DOWN_MS) { !V2RayServiceManager.isRunning() }
+                }
                 if (NetworkManager.hasTunInterface()) {
                     // the same cleanup the Start button does, or a leftover tun device can swallow the
                     // new connection
                     V2RayServiceManager.forceCleanupZombieVpn(app)
                 }
-                start(app, guid)
-                up = settled(UP_MS) { V2RayServiceManager.isRunning() }
-                if (!up) {
-                    start(app, guid)
-                    up = settled(UP_RETRY_MS) { V2RayServiceManager.isRunning() }
-                }
+                up = bringUp(app, guid)
             } catch (t: Throwable) {
                 up = false
             }
+            // A failure keeps the new server selected: the user asked for it, and silently falling back
+            // to the previous one hides the problem.
             toast(app, app.getString(
                 if (up) R.string.vs_server_connected_now else R.string.vs_server_switch_failed, name
             ))
             onDone(up)
         }.start()
+    }
+
+    /** Starts the tunnel on [guid] and waits for the service to report it is up. */
+    private fun bringUp(context: Context, guid: String): Boolean {
+        start(context, guid)
+        if (settled(UP_MS) { V2RayServiceManager.isRunning() }) return true
+        // one retry: the first start can land while the previous service is still tearing down
+        start(context, guid)
+        return settled(UP_RETRY_MS) { V2RayServiceManager.isRunning() }
     }
 
     /** `startVService` touches service/binding state and must run on the main thread. */
